@@ -4,14 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Modern Times</title>
-    <!-- Google Fonts for authentic editorial typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* ---------- THEME VARIABLES ---------- */
         :root {
             --bg-body: #f9f8f6;
             --bg-paper: #ffffff;
@@ -42,7 +39,6 @@
             --accent-blue: #6ba4e8;
         }
 
-        /* ---------- RESET ---------- */
         * {
             margin: 0;
             padding: 0;
@@ -67,7 +63,6 @@
             min-height: 100vh;
         }
 
-        /* ---------- TOP UTILITY BAR ---------- */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -114,7 +109,6 @@
             color: var(--bg-paper);
         }
 
-        /* ---------- MASTHEAD ---------- */
         .masthead {
             text-align: center;
             padding: 2rem 0 1.5rem 0;
@@ -139,7 +133,6 @@
             color: var(--text-muted);
         }
 
-        /* ---------- SECTION NAVIGATION ---------- */
         .section-nav {
             display: flex;
             justify-content: center;
@@ -163,7 +156,6 @@
             color: var(--accent-red);
         }
 
-        /* ---------- BREAKING NEWS TICKER ---------- */
         .breaking-bar {
             display: flex;
             align-items: center;
@@ -195,7 +187,6 @@
             text-overflow: ellipsis;
         }
 
-        /* ---------- EDITORIAL GRID LAYOUT ---------- */
         .front-page-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -204,7 +195,6 @@
             border-bottom: 2px solid var(--border-heavy);
         }
 
-        /* Lead Story (Article 1) */
         .lead-story {
             padding-right: 2.5rem;
             border-right: 1px solid var(--border-light);
@@ -251,29 +241,19 @@
             margin-bottom: 1.2rem;
         }
 
-        .lead-graphic {
+        .article-image {
             width: 100%;
             height: 260px;
-            background: var(--bg-secondary);
+            object-fit: cover;
             border: 1px solid var(--border-light);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             margin-bottom: 1rem;
+            display: block;
+            background: var(--bg-secondary);
             color: var(--text-muted);
             font-family: var(--font-sans);
             font-size: 0.8rem;
         }
 
-        .lead-graphic i {
-            font-size: 3rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-            opacity: 0.7;
-        }
-
-        /* Sidebar Stories (Articles 2 & 3) */
         .sidebar-column {
             display: flex;
             flex-direction: column;
@@ -309,7 +289,10 @@
             color: var(--text-secondary);
         }
 
-        /* ---------- SECONDARY ROW (Articles 4 & 5) ---------- */
+        .sidebar-story .article-image {
+            height: 140px;
+        }
+
         .secondary-section-header {
             font-family: var(--font-sans);
             font-size: 0.8rem;
@@ -353,6 +336,10 @@
             color: var(--text-secondary);
         }
 
+        .secondary-story .article-image {
+            height: 180px;
+        }
+
         .read-link {
             display: inline-block;
             margin-top: 0.8rem;
@@ -364,7 +351,6 @@
             color: var(--accent-blue);
         }
 
-        /* ---------- FULL ARTICLE READER MODAL ---------- */
         .article-modal {
             display: none;
             position: fixed;
@@ -419,6 +405,16 @@
             margin: 0.5rem 0 1rem 0;
         }
 
+        .modal-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border: 1px solid var(--border-light);
+            margin: 1rem 0 1.5rem 0;
+            background: var(--bg-secondary);
+            display: block;
+        }
+
         .modal-body {
             font-size: 1.12rem;
             line-height: 1.8;
@@ -432,7 +428,6 @@
             margin-bottom: 1.3rem;
         }
 
-        /* ---------- FOOTER ---------- */
         .site-footer {
             margin-top: 3.5rem;
             padding-top: 1.5rem;
@@ -447,7 +442,6 @@
             color: var(--text-muted);
         }
 
-        /* ---------- RESPONSIVE ---------- */
         @media (max-width: 900px) {
             .front-page-grid {
                 grid-template-columns: 1fr;
@@ -473,13 +467,86 @@
     </style>
 </head>
 <body>
+    <script>
+        const newsData = {
+            publication: {
+                title: "The Modern Times",
+                subtitle: "Your Source for Modern News",
+                edition: "1st Edition",
+                date: "1/1/2027",
+                issue: "Volume 1, Issue 1",
+                footerCopyright: "Copyright 2026 Perth Modern Times",
+                footerDate: "Published on 1/1/2026"
+            },
+            sections: [
+                { label: "Road Renamed", articleId: "article_1" },
+                { label: "Business Plan", articleId: "article_2" },
+                { label: "Mueller Park", articleId: "article_3" },
+                { label: "Border Wall", articleId: "article_4" },
+                { label: "Demolition", articleId: "article_5" }
+            ],
+            secondaryHeading: "Campus & Controversy",
+            articles: {
+                article_1: {
+                    category: "Infrastructure",
+                    title: "Roberts Rd Renamed to Perth Mod St",
+                    byline: "By Chammy",
+                    image: "article_1.png",
+                    excerpt: "In a move that has left local cartographers scrambling, Roberts Road has been officially renamed to Perth Mod St, effective immediately.",
+                    body: `<p>In a move that has left local cartographers scrambling and residents scratching their heads, Roberts Road has been officially renamed to Perth Mod St. The change, effective immediately, was announced by the Perth Modern School principal in a public statement following an extensive 3 minute meeting with the City of Subiaco. The statement referred to this change as a important step into hihglighting the importance of Perth Modern School, and the recognisition it should receive."/p>
+                           <p>The road which was opened in 1880s as Mueller Road, was renamed in 1916 to Roberts Road due to anti-german sentiment during World War I. Due to this, Perth Modern Principal, stated that this needed to change, and that a more suitable long term name, representing the prestige of the institute, situated on this 1.5km stretch of road.</p>
+                           <p>This renaming is seen by many as the first in a series of bold, expansionist moves by the school's principal, Dr. Onald Trumpet, who appears to be seeking publicity for the school. The school has not yet commented on whether the larger Loftus Street will be next, but insiders suggest a similar "rebranding" is being considered to create a "Greater Perth Modern" centric area.</p>`
+                },
+                article_2: {
+                    category: "Politics",
+                    title: "Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach",
+                    byline: "By Chammy",
+                    image: "article_2.png",
+                    excerpt: "In a shocking escalation of inter-school rivalry, Perth Modern School have allegedly kidnapped the principal of Bob Hawke College.",
+                    body: `<p>In a shocking escalation of inter-school rivalry, Perth Modern School have allegedly kidnapped the principal of Bob Hawke College in an operation which was taken place at 6 AM in the morning. Perth Modern claims the action was a "strategic intervention" necessitated by the Bob Hawke principal's refusal to comply with Perth Modern's '2025-2029 Business Plan,' a document ensuring the thriving future and safety of the Perth Modern community.</p>
+                           <p>The captive principal was reportedly taken from their office and is being held in a secure location, with their Perth Modern School demanding a full commitment to the Perth Mod business plan in exchange for their safe return. As well as, in the mean time, all of the resources from Bob Hawke, a large sum of government funding, and a treaty to end all connections with Shenton College. Furthermore, Perth Modern Princiapl wants the Bob Hawke principal to be fired, following an alleged dictatorship."</p>
+                           <p>Perth Modern Principal Dr. Onal Trumpet has not commented on any further details, stating only that "sometimes, to make a deal, you have to be a little bit tough and take something they really, really want." The situation has prompted an emergency meeting of the state's education department, which is calling for the immediate release of the principal and a return to diplomatic, relations between the schools.</p>`
+                },
+                article_3: {
+                    category: "Territorial Ambitions",
+                    title: "Perth Mod Threatens to Invade Mueller Park, Citing 'Essential Security Needs'",
+                    byline: "By Chammy",
+                    image: "article_3.png",
+                    excerpt: "Perth Modern School has announced its intention to annex Mueller Park from the City of Subiaco, claiming the green space is vital to the school's national security.",
+                    body: `<p>Perth Modern School has officially announced its intention to annex Mueller Park, the beloved public green space located just across the road from the school, claiming the land is "absolutely essential" to the safety and future prosperity of the Perth Mod community. Principal Dr. Onald Trumpet made the announcement at a press conference on Monday, stating that the park's current use as a recreational area for the general public was a "waste of potential security assets from Bob Hawke."</p>
+                           <p>"We need Mueller Park. We need it for our security. We need it for our students to feel safe knowing Bob Hawke is prevented from accessing Perth Modern", said Trumpet in an interview.</p>
+                           <p>Perth Modern ensures that this will stay peaceful with no corporate action unless the City of Subiaco does not comply."</p>`
+                },
+                article_4: {
+                    category: "Border Security",
+                    title: "Perth Modern Builds Wall to Keep All Bob Hawke Students Out",
+                    byline: "By Chammy",
+                    image: "article_4.png",
+                    excerpt: "",
+                    body: `<p></p>
+                           <p></p>
+                           <p></p>`
+                },
+                article_5: {
+                    category: "Demolition",
+                    title: "Perth Mod Blows Up Andrews Building, Claims No Asbestos Released",
+                    byline: "By Chammy",
+                    image: "article_5.png",
+                    excerpt: "",
+                    body: `<p></p>
+                           <p></p>
+                           <p></p>`
+                }
+            }
+        };
+    </script>
+
     <div class="newspaper-container">
-        <!-- Top Utility Bar -->
         <div class="top-bar">
             <div class="top-bar-left">
-                <span class="edition-badge">1st Edition</span>
-                <span id="currentDate">1/1/2027</span>
-                <span>Volume 1, Issue 1</span>
+                <span class="edition-badge" id="editionLabel"></span>
+                <span id="currentDate"></span>
+                <span id="issueLabel"></span>
             </div>
             <button class="theme-toggle" id="themeToggle">
                 <i class="fas fa-moon" id="themeIcon"></i>
@@ -487,186 +554,147 @@
             </button>
         </div>
 
-        <!-- Masthead -->
         <header class="masthead">
-            <h1 class="masthead-title">The Modern Times</h1>
-            <p class="masthead-subtitle">Your Source for Modern News</p>
+            <h1 class="masthead-title" id="publicationTitle"></h1>
+            <p class="masthead-subtitle" id="publicationSubtitle"></p>
         </header>
 
-        <!-- Section Navigation -->
-        <nav class="section-nav">
-            <span onclick="openArticle('article_1')">Road Renamed</span>
-            <span onclick="openArticle('article_2')">Politics</span>
-            <span onclick="openArticle('article_3')">[Section 3 Name]</span>
-            <span onclick="openArticle('article_4')">[Section 4 Name]</span>
-            <span onclick="openArticle('article_5')">[Section 5 Name]</span>
-        </nav>
+        <nav class="section-nav" id="sectionNav"></nav>
 
-        <!-- Breaking News Bar -->
         <div class="breaking-bar">
             <span class="breaking-label">Breaking News</span>
             <span class="breaking-text" id="tickerText">BREAKING NEWS</span>
         </div>
 
-        <!-- Main Front Page Grid (Articles 1, 2, 3) -->
         <main>
             <div class="front-page-grid">
-                <!-- Lead Story: article_1 -->
                 <article class="lead-story" id="slot-article_1" onclick="openArticle('article_1')">
                     <span class="category-tag" data-field="category">Infrastructure</span>
-                    <h2 class="headline" data-field="title">Roberts Road Renamed Perth Modern Road</h2>
-                    <div class="byline" data-field="byline">Perth Modern Principal, Dr. Onald Trumpet, renames Roberts Road to Perth Modern Road</div>
-                    <div class="lead-graphic">
-                        <i class="fas fa-road"></i>
-                        <span>Image of Perth Modern Road</span>
-                    </div>
+                    <h2 class="headline" data-field="title">Roberts Rd Renamed to Perth Mod St</h2>
+                    <div class="byline" data-field="byline">By Chammy</div>
+                    <img class="article-image" data-field="image" src="article_1.png" alt="Roberts Rd Renamed to Perth Mod St">
                     <p class="excerpt" data-field="excerpt"></p>
                     <span class="read-link">Continue Reading&rarr;</span>
                 </article>
 
-                <!-- Sidebar Column: article_2 & article_3 -->
                 <div class="sidebar-column">
                     <article class="sidebar-story" id="slot-article_2" onclick="openArticle('article_2')">
                         <span class="category-tag" data-field="category">Politics</span>
-                        <h3 class="headline" data-field="title">Bob Hawke Principal Given Warning for Not Following Perth Modern Uniform Code</h3>
-                        <div class="byline" data-field="byline">[Article 2 Byline]</div>
+                        <h3 class="headline" data-field="title">Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach</h3>
+                        <div class="byline" data-field="byline">By Chammy</div>
+                        <img class="article-image" data-field="image" src="article_2.png" alt="Perth Mod Kidnaps Bob Hawke Principal">
                         <p class="excerpt" data-field="excerpt"></p>
-                        <span class="read-link">[Read Article 2 Link] &rarr;</span>
+                        <span class="read-link">Continue Reading&rarr;</span>
                     </article>
 
                     <article class="sidebar-story" id="slot-article_3" onclick="openArticle('article_3')">
-                        <span class="category-tag" data-field="category">[Article 3 Category]</span>
-                        <h3 class="headline" data-field="title">[Article 3 Heading]</h3>
-                        <div class="byline" data-field="byline">[Article 3 Byline]</div>
+                        <span class="category-tag" data-field="category">Territorial Ambitions</span>
+                        <h3 class="headline" data-field="title">Perth Mod Threatens to Invade Mueller Park, Citing 'Essential Security Needs'</h3>
+                        <div class="byline" data-field="byline">By Chammy</div>
+                        <img class="article-image" data-field="image" src="article_3.png" alt="Perth Mod Threatens to Invade Mueller Park">
                         <p class="excerpt" data-field="excerpt"></p>
-                        <span class="read-link">[Read Article 3 Link] &rarr;</span>
+                        <span class="read-link">Continue Reading&rarr;</span>
                     </article>
                 </div>
             </div>
 
-            <!-- Secondary Section (Articles 4 & 5) -->
-            <div class="secondary-section-header">[Secondary Section Heading]</div>
+            <div class="secondary-section-header" id="secondaryHeading"></div>
             <div class="secondary-grid">
                 <article class="secondary-story" id="slot-article_4" onclick="openArticle('article_4')">
-                    <span class="category-tag" data-field="category">[Article 4 Category]</span>
-                    <h3 class="headline" data-field="title">[Article 4 Heading]</h3>
-                    <div class="byline" data-field="byline">[Article 4 Byline]</div>
+                    <span class="category-tag" data-field="category">Border Security</span>
+                    <h3 class="headline" data-field="title">Perth Modern Builds Wall to Keep All Students Who Do Not Qualify Under the No Less Than 80% Policy</h3>
+                    <div class="byline" data-field="byline">By Chammy</div>
+                    <img class="article-image" data-field="image" src="article_4.png" alt="Perth Modern Border Wall">
                     <p class="excerpt" data-field="excerpt"></p>
-                    <span class="read-link">[Read Article 4 Link] &rarr;</span>
+                    <span class="read-link">Continue Reading&rarr;</span>
                 </article>
 
                 <article class="secondary-story" id="slot-article_5" onclick="openArticle('article_5')">
-                    <span class="category-tag" data-field="category">[Article 5 Category]</span>
-                    <h3 class="headline" data-field="title">[Article 5 Heading]</h3>
-                    <div class="byline" data-field="byline">[Article 5 Byline]</div>
+                    <span class="category-tag" data-field="category">Demolition</span>
+                    <h3 class="headline" data-field="title">Perth Mod Blows Up Andrews Building, Claims No Asbestos Released</h3>
+                    <div class="byline" data-field="byline">By Chammy</div>
+                    <img class="article-image" data-field="image" src="article_5.png" alt="Perth Mod Blows Up Andrews Building">
                     <p class="excerpt" data-field="excerpt"></p>
-                    <span class="read-link">[Read Article 5 Link] &rarr;</span>
+                    <span class="read-link">Continue Reading&rarr;</span>
                 </article>
             </div>
         </main>
 
-        <!-- Footer -->
         <footer class="site-footer">
-            <div>Copyright 2026 Perth Modern Times </div>
-            <div>Published on 1/1/2026</div>
+            <div id="footerCopyright"></div>
+            <div id="footerDate"></div>
         </footer>
     </div>
 
-    <!-- Article Reader Modal -->
     <div class="article-modal" id="articleModal" onclick="closeModalOnBackdrop(event)">
         <div class="modal-paper">
-            <button class="close-modal" onclick="closeArticle()">[Close Article] &times;</button>
-            <span class="category-tag" id="modalCategory">[Article Category]</span>
-            <h1 class="modal-headline" id="modalTitle">[Article Heading]</h1>
-            <div class="byline" id="modalByline">[Article Byline]</div>
+            <button class="close-modal" onclick="closeArticle()">Close &times;</button>
+            <span class="category-tag" id="modalCategory"></span>
+            <h1 class="modal-headline" id="modalTitle"></h1>
+            <div class="byline" id="modalByline"></div>
+            <img class="modal-image" id="modalImage" src="" alt="">
             <div class="modal-body" id="modalBody"></div>
         </div>
     </div>
 
     <script>
-        const fallbackArticles = {
-            article_1: {
-                category: "Infrastructure",
-                title: "Roberts Road Renamed Perth Modern Road",
-                byline: "By Chammy",
-                excerpt: "Perth Modern School principal, Dr. Onald Trumpet, officially announces the renaming of Roberts Rd to Perth Modern Road.",
-                body: `<p>Following an extensive 5 minute meeting with the council of the City of Subiaco, Perth Modern School Principal, Dr. Onald Trumpet exits the meeting room, proclaiming the renaming of Roberts Rd to Perth Modern Road.</p>
-                       <p>The following day, Perth Modern Principal, demands all maps produced by Perth Modern School in the new 2027 edition of Diaries to be reprinted with the renamed road.  </p>
-                       <p>[Article 1 Paragraph 3]</p>`
-            },
-            article_2: {
-                category: "[Article 2 Category]",
-                title: "[Article 2 Heading]",
-                byline: "[Article 2 Byline]",
-                excerpt: "[Article 2 Short Summary]",
-                body: `<p>[Article 2 Paragraph 1]</p>
-                       <p>[Article 2 Paragraph 2]</p>
-                       <p>[Article 2 Paragraph 3]</p>`
-            },
-            article_3: {
-                category: "[Article 3 Category]",
-                title: "[Article 3 Heading]",
-                byline: "[Article 3 Byline]",
-                excerpt: "[Article 3 Short Summary]",
-                body: `<p>[Article 3 Paragraph 1]</p>
-                       <p>[Article 3 Paragraph 2]</p>
-                       <p>[Article 3 Paragraph 3]</p>`
-            },
-            article_4: {
-                category: "[Article 4 Category]",
-                title: "[Article 4 Heading]",
-                byline: "[Article 4 Byline]",
-                excerpt: "[Article 4 Short Summary]",
-                body: `<p>[Article 4 Paragraph 1]</p>
-                       <p>[Article 4 Paragraph 2]</p>
-                       <p>[Article 4 Paragraph 3]</p>`
-            },
-            article_5: {
-                category: "[Article 5 Category]",
-                title: "[Article 5 Heading]",
-                byline: "[Article 5 Byline]",
-                excerpt: "[Article 5 Short Summary]",
-                body: `<p>[Article 5 Paragraph 1]</p>
-                       <p>[Article 5 Paragraph 2]</p>
-                       <p>[Article 5 Paragraph 3]</p>`
-            }
-        };
-
-        const loadedArticles = {};
         const articleIds = ['article_1', 'article_2', 'article_3', 'article_4', 'article_5'];
 
-        // 2. LOAD ARTICLES DEFINED IN THIS FILE
         function loadAllArticles() {
+            const publication = newsData.publication;
+            document.getElementById('publicationTitle').textContent = publication.title;
+            document.getElementById('publicationSubtitle').textContent = publication.subtitle;
+            document.getElementById('editionLabel').textContent = publication.edition;
+            document.getElementById('currentDate').textContent = publication.date;
+            document.getElementById('issueLabel').textContent = publication.issue;
+            document.getElementById('footerCopyright').textContent = publication.footerCopyright;
+            document.getElementById('footerDate').textContent = publication.footerDate;
+            document.getElementById('secondaryHeading').textContent = newsData.secondaryHeading;
+
+            const sectionNav = document.getElementById('sectionNav');
+            sectionNav.replaceChildren(...newsData.sections.map((section) => {
+                const label = document.createElement('span');
+                label.textContent = section.label;
+                label.onclick = () => openArticle(section.articleId);
+                return label;
+            }));
+
             for (const id of articleIds) {
-                loadedArticles[id] = fallbackArticles[id];
                 renderArticleSlot(id);
             }
 
-            // Update breaking news ticker with Lead Story headline
-            document.getElementById('tickerText').textContent = 
-                `${loadedArticles.article_1.title}`;
+            document.getElementById('tickerText').textContent = newsData.articles.article_1.title;
         }
 
         function renderArticleSlot(id) {
             const slot = document.getElementById(`slot-${id}`);
-            const data = loadedArticles[id];
+            const data = newsData.articles[id];
             if (!slot || !data) return;
 
             slot.querySelector('[data-field="category"]').textContent = data.category;
             slot.querySelector('[data-field="title"]').textContent = data.title;
             slot.querySelector('[data-field="byline"]').textContent = data.byline;
             slot.querySelector('[data-field="excerpt"]').textContent = data.excerpt;
+
+            const img = slot.querySelector('[data-field="image"]');
+            if (img) {
+                img.src = data.image;
+                img.alt = data.title;
+            }
         }
 
-        // 3. READER MODAL CONTROLS
         function openArticle(id) {
-            const data = loadedArticles[id] || fallbackArticles[id];
+            const data = newsData.articles[id];
             if (!data) return;
 
             document.getElementById('modalCategory').textContent = data.category;
             document.getElementById('modalTitle').textContent = data.title;
             document.getElementById('modalByline').textContent = data.byline;
             document.getElementById('modalBody').innerHTML = data.body;
+
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = data.image;
+            modalImg.alt = data.title;
 
             document.getElementById('articleModal').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -687,7 +715,6 @@
             if (e.key === 'Escape') closeArticle();
         });
 
-        // 4. DARK MODE TOGGLE
         (function() {
             const body = document.body;
             const toggleBtn = document.getElementById('themeToggle');
@@ -710,7 +737,6 @@
             });
         })();
 
-        // Initialize
         loadAllArticles();
     </script>
 </body>
