@@ -1,29 +1,1812 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>The Modern Times</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{--bg-body:#f9f8f6;--bg-paper:#fff;--bg-secondary:#f2f0ec;--text-primary:#121212;--text-secondary:#363636;--text-muted:#666;--border-heavy:#121212;--border-light:#dcd9d0;--accent-red:#b81d24;--accent-blue:#1a4b84;--font-headline:'Playfair Display',Georgia,serif;--font-body:'Source Serif 4',Georgia,serif;--font-sans:'Inter',sans-serif}body.dark-mode{--bg-body:#111315;--bg-paper:#181a1d;--bg-secondary:#22252a;--text-primary:#f0f0f0;--text-secondary:#ccc;--text-muted:#999;--border-heavy:#e0e0e0;--border-light:#2e3238;--accent-red:#e04f55;--accent-blue:#6ba4e8}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg-body);color:var(--text-primary);font:16px/1.6 var(--font-body);transition:.25s}.newspaper-container{max-width:1240px;min-height:100vh;margin:auto;padding:0 2rem 3rem;background:var(--bg-paper);border-inline:1px solid var(--border-light)}.top-bar{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border-light);font:700 .75rem var(--font-sans);color:var(--text-muted);text-transform:uppercase}.top-bar-left{display:flex;gap:1.2rem}.theme-toggle,.word-game-button{padding:.55rem .8rem;border:1px solid var(--border-light);background:var(--text-primary);color:var(--bg-paper);font:700 .75rem var(--font-sans);cursor:pointer}.masthead{text-align:center;padding:2rem 0 1.5rem;border-bottom:3px double var(--border-heavy)}.masthead-title{font:900 clamp(2.5rem,6vw,4.5rem)/1 var(--font-headline);letter-spacing:-1.5px}.masthead-subtitle{font-style:italic;color:var(--text-muted)}.section-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;padding:.75rem 0;border-bottom:1px solid var(--border-heavy);font:700 .78rem var(--font-sans);text-transform:uppercase;letter-spacing:1px}.section-nav span,.section-nav a{cursor:pointer;color:inherit;text-decoration:none}.section-nav span:hover,.section-nav a:hover{color:var(--accent-red)}.breaking-bar{display:flex;align-items:center;gap:.8rem;margin-bottom:2rem;padding:.5rem .8rem;background:var(--bg-secondary);font: .82rem var(--font-sans)}.breaking-label{background:var(--accent-red);color:white;padding:.2rem .5rem;font-size:.7rem;font-weight:700;text-transform:uppercase}.breaking-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.front-page-grid{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:2px solid var(--border-heavy)}.lead-story{padding-right:2.5rem;border-right:1px solid var(--border-light)}.lead-story,.sidebar-story,.secondary-story{cursor:pointer}.headline{font-family:var(--font-headline);line-height:1.2}.lead-story .headline{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900}.category-tag{display:block;margin-bottom:.5rem;color:var(--accent-red);font:700 .72rem var(--font-sans);letter-spacing:1px;text-transform:uppercase}.byline{margin:1rem 0;color:var(--text-muted);font: .75rem var(--font-sans);text-transform:uppercase}.article-image{display:block;width:100%;height:260px;object-fit:cover;margin-bottom:1rem;border:1px solid var(--border-light);background:var(--bg-secondary)}.lead-story .excerpt{font-size:1.1rem;color:var(--text-secondary)}.sidebar-column{display:flex;flex-direction:column;gap:1.8rem}.sidebar-story{padding-bottom:1.8rem;border-bottom:1px solid var(--border-light)}.sidebar-story .headline{font-size:1.45rem}.sidebar-story .article-image{height:140px}.secondary-section-header{padding:1.5rem 0 1rem;font:700 .8rem var(--font-sans);letter-spacing:1.5px;text-transform:uppercase}.secondary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem}.secondary-story{padding-right:1.5rem}.secondary-story:first-child{border-right:1px solid var(--border-light)}.secondary-story .headline{font-size:1.5rem}.secondary-story .article-image{height:180px}.read-link{display:inline-block;margin-top:.8rem;color:var(--accent-blue);font:700 .75rem var(--font-sans);text-transform:uppercase}.lead-story:hover .headline,.sidebar-story:hover .headline,.secondary-story:hover .headline{color:var(--accent-blue)}
-.article-modal{display:none;position:fixed;inset:0;z-index:1000;overflow-y:auto;padding:2rem 1rem;background:#000b}.article-modal.active{display:block}.modal-paper{max-width:760px;margin:auto;padding:3rem;background:var(--bg-paper);border:1px solid var(--border-heavy)}.close-modal{float:right;padding:.5rem 1rem;border:0;background:var(--text-primary);color:var(--bg-paper);cursor:pointer}.modal-headline{font:900 clamp(1.8rem,4vw,2.6rem)/1.15 var(--font-headline)}.modal-image{width:100%;max-height:420px;object-fit:cover;margin:1rem 0}.modal-body{padding-top:1.5rem;border-top:1px solid var(--border-light);color:var(--text-secondary);font-size:1.1rem}.modal-body p{margin-bottom:1.3rem}.site-footer{display:flex;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:3px double var(--border-heavy);color:var(--text-muted);font: .75rem var(--font-sans)}
-.games-section{margin-top:3rem;padding:1.5rem;border:1px solid var(--border-light);background:var(--bg-paper);scroll-margin-top:1rem}.games-heading{font:700 clamp(1.8rem,3vw,2.5rem) var(--font-headline)}.games-intro{margin:.25rem 0 1.5rem;color:var(--text-muted)}.games-group-title{margin:1.5rem 0 .8rem;padding-bottom:.5rem;border-bottom:1px solid var(--border-light);font:700 .8rem var(--font-sans);letter-spacing:1.2px;text-transform:uppercase}.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.game-card{padding:1.15rem;border:1px solid var(--border-light);background:var(--bg-paper);min-width:0}.game-card h3{margin-bottom:.2rem;font:700 1.2rem var(--font-headline)}.game-help,.game-status{font: .85rem var(--font-sans);color:var(--text-muted)}.game-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.game-input,.game-select{min-width:0;width: min(100%,14rem);padding:.6rem;border:1px solid var(--border-light);background:var(--bg-paper);color:var(--text-primary);font:600 .95rem var(--font-sans)}.word-game-board{display:grid;gap:.3rem;width:min(100%,250px);margin:.8rem auto}.word-game-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}.word-game-cell{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--border-light);font:700 1.1rem var(--font-sans)}.correct{background:#538d4e!important;color:#fff}.present{background:#b59f3b!important;color:#fff}.absent{background:#787c7e!important;color:#fff}.choice-list{display:grid;gap:.45rem;margin-top:.7rem}.choice-list button{padding:.55rem;text-align:left;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-light);cursor:pointer}.choice-list button:hover{border-color:var(--accent-blue)}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.8rem}.memory-grid button{min-height:3rem;border:1px solid var(--border-light);background:var(--bg-secondary);color:var(--text-primary);font-size:1.25rem;cursor:pointer}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:900px){.front-page-grid{grid-template-columns:1fr}.lead-story{padding-right:0;border-right:0;border-bottom:1px solid var(--border-light);padding-bottom:2rem}.secondary-grid{grid-template-columns:1fr}.secondary-story:first-child{border-right:0;border-bottom:1px solid var(--border-light);padding-bottom:1.5rem}}@media(max-width:600px){.newspaper-container{padding-inline:1rem}.games-grid{grid-template-columns:1fr}.modal-paper{padding:1.5rem}.top-bar-left{gap:.5rem;flex-wrap:wrap}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Modern Times</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-body: #f9f8f6;
+            --bg-paper: #ffffff;
+            --bg-secondary: #f2f0ec;
+            --text-primary: #121212;
+            --text-secondary: #363636;
+            --text-muted: #666666;
+            --border-heavy: #121212;
+            --border-light: #dcd9d0;
+            --accent-red: #b81d24;
+            --accent-blue: #1a4b84;
+            --font-masthead: 'Playfair Display', Georgia, serif;
+            --font-headline: 'Playfair Display', Georgia, serif;
+            --font-body: 'Source Serif 4', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body.dark-mode {
+            --bg-body: #111315;
+            --bg-paper: #181a1d;
+            --bg-secondary: #22252a;
+            --text-primary: #f0f0f0;
+            --text-secondary: #cccccc;
+            --text-muted: #999999;
+            --border-heavy: #e0e0e0;
+            --border-light: #2e3238;
+            --accent-red: #e04f55;
+            --accent-blue: #6ba4e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .newspaper-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            background-color: var(--bg-paper);
+            padding: 0 2rem 3rem 2rem;
+            border-left: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-light);
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .edition-badge {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: 0.3rem 0.8rem;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--text-primary);
+            color: var(--bg-paper);
+        }
+
+        .masthead {
+            text-align: center;
+            padding: 2rem 0 1.5rem 0;
+            border-bottom: 3px double var(--border-heavy);
+        }
+
+        .masthead-title {
+            font-family: var(--font-masthead);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .masthead-subtitle {
+            font-family: var(--font-body);
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-heavy);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-nav span {
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0.15rem 0.4rem;
+        }
+
+        .section-nav span:hover {
+            color: var(--accent-red);
+        }
+
+        .section-nav span.nav-games-tab {
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        .section-nav span.nav-games-tab:hover,
+        .section-nav span.nav-games-tab.active {
+            background: var(--accent-red);
+            color: #ffffff;
+        }
+
+        .section-nav span.nav-front-tab.active {
+            border-bottom: 2px solid var(--text-primary);
+        }
+
+        .breaking-bar {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.5rem 0.8rem;
+            margin-bottom: 2rem;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+        }
+
+        .breaking-label {
+            background: var(--accent-red);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.2rem 0.5rem;
+            margin-right: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .breaking-text {
+            color: var(--text-primary);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* View Switching */
+        .hidden-view {
+            display: none !important;
+        }
+
+        /* Front Page Layout */
+        .front-page-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 2px solid var(--border-heavy);
+        }
+
+        .lead-story {
+            padding-right: 2.5rem;
+            border-right: 1px solid var(--border-light);
+            cursor: pointer;
+        }
+
+        .lead-story:hover .headline {
+            color: var(--accent-blue);
+        }
+
+        .category-tag {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-red);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .lead-story .headline {
+            font-family: var(--font-headline);
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        .byline {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .lead-story .excerpt {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border: 1px solid var(--border-light);
+            margin-bottom: 1rem;
+            display: block;
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+        }
+
+        .sidebar-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .sidebar-story {
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+        }
+
+        .sidebar-story:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .sidebar-story:hover .headline {
+            color: var(--accent-blue);
+        }
+
+        .sidebar-story .headline {
+            font-family: var(--font-headline);
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .sidebar-story .excerpt {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .sidebar-story .article-image {
+            height: 140px;
+        }
+
+        .secondary-section-header {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 1.5rem 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        .secondary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .secondary-story {
+            cursor: pointer;
+            padding-right: 1.5rem;
+        }
+
+        .secondary-story:first-child {
+            border-right: 1px solid var(--border-light);
+        }
+
+        .secondary-story:hover .headline {
+            color: var(--accent-blue);
+        }
+
+        .secondary-story .headline {
+            font-family: var(--font-headline);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            transition: color 0.2s;
+        }
+
+        .secondary-story .excerpt {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+        }
+
+        .secondary-story .article-image {
+            height: 180px;
+        }
+
+        .read-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-blue);
+        }
+
+        /* Games Section Styles */
+        .games-section {
+            padding-top: 0.5rem;
+        }
+
+        .games-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid var(--border-heavy);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .games-title {
+            font-family: var(--font-headline);
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .games-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        .back-to-news-btn {
+            background: var(--text-primary);
+            color: var(--bg-paper);
+            border: none;
+            padding: 0.55rem 1.1rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-to-news-btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .game-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-card-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: 0.9rem 0.8rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        .game-card-btn:hover {
+            border-color: var(--border-heavy);
+            transform: translateY(-2px);
+        }
+
+        .game-card-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-paper);
+            border-color: var(--text-primary);
+        }
+
+        .game-card-btn .g-icon {
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .game-card-btn.active .g-icon {
+            color: #ff6b6b;
+        }
+
+        .game-card-btn .g-name {
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: block;
+        }
+
+        .game-card-btn .g-desc {
+            font-size: 0.72rem;
+            opacity: 0.75;
+            display: block;
+            margin-top: 0.15rem;
+        }
+
+        .arcade-stage {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-heavy);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .arcade-hud {
+            width: 100%;
+            max-width: 640px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+            font-family: var(--font-sans);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .arcade-game-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .arcade-stats {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .arcade-controls-bar {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            margin-top: 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .arcade-btn {
+            background: var(--accent-red);
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+        }
+
+        .arcade-btn:hover {
+            opacity: 0.9;
+        }
+
+        #arcadeCanvas {
+            background: #111315;
+            border: 2px solid var(--border-heavy);
+            max-width: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        /* Minesweeper Board */
+        #minesweeperBoard {
+            display: grid;
+            grid-template-columns: repeat(10, 34px);
+            grid-template-rows: repeat(10, 34px);
+            gap: 2px;
+            background: var(--border-heavy);
+            border: 2px solid var(--border-heavy);
+            user-select: none;
+        }
+
+        .mine-cell {
+            width: 34px;
+            height: 34px;
+            background: var(--bg-paper);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mine-cell:hover:not(.revealed) {
+            background: var(--border-light);
+        }
+
+        .mine-cell.revealed {
+            background: var(--bg-secondary);
+            cursor: default;
+        }
+
+        .mine-cell.mine {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        /* Article Modal */
+        .article-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+        }
+
+        .article-modal.active {
+            display: block;
+        }
+
+        .modal-paper {
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--bg-paper);
+            color: var(--text-primary);
+            padding: 3rem 3.5rem;
+            border: 1px solid var(--border-heavy);
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .close-modal {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: var(--text-primary);
+            color: var(--bg-paper);
+            border: none;
+            padding: 0.5rem 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .modal-headline {
+            font-family: var(--font-headline);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin: 0.5rem 0 1rem 0;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border: 1px solid var(--border-light);
+            margin: 1rem 0 1.5rem 0;
+            background: var(--bg-secondary);
+            display: block;
+        }
+
+        .modal-body {
+            font-size: 1.12rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1.3rem;
+        }
+
+        .site-footer {
+            margin-top: 3.5rem;
+            padding-top: 1.5rem;
+            border-top: 3px double var(--border-heavy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+            .front-page-grid {
+                grid-template-columns: 1fr;
+            }
+            .lead-story {
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding-bottom: 2rem;
+            }
+            .secondary-grid {
+                grid-template-columns: 1fr;
+            }
+            .secondary-story:first-child {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding-bottom: 1.8rem;
+            }
+            .modal-paper {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-<script>
-const newsData={publication:{title:'The Modern Times',subtitle:'Your Source for Modern News',edition:'1st Edition',date:'1/1/2027',issue:'Volume 1, Issue 1',footerCopyright:'Copyright 2026 Perth Modern Times',footerDate:'Published on 1/1/2026'},sections:[['Road Renamed','article_1'],['Business Plan','article_2'],['Mueller Park','article_3'],['Border Wall','article_4'],['Demolition','article_5']],secondaryHeading:'Campus & Controversy',articles:{article_1:{category:'Infrastructure',title:'Roberts Rd Renamed to Perth Mod St',byline:'By Chammy',image:'article_1.png',excerpt:'In a move that has left local cartographers scrambling, Roberts Road has been officially renamed to Perth Mod St, effective immediately.',body:`<p>In a move that has left local cartographers scrambling and residents scratching their heads, Roberts Road has been officially renamed to Perth Mod St. The change, effective immediately, was announced by the Perth Modern School principal in a public statement following an extensive 3 minute meeting with the City of Subiaco. The statement referred to this change as a important step into hihglighting the importance of Perth Modern School, and the recognisition it should receive.</p><p>The road which was opened in 1880s as Mueller Road, was renamed in 1916 to Roberts Road due to anti-german sentiment during World War I. Due to this, Perth Modern Principal, stated that this needed to change, and that a more suitable long term name, representing the prestige of the institute, situated on this 1.5km stretch of road.</p><p>This renaming is seen by many as the first in a series of bold, expansionist moves by the school's principal, Dr. Onald Trumpet, who appears to be seeking publicity for the school. The school has not yet commented on whether the larger Loftus Street will be next, but insiders suggest a similar "rebranding" is being considered to create a "Greater Perth Modern" centric area.</p>`},article_2:{category:'Politics',title:'Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach',byline:'By Chammy',image:'article_2.png',excerpt:'In a shocking escalation of inter-school rivalry, Perth Modern School have allegedly kidnapped the principal of Bob Hawke College.',body:`<p>In a shocking escalation of inter-school rivalry, Perth Modern School have allegedly kidnapped the principal of Bob Hawke College in an operation which was taken place at 6 AM in the morning. Perth Modern claims the action was a "strategic intervention" necessitated by the Bob Hawke principal's refusal to comply with Perth Modern's '2025-2029 Business Plan,' a document ensuring the thriving future and safety of the Perth Modern community.</p><p>The captive principal was reportedly taken from their office and is being held in a secure location, with their Perth Modern School demanding a full commitment to the Perth Mod business plan in exchange for their safe return. As well as, in the mean time, all of the resources from Bob Hawke, a large sum of government funding, and a treaty to end all connections with Shenton College. Furthermore, Perth Modern Principal wants the Bob Hawke principal to be fired, following an alleged dictatorship.</p><p>Perth Modern Principal Dr. Onal Trumpet has not commented on any further details, stating only that "sometimes, to make a deal, you have to be a little bit tough and take something they really, really want." The situation has prompted an emergency meeting of the state's education department, which is calling for the immediate release of the principal and a return to diplomatic relations between the schools.</p>`},article_3:{category:'Territorial Ambitions',title:"Perth Mod Threatens to Invade Mueller Park, Citing 'Essential Security Needs'",byline:'By Chammy',image:'article_3.png',excerpt:"Perth Modern School has announced its intention to annex Mueller Park from the City of Subiaco, claiming the green space is vital to the school's national security.",body:`<p>Perth Modern School has officially announced its intention to annex Mueller Park, the beloved public green space located just across the road from the school, claiming the land is "absolutely essential" to the safety and future prosperity of the Perth Mod community. Principal Dr. Onal Trumpet made the announcement at a press conference on Monday, stating that the park's current use as a recreational area for the general public was a "waste of potential security assets from Bob Hawke. To improve on this, Perth Modern School is set to build a tuition centre in the centre of Mueller Park to utilise its resources."</p><p>"We need Mueller Park. We need it for our security. We need it for our students to feel safe knowing Bob Hawke is prevented from accessing Perth Modern", said Trumpet in an interview.</p><p>Perth Modern ensures that this will stay peaceful with no corporate action unless the City of Subiaco does not comply.</p>`},article_4:{category:'Border Security',title:'Perth Modern Builds Wall to Keep All Bob Hawke Students Out',byline:'By Chammy',image:'article_4.png',excerpt:'',body:'<p></p><p></p><p></p>'},article_5:{category:'Demolition',title:'Perth Mod Blows Up Andrews Building, Claims No Asbestos Released',byline:'By Chammy',image:'article_5.png',excerpt:'',body:'<p></p><p></p><p></p>'}}};
-</script>
-<div class="newspaper-container"><div class="top-bar"><div class="top-bar-left"><span class="edition-badge" id="editionLabel"></span><span id="currentDate"></span><span id="issueLabel"></span></div><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon" id="themeIcon"></i> <span id="themeLabel">Dark Mode</span></button></div><header class="masthead"><h1 class="masthead-title" id="publicationTitle"></h1><p class="masthead-subtitle" id="publicationSubtitle"></p></header><nav class="section-nav" id="sectionNav"></nav><div class="breaking-bar"><span class="breaking-label">Breaking News</span><span class="breaking-text" id="tickerText"></span></div>
-<main><div class="front-page-grid"><article class="lead-story" id="slot-article_1" onclick="openArticle('article_1')"><span class="category-tag" data-field="category"></span><h2 class="headline" data-field="title"></h2><div class="byline" data-field="byline"></div><img class="article-image" data-field="image"><p class="excerpt" data-field="excerpt"></p><span class="read-link">Continue Reading →</span></article><div class="sidebar-column"><article class="sidebar-story" id="slot-article_2" onclick="openArticle('article_2')"><span class="category-tag" data-field="category"></span><h3 class="headline" data-field="title"></h3><div class="byline" data-field="byline"></div><img class="article-image" data-field="image"><p class="excerpt" data-field="excerpt"></p><span class="read-link">Continue Reading →</span></article><article class="sidebar-story" id="slot-article_3" onclick="openArticle('article_3')"><span class="category-tag" data-field="category"></span><h3 class="headline" data-field="title"></h3><div class="byline" data-field="byline"></div><img class="article-image" data-field="image"><p class="excerpt" data-field="excerpt"></p><span class="read-link">Continue Reading →</span></article></div></div><div class="secondary-section-header" id="secondaryHeading"></div><div class="secondary-grid"><article class="secondary-story" id="slot-article_4" onclick="openArticle('article_4')"><span class="category-tag" data-field="category"></span><h3 class="headline" data-field="title"></h3><div class="byline" data-field="byline"></div><img class="article-image" data-field="image"><p class="excerpt" data-field="excerpt"></p><span class="read-link">Continue Reading →</span></article><article class="secondary-story" id="slot-article_5" onclick="openArticle('article_5')"><span class="category-tag" data-field="category"></span><h3 class="headline" data-field="title"></h3><div class="byline" data-field="byline"></div><img class="article-image" data-field="image"><p class="excerpt" data-field="excerpt"></p><span class="read-link">Continue Reading →</span></article></div>
-<section class="games-section" id="daily-games" aria-labelledby="gamesHeading"><h2 class="games-heading" id="gamesHeading">Daily Games</h2><p class="games-intro">Seven quick campus-friendly challenges, refreshed each day. Your progress is saved in this browser for today.</p><h3 class="games-group-title">Words & language</h3><div class="games-grid"><article class="game-card"><h3>1. The Daily 5</h3><p class="game-help">Guess the five-letter word in six tries. Green is correct; gold is in another spot.</p><div class="word-game-board" id="wordBoard" role="grid" aria-label="Daily five-letter word"></div><form class="game-controls" id="wordForm"><label class="visually-hidden" for="wordInput">Five-letter guess</label><input class="game-input" id="wordInput" maxlength="5" pattern="[A-Za-z]{5}" required autocomplete="off" placeholder="Five letters"><button class="word-game-button">Guess</button></form><p class="game-status" id="wordStatus" aria-live="polite"></p></article><article class="game-card"><h3>2. Anagram of the Day</h3><p class="game-help">Unscramble the letters to find a campus-themed word.</p><p id="anagramLetters" class="daily-word-title"></p><form class="game-controls" id="anagramForm"><input class="game-input" id="anagramInput" required aria-label="Anagram answer" placeholder="Your answer"><button class="word-game-button">Check</button></form><p class="game-status" id="anagramStatus" aria-live="polite"></p></article><article class="game-card"><h3>3. Daily Riddle</h3><p class="game-help" id="riddlePrompt"></p><form class="game-controls" id="riddleForm"><input class="game-input" id="riddleInput" required aria-label="Riddle answer" placeholder="Your answer"><button class="word-game-button">Answer</button></form><p class="game-status" id="riddleStatus" aria-live="polite"></p></article></div><h3 class="games-group-title">Numbers & knowledge</h3><div class="games-grid"><article class="game-card"><h3>4. Number Hunt</h3><p class="game-help">Find today’s number from 1 to 50 in seven guesses.</p><form class="game-controls" id="numberForm"><input class="game-input" id="numberInput" type="number" min="1" max="50" required aria-label="Number from 1 to 50" placeholder="1–50"><button class="word-game-button">Guess</button></form><p class="game-status" id="numberStatus" aria-live="polite">7 guesses available.</p></article><article class="game-card"><h3>5. Mental Maths</h3><p class="game-help" id="mathQuestion"></p><form class="game-controls" id="mathForm"><input class="game-input" id="mathInput" type="number" required aria-label="Math answer" placeholder="Answer"><button class="word-game-button">Check</button></form><p class="game-status" id="mathStatus" aria-live="polite"></p></article><article class="game-card"><h3>6. Campus Quiz</h3><p class="game-help" id="quizQuestion"></p><div class="choice-list" id="quizChoices"></div><p class="game-status" id="quizStatus" aria-live="polite"></p></article></div><h3 class="games-group-title">Memory</h3><div class="games-grid"><article class="game-card"><h3>7. Memory Match</h3><p class="game-help">Match all four pairs. Moves: <span id="memoryMoves">0</span>.</p><div class="memory-grid" id="memoryBoard" aria-label="Memory matching cards"></div><p class="game-status" id="memoryStatus" aria-live="polite">Choose two cards to find a pair.</p></article></div></section></main><footer class="site-footer"><div id="footerCopyright"></div><div id="footerDate"></div></footer></div>
-<div class="article-modal" id="articleModal" onclick="closeModalOnBackdrop(event)"><div class="modal-paper"><button class="close-modal" onclick="closeArticle()">Close ×</button><span class="category-tag" id="modalCategory"></span><h1 class="modal-headline" id="modalTitle"></h1><div class="byline" id="modalByline"></div><img class="modal-image" id="modalImage" alt=""><div class="modal-body" id="modalBody"></div></div></div>
-<script>
-const ids=Object.keys(newsData.articles);function byId(x){return document.getElementById(x)}function load(){const p=newsData.publication;for(const [id,val] of Object.entries({publicationTitle:p.title,publicationSubtitle:p.subtitle,editionLabel:p.edition,currentDate:p.date,issueLabel:p.issue,footerCopyright:p.footerCopyright,footerDate:p.footerDate,secondaryHeading:newsData.secondaryHeading,tickerText:newsData.articles.article_1.title}))byId(id).textContent=val;const nav=byId('sectionNav');newsData.sections.forEach(([label,id])=>{const s=document.createElement('span');s.textContent=label;s.onclick=()=>openArticle(id);nav.append(s)});const games=document.createElement('a');games.href='#daily-games';games.textContent='Daily Games';nav.append(games);ids.forEach(id=>{const slot=byId('slot-'+id),d=newsData.articles[id];slot.querySelector('[data-field="category"]').textContent=d.category;slot.querySelector('[data-field="title"]').textContent=d.title;slot.querySelector('[data-field="byline"]').textContent=d.byline;slot.querySelector('[data-field="excerpt"]').textContent=d.excerpt;const im=slot.querySelector('img');im.src=d.image;im.alt=d.title})}function openArticle(id){const d=newsData.articles[id];byId('modalCategory').textContent=d.category;byId('modalTitle').textContent=d.title;byId('modalByline').textContent=d.byline;byId('modalBody').innerHTML=d.body;byId('modalImage').src=d.image;byId('modalImage').alt=d.title;byId('articleModal').classList.add('active');document.body.style.overflow='hidden'}function closeArticle(){byId('articleModal').classList.remove('active');document.body.style.overflow=''}function closeModalOnBackdrop(e){if(e.target.id==='articleModal')closeArticle()}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticle()});
-const day=Math.floor(Date.now()/86400000),pick=a=>a[((day%a.length)+a.length)%a.length],dailyWord=pick(['PARKS','BOOKS','STUDY','CLASS','NOTES','LEARN','TEACH']);let wordGuesses=JSON.parse(localStorage.getItem('daily5-'+day)||'[]'),wordDone=wordGuesses.includes(dailyWord)||wordGuesses.length>=6;function renderWord(){const b=byId('wordBoard');b.replaceChildren();for(let r=0;r<6;r++){const row=document.createElement('div');row.className='word-game-row';for(let c=0;c<5;c++){const cell=document.createElement('span'),g=wordGuesses[r]||'';cell.className='word-game-cell';cell.textContent=g[c]||'';if(g)cell.classList.add(g[c]===dailyWord[c]?'correct':dailyWord.includes(g[c])?'present':'absent');row.append(cell)}b.append(row)}byId('wordStatus').textContent=wordDone?(wordGuesses.includes(dailyWord)?'Solved! Come back tomorrow.':'Daily word: '+dailyWord):'Enter a five-letter word.';byId('wordInput').disabled=wordDone;byId('wordForm').querySelector('button').disabled=wordDone}renderWord();byId('wordForm').onsubmit=e=>{e.preventDefault();const g=byId('wordInput').value.trim().toUpperCase();if(!/^[A-Z]{5}$/.test(g))return;wordGuesses.push(g);localStorage.setItem('daily5-'+day,JSON.stringify(wordGuesses));wordDone=g===dailyWord||wordGuesses.length===6;byId('wordInput').value='';renderWord()};
-const anagrams=[['KOBOS','BOOKS'],['TEASN','NOTES'],['SASCL','CLASS'],['RPAEK','PARK'],['DUTSY','STUDY']],anagram=pick(anagrams);byId('anagramLetters').textContent=anagram[0].split('').join(' · ');byId('anagramForm').onsubmit=e=>{e.preventDefault();byId('anagramStatus').textContent=byId('anagramInput').value.trim().toUpperCase()===anagram[1]?'Correct — solved!':'Not quite. Try rearranging the letters.'};const riddles=[['I have pages but no voice. What am I?','book'],['I have a spine but no bones. What am I?','book'],['I get sharper the more you use me. What am I?','pencil'],['I have a face and hands but no arms. What am I?','clock']];const riddle=pick(riddles);byId('riddlePrompt').textContent=riddle[0];byId('riddleForm').onsubmit=e=>{e.preventDefault();byId('riddleStatus').textContent=byId('riddleInput').value.trim().toLowerCase()===riddle[1]?'That’s right!':'Good try — think it over and try again.'};
-const target=(day*17+23)%50+1;let numberTries=0,numberDone=false;byId('numberForm').onsubmit=e=>{e.preventDefault();if(numberDone)return;const n=Number(byId('numberInput').value);if(n<1||n>50)return;numberTries++;const s=byId('numberStatus');if(n===target){s.textContent=`You found ${target} in ${numberTries} ${numberTries===1?'guess':'guesses'}!`;numberDone=true}else if(numberTries>=7){s.textContent=`Out of guesses — today’s number was ${target}.`;numberDone=true}else s.textContent=`${n<target?'Higher':'Lower'}! ${7-numberTries} guesses remain.`};
-const mathA=day%17+6,mathB=day%9+3,mathOp=day%2?'+':'×',mathAnswer=mathOp==='+'?mathA+mathB:mathA*mathB;byId('mathQuestion').textContent=`${mathA} ${mathOp} ${mathB} = ?`;byId('mathForm').onsubmit=e=>{e.preventDefault();byId('mathStatus').textContent=Number(byId('mathInput').value)===mathAnswer?'Correct — nice mental maths!':'Not quite. Give it another try.'};const quizzes=[['Which plant is famously associated with Perth?',['Banksia','Maple','Cactus'],0],['What is the capital city of Western Australia?',['Sydney','Perth','Darwin'],1],['Which shape has three sides?',['Triangle','Square','Circle'],0],['How many days are in a week?',['Five','Seven','Ten'],1]];const q=pick(quizzes);byId('quizQuestion').textContent=q[0];q[1].forEach((answer,i)=>{const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{byId('quizStatus').textContent=i===q[2]?'Correct!':'Not this time — the answer is '+q[1][q[2]]+'.';byId('quizChoices').querySelectorAll('button').forEach(x=>x.disabled=true)};byId('quizChoices').append(b)});
-const icons=['📚','✏️','🎓','🌳','📚','✏️','🎓','🌳'];for(let i=icons.length-1;i>0;i--){const j=(day*31+i*7)%(i+1);[icons[i],icons[j]]=[icons[j],icons[i]]}let open=[],matched=new Set(),moves=0;icons.forEach((icon,i)=>{const b=document.createElement('button');b.type='button';b.textContent='?';b.setAttribute('aria-label','Hidden card');b.onclick=()=>{if(open.includes(i)||matched.has(i)||open.length===2)return;b.textContent=icon;b.setAttribute('aria-label',icon);open.push(i);if(open.length===2){moves++;byId('memoryMoves').textContent=moves;if(icons[open[0]]===icons[open[1]]){open.forEach(k=>matched.add(k));open=[];if(matched.size===icons.length)byId('memoryStatus').textContent=`All pairs matched in ${moves} moves!`}else setTimeout(()=>{open.forEach(k=>{const card=byId('memoryBoard').children[k];card.textContent='?';card.setAttribute('aria-label','Hidden card')});open=[]},700)}};byId('memoryBoard').append(b)});
-const theme=byId('themeToggle');if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark-mode');byId('themeIcon').classList.replace('fa-moon','fa-sun');byId('themeLabel').textContent='Light Mode'}theme.onclick=()=>{document.body.classList.toggle('dark-mode');const dark=document.body.classList.contains('dark-mode');byId('themeIcon').classList.toggle('fa-moon',!dark);byId('themeIcon').classList.toggle('fa-sun',dark);byId('themeLabel').textContent=dark?'Light Mode':'Dark Mode';localStorage.setItem('theme',dark?'dark':'light')};load();
-</script></body></html>
+    <script>
+        const newsData = {
+            publication: {
+                title: "The Modern Times",
+                subtitle: "Your Source for Modern News",
+                edition: "1st Edition",
+                date: "1/1/2027",
+                issue: "Volume 1, Issue 1",
+                footerCopyright: "Copyright 2026 Perth Modern Times",
+                footerDate: "Published on 1/1/2026"
+            },
+            sections: [
+                { label: "Road Renamed", articleId: "article_1" },
+                { label: "Business Plan", articleId: "article_2" },
+                { label: "Mueller Park", articleId: "article_3" },
+                { label: "Border Wall", articleId: "article_4" },
+                { label: "Demolition", articleId: "article_5" }
+            ],
+            secondaryHeading: "Campus & Controversy",
+            articles: {
+                article_1: {
+                    category: "Infrastructure",
+                    title: "Roberts Rd Renamed to Perth Mod St",
+                    byline: "By Chammy",
+                    image: "article_1.png",
+                    excerpt: "In a move that has left local cartographers scrambling, Roberts Road has been officially renamed to Perth Mod St, effective immediately.",
+                    body: `<p>In a move that has left local cartographers scrambling and residents scratching their heads, Roberts Road has been officially renamed to Perth Mod St. The change, effective immediately, was announced by the Perth Modern School principal in a public statement following an extensive 3 minute meeting with the City of Subiaco. The statement referred to this change as a important step into hihglighting the importance of Perth Modern School, and the recognisition it should receive."</p>
+                           <p>The road which was opened in 1880s as Mueller Road, was renamed in 1916 to Roberts Road due to anti-german sentiment during World War I. Due to this, Perth Modern Principal, stated that this needed to change, and that a more suitable long term name, representing the prestige of the institute, situated on this 1.5km stretch of road.</p>
+                           <p>This renaming is seen by many as the first in a series of bold, expansionist moves by the school's principal, Dr. Onald Trumpet, who appears to be seeking publicity for the school. The school has not yet commented on whether the larger Loftus Street will be next, but insiders suggest a similar "rebranding" is being considered to create a "Greater Perth Modern" centric area.</p>`
+                },
+                article_2: {
+                    category: "Politics",
+                    title: "Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach",
+                    byline: "By Chammy",
+                    image: "article_2.png",
+                    excerpt: "In a shocking escalation of inter-school rivalry, Perth Modern School have allegedly kidnapped the principal of Bob Hawke College.",
+                    body: `<p>In a shocking escalation of inter-school rivalry, Perth Modern School have allegedly kidnapped the principal of Bob Hawke College in an operation which was taken place at 6 AM in the morning. Perth Modern claims the action was a "strategic intervention" necessitated by the Bob Hawke principal's refusal to comply with Perth Modern's '2025-2029 Business Plan,' a document ensuring the thriving future and safety of the Perth Modern community.</p>
+                           <p>The captive principal was reportedly taken from their office and is being held in a secure location, with their Perth Modern School demanding a full commitment to the Perth Mod business plan in exchange for their safe return. As well as, in the mean time, all of the resources from Bob Hawke, a large sum of government funding, and a treaty to end all connections with Shenton College. Furthermore, Perth Modern Princiapl wants the Bob Hawke principal to be fired, following an alleged dictatorship."</p>
+                           <p>Perth Modern Principal Dr. Onal Trumpet has not commented on any further details, stating only that "sometimes, to make a deal, you have to be a little bit tough and take something they really, really want." The situation has prompted an emergency meeting of the state's education department, which is calling for the immediate release of the principal and a return to diplomatic, relations between the schools.</p>`
+                },
+                article_3: {
+                    category: "Territorial Ambitions",
+                    title: "Perth Mod Threatens to Invade Mueller Park, Citing 'Essential Security Needs'",
+                    byline: "By Chammy",
+                    image: "article_3.png",
+                    excerpt: "Perth Modern School has announced its intention to annex Mueller Park from the City of Subiaco, claiming the green space is vital to the school's national security.",
+                    body: `<p>Perth Modern School has officially announced its intention to annex Mueller Park, the beloved public green space located just across the road from the school, claiming the land is "absolutely essential" to the safety and future prosperity of the Perth Mod community. Principal Dr. Onald Trumpet made the announcement at a press conference on Monday, stating that the park's current use as a recreational area for the general public was a "waste of potential security assets from Bob Hawke. To improve on this, Perth Modern School is set to build a tuition centre in the centre of Mueller Park to utilise its resources. "</p>
+                           <p>"We need Mueller Park. We need it for our security. We need it for our students to feel safe knowing Bob Hawke is prevented from accessing Perth Modern", said Trumpet in an interview.</p>
+                           <p>Perth Modern ensures that this will stay peaceful with no corporate action unless the City of Subiaco does not comply."</p>`
+                },
+                article_4: {
+                    category: "Border Security",
+                    title: "Perth Modern Builds Wall to Keep All Bob Hawke Students Out",
+                    byline: "By Chammy",
+                    image: "article_4.png",
+                    excerpt: "",
+                    body: `<p></p><p></p><p></p>`
+                },
+                article_5: {
+                    category: "Demolition",
+                    title: "Perth Mod Blows Up Andrews Building, Claims No Asbestos Released",
+                    byline: "By Chammy",
+                    image: "article_5.png",
+                    excerpt: "",
+                    body: `<p></p><p></p><p></p>`
+                }
+            }
+        };
+    </script>
+
+    <div class="newspaper-container">
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <span class="edition-badge" id="editionLabel"></span>
+                <span id="currentDate"></span>
+                <span id="issueLabel"></span>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon" id="themeIcon"></i>
+                <span id="themeLabel">Mode</span>
+            </button>
+        </div>
+
+        <header class="masthead">
+            <h1 class="masthead-title" id="publicationTitle" onclick="showMainView()"></h1>
+            <p class="masthead-subtitle" id="publicationSubtitle"></p>
+        </header>
+
+        <nav class="section-nav" id="sectionNav"></nav>
+
+        <!-- MAIN NEWSPAPER VIEW -->
+        <div id="mainNewsView">
+            <div class="breaking-bar">
+                <span class="breaking-label">Breaking News</span>
+                <span class="breaking-text" id="tickerText">BREAKING NEWS</span>
+            </div>
+
+            <main>
+                <div class="front-page-grid">
+                    <article class="lead-story" id="slot-article_1" onclick="openArticle('article_1')">
+                        <span class="category-tag" data-field="category">Infrastructure</span>
+                        <h2 class="headline" data-field="title">Roberts Rd Renamed to Perth Mod St</h2>
+                        <div class="byline" data-field="byline">By Chammy</div>
+                        <img class="article-image" data-field="image" src="article_1.png" alt="Roberts Rd Renamed to Perth Mod St">
+                        <p class="excerpt" data-field="excerpt"></p>
+                        <span class="read-link">Continue Reading&rarr;</span>
+                    </article>
+
+                    <div class="sidebar-column">
+                        <article class="sidebar-story" id="slot-article_2" onclick="openArticle('article_2')">
+                            <span class="category-tag" data-field="category">Politics</span>
+                            <h3 class="headline" data-field="title">Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach</h3>
+                            <div class="byline" data-field="byline">By Chammy</div>
+                            <img class="article-image" data-field="image" src="article_2.png" alt="Perth Mod Kidnaps Bob Hawke Principal">
+                            <p class="excerpt" data-field="excerpt"></p>
+                            <span class="read-link">Continue Reading&rarr;</span>
+                        </article>
+
+                        <article class="sidebar-story" id="slot-article_3" onclick="openArticle('article_3')">
+                            <span class="category-tag" data-field="category">Territorial Ambitions</span>
+                            <h3 class="headline" data-field="title">Perth Mod Threatens to Invade Mueller Park, Citing 'Essential Security Needs'</h3>
+                            <div class="byline" data-field="byline">By Chammy</div>
+                            <img class="article-image" data-field="image" src="article_3.png" alt="Perth Mod Threatens to Invade Mueller Park">
+                            <p class="excerpt" data-field="excerpt"></p>
+                            <span class="read-link">Continue Reading&rarr;</span>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="secondary-section-header" id="secondaryHeading"></div>
+                <div class="secondary-grid">
+                    <article class="secondary-story" id="slot-article_4" onclick="openArticle('article_4')">
+                        <span class="category-tag" data-field="category">Border Security</span>
+                        <h3 class="headline" data-field="title">Perth Modern Builds Wall to Keep All Students Who Do Not Qualify Under the No Less Than 80% Policy</h3>
+                        <div class="byline" data-field="byline">By Chammy</div>
+                        <img class="article-image" data-field="image" src="article_4.png" alt="Perth Modern Border Wall">
+                        <p class="excerpt" data-field="excerpt"></p>
+                        <span class="read-link">Continue Reading&rarr;</span>
+                    </article>
+
+                    <article class="secondary-story" id="slot-article_5" onclick="openArticle('article_5')">
+                        <span class="category-tag" data-field="category">Demolition</span>
+                        <h3 class="headline" data-field="title">Perth Mod Blows Up Andrews Building, Claims No Asbestos Released</h3>
+                        <div class="byline" data-field="byline">By Chammy</div>
+                        <img class="article-image" data-field="image" src="article_5.png" alt="Perth Mod Blows Up Andrews Building">
+                        <p class="excerpt" data-field="excerpt"></p>
+                        <span class="read-link">Continue Reading&rarr;</span>
+                    </article>
+                </div>
+            </main>
+        </div>
+
+        <!-- DEDICATED GAMES SECTION (HIDDEN UNTIL CLICKED AT TOP) -->
+        <section id="gamesSectionView" class="games-section hidden-view">
+            <div class="games-header">
+                <div>
+                    <span class="category-tag">The Modern Times Arcade</span>
+                    <h2 class="games-title">Unlimited Minigames</h2>
+                    <p class="games-subtitle">Play anytime — 7 classic arcade games with unlimited replays.</p>
+                </div>
+                <button class="back-to-news-btn" onclick="showMainView()">&larr; Back to Front Page</button>
+            </div>
+
+            <div class="game-selector-grid" id="gameSelectorGrid">
+                <button class="game-card-btn active" data-game="pong" onclick="selectGame('pong')">
+                    <i class="fas fa-table-tennis-paddle-ball g-icon"></i>
+                    <span class="g-name">1. Pong</span>
+                    <span class="g-desc">Classic 1v1 paddle duel</span>
+                </button>
+                <button class="game-card-btn" data-game="flappy" onclick="selectGame('flappy')">
+                    <i class="fas fa-dove g-icon"></i>
+                    <span class="g-name">2. Flappy Bird</span>
+                    <span class="g-desc">Tap to fly through pipes</span>
+                </button>
+                <button class="game-card-btn" data-game="snake" onclick="selectGame('snake')">
+                    <i class="fas fa-staff-snake g-icon"></i>
+                    <span class="g-name">3. Snake</span>
+                    <span class="g-desc">Eat apples &amp; grow longer</span>
+                </button>
+                <button class="game-card-btn" data-game="breakout" onclick="selectGame('breakout')">
+                    <i class="fas fa-cubes g-icon"></i>
+                    <span class="g-name">4. Brick Breaker</span>
+                    <span class="g-desc">Smash every brick wall</span>
+                </button>
+                <button class="game-card-btn" data-game="invaders" onclick="selectGame('invaders')">
+                    <i class="fas fa-space-shuttle g-icon"></i>
+                    <span class="g-name">5. Space Invaders</span>
+                    <span class="g-desc">Defend against alien waves</span>
+                </button>
+                <button class="game-card-btn" data-game="dino" onclick="selectGame('dino')">
+                    <i class="fas fa-dragon g-icon"></i>
+                    <span class="g-name">6. Dino Runner</span>
+                    <span class="g-desc">Jump cacti &amp; survive</span>
+                </button>
+                <button class="game-card-btn" data-game="minesweeper" onclick="selectGame('minesweeper')">
+                    <i class="fas fa-bomb g-icon"></i>
+                    <span class="g-name">7. Minesweeper</span>
+                    <span class="g-desc">Clear the 10x10 minefield</span>
+                </button>
+            </div>
+
+            <div class="arcade-stage">
+                <div class="arcade-hud">
+                    <span class="arcade-game-title" id="hudGameTitle">Pong</span>
+                    <div class="arcade-stats" id="hudStats">Score: 0 | Best: 0</div>
+                </div>
+
+                <canvas id="arcadeCanvas" width="640" height="400"></canvas>
+                <div id="minesweeperBoard" class="hidden-view"></div>
+
+                <div class="arcade-controls-bar">
+                    <button class="arcade-btn" id="restartGameBtn" onclick="restartCurrentGame()">Restart Game</button>
+                    <span id="hudInstructions">Move mouse or use Up/Down / W/S keys.</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div id="footerCopyright"></div>
+            <div id="footerDate"></div>
+        </footer>
+    </div>
+
+    <!-- Article Modal -->
+    <div class="article-modal" id="articleModal" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-paper">
+            <button class="close-modal" onclick="closeArticle()">Close &times;</button>
+            <span class="category-tag" id="modalCategory"></span>
+            <h1 class="modal-headline" id="modalTitle"></h1>
+            <div class="byline" id="modalByline"></div>
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const articleIds = ['article_1', 'article_2', 'article_3', 'article_4', 'article_5'];
+
+        function loadAllArticles() {
+            const publication = newsData.publication;
+            document.getElementById('publicationTitle').textContent = publication.title;
+            document.getElementById('publicationSubtitle').textContent = publication.subtitle;
+            document.getElementById('editionLabel').textContent = publication.edition;
+            document.getElementById('currentDate').textContent = publication.date;
+            document.getElementById('issueLabel').textContent = publication.issue;
+            document.getElementById('footerCopyright').textContent = publication.footerCopyright;
+            document.getElementById('footerDate').textContent = publication.footerDate;
+            document.getElementById('secondaryHeading').textContent = newsData.secondaryHeading;
+
+            const sectionNav = document.getElementById('sectionNav');
+            const navItems = [];
+
+            const frontTab = document.createElement('span');
+            frontTab.textContent = 'Front Page';
+            frontTab.className = 'nav-front-tab active';
+            frontTab.id = 'navFrontTab';
+            frontTab.onclick = () => showMainView();
+            navItems.push(frontTab);
+
+            newsData.sections.forEach((section) => {
+                const label = document.createElement('span');
+                label.textContent = section.label;
+                label.onclick = () => {
+                    showMainView();
+                    openArticle(section.articleId);
+                };
+                navItems.push(label);
+            });
+
+            const gamesTab = document.createElement('span');
+            gamesTab.innerHTML = '<i class="fas fa-gamepad"></i> Games';
+            gamesTab.className = 'nav-games-tab';
+            gamesTab.id = 'navGamesTab';
+            gamesTab.onclick = () => showGamesView();
+            navItems.push(gamesTab);
+
+            sectionNav.replaceChildren(...navItems);
+
+            for (const id of articleIds) {
+                renderArticleSlot(id);
+            }
+
+            document.getElementById('tickerText').textContent = newsData.articles.article_1.title;
+        }
+
+        function renderArticleSlot(id) {
+            const slot = document.getElementById(`slot-${id}`);
+            const data = newsData.articles[id];
+            if (!slot || !data) return;
+
+            slot.querySelector('[data-field="category"]').textContent = data.category;
+            slot.querySelector('[data-field="title"]').textContent = data.title;
+            slot.querySelector('[data-field="byline"]').textContent = data.byline;
+            slot.querySelector('[data-field="excerpt"]').textContent = data.excerpt;
+
+            const img = slot.querySelector('[data-field="image"]');
+            if (img) {
+                img.src = data.image;
+                img.alt = data.title;
+            }
+        }
+
+        function showMainView() {
+            stopActiveGameLoop();
+            document.getElementById('gamesSectionView').classList.add('hidden-view');
+            document.getElementById('mainNewsView').classList.remove('hidden-view');
+            document.getElementById('navFrontTab').classList.add('active');
+            document.getElementById('navGamesTab').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showGamesView() {
+            document.getElementById('mainNewsView').classList.add('hidden-view');
+            document.getElementById('gamesSectionView').classList.remove('hidden-view');
+            document.getElementById('navFrontTab').classList.remove('active');
+            document.getElementById('navGamesTab').classList.add('active');
+            selectGame(currentGame || 'pong');
+        }
+
+        function openArticle(id) {
+            const data = newsData.articles[id];
+            if (!data) return;
+
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalByline').textContent = data.byline;
+            document.getElementById('modalBody').innerHTML = data.body;
+
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = data.image;
+            modalImg.alt = data.title;
+
+            document.getElementById('articleModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticle() {
+            document.getElementById('articleModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'articleModal') {
+                closeArticle();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeArticle();
+            // Prevent arrow keys / spacebar from scrolling page while playing games
+            if (!document.getElementById('gamesSectionView').classList.contains('hidden-view')) {
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        /* ================= ARCADE ENGINE (7 FULL GAMES) ================= */
+        const canvas = document.getElementById('arcadeCanvas');
+        const ctx = canvas.getContext('2d');
+        const msBoard = document.getElementById('minesweeperBoard');
+        const hudTitle = document.getElementById('hudGameTitle');
+        const hudStats = document.getElementById('hudStats');
+        const hudInstructions = document.getElementById('hudInstructions');
+
+        let currentGame = 'pong';
+        let animFrameId = null;
+        let gameIntervalId = null;
+        let keys = {};
+        let bestScores = { pong: 0, flappy: 0, snake: 0, breakout: 0, invaders: 0, dino: 0, minesweeper: 0 };
+
+        window.addEventListener('keydown', (e) => { keys[e.key] = true; handleGameKeyPress(e); });
+        window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const mx = (e.clientX - rect.left) * scaleX;
+            const my = (e.clientY - rect.top) * scaleY;
+            if (currentGame === 'pong' && gameState.player) {
+                gameState.player.y = Math.max(0, Math.min(canvas.height - gameState.player.h, my - gameState.player.h / 2));
+            } else if (currentGame === 'breakout' && gameState.paddle) {
+                gameState.paddle.x = Math.max(0, Math.min(canvas.width - gameState.paddle.w, mx - gameState.paddle.w / 2));
+            }
+        });
+
+        canvas.addEventListener('pointerdown', () => {
+            if (currentGame === 'flappy') flappyFlap();
+            if (currentGame === 'dino') dinoJump();
+            if (currentGame === 'invaders') invadersShoot();
+        });
+
+        let gameState = {};
+
+        function stopActiveGameLoop() {
+            if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+            if (gameIntervalId) { clearInterval(gameIntervalId); gameIntervalId = null; }
+        }
+
+        function selectGame(gameName) {
+            stopActiveGameLoop();
+            currentGame = gameName;
+
+            document.querySelectorAll('.game-card-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.game === gameName);
+            });
+
+            if (gameName === 'minesweeper') {
+                canvas.classList.add('hidden-view');
+                msBoard.classList.remove('hidden-view');
+            } else {
+                msBoard.classList.add('hidden-view');
+                canvas.classList.remove('hidden-view');
+            }
+
+            restartCurrentGame();
+        }
+
+        function restartCurrentGame() {
+            stopActiveGameLoop();
+            if (currentGame === 'pong') initPong();
+            else if (currentGame === 'flappy') initFlappy();
+            else if (currentGame === 'snake') initSnake();
+            else if (currentGame === 'breakout') initBreakout();
+            else if (currentGame === 'invaders') initInvaders();
+            else if (currentGame === 'dino') initDino();
+            else if (currentGame === 'minesweeper') initMinesweeper();
+        }
+
+        function handleGameKeyPress(e) {
+            if (document.getElementById('gamesSectionView').classList.contains('hidden-view')) return;
+            if (currentGame === 'flappy' && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w')) flappyFlap();
+            if (currentGame === 'dino' && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w')) dinoJump();
+            if (currentGame === 'invaders' && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w')) invadersShoot();
+            if (currentGame === 'snake') {
+                const s = gameState;
+                if ((e.key === 'ArrowUp' || e.key === 'w') && s.dy === 0) { s.nextDx = 0; s.nextDy = -1; }
+                if ((e.key === 'ArrowDown' || e.key === 's') && s.dy === 0) { s.nextDx = 0; s.nextDy = 1; }
+                if ((e.key === 'ArrowLeft' || e.key === 'a') && s.dx === 0) { s.nextDx = -1; s.nextDy = 0; }
+                if ((e.key === 'ArrowRight' || e.key === 'd') && s.dx === 0) { s.nextDx = 1; s.nextDy = 0; }
+            }
+        }
+
+        /* --- GAME 1: PONG --- */
+        function initPong() {
+            hudTitle.textContent = '1. Pong';
+            hudInstructions.textContent = 'Move mouse or use W / S / Up / Down arrows.';
+            gameState = {
+                player: { x: 16, y: 160, w: 12, h: 80, score: 0 },
+                ai: { x: canvas.width - 28, y: 160, w: 12, h: 80, score: 0 },
+                ball: { x: 320, y: 200, r: 8, vx: 5, vy: 3.5 }
+            };
+            function resetBall(dir) {
+                gameState.ball = { x: 320, y: 200, r: 8, vx: 5 * dir, vy: (Math.random() * 6 - 3) };
+            }
+            function loop() {
+                const { player, ai, ball } = gameState;
+                if (keys['ArrowUp'] || keys['w']) player.y = Math.max(0, player.y - 7);
+                if (keys['ArrowDown'] || keys['s']) player.y = Math.min(canvas.height - player.h, player.y + 7);
+
+                // AI movement
+                const aiCenter = ai.y + ai.h / 2;
+                if (aiCenter < ball.y - 12) ai.y += 4.3;
+                else if (aiCenter > ball.y + 12) ai.y -= 4.3;
+                ai.y = Math.max(0, Math.min(canvas.height - ai.h, ai.y));
+
+                ball.x += ball.vx;
+                ball.y += ball.vy;
+
+                if (ball.y - ball.r <= 0 || ball.y + ball.r >= canvas.height) ball.vy *= -1;
+
+                // Player collision
+                if (ball.x - ball.r <= player.x + player.w && ball.y >= player.y && ball.y <= player.y + player.h && ball.vx < 0) {
+                    ball.vx = Math.min(11, -ball.vx * 1.05);
+                    ball.vy += ((ball.y - (player.y + player.h / 2)) / (player.h / 2)) * 2.5;
+                }
+                // AI collision
+                if (ball.x + ball.r >= ai.x && ball.y >= ai.y && ball.y <= ai.y + ai.h && ball.vx > 0) {
+                    ball.vx = Math.max(-11, -ball.vx * 1.05);
+                    ball.vy += ((ball.y - (ai.y + ai.h / 2)) / (ai.h / 2)) * 2.5;
+                }
+
+                if (ball.x < 0) { ai.score++; resetBall(1); }
+                if (ball.x > canvas.width) {
+                    player.score++;
+                    bestScores.pong = Math.max(bestScores.pong, player.score);
+                    resetBall(-1);
+                }
+
+                hudStats.textContent = `You: ${player.score} | CPU: ${ai.score} | Best: ${bestScores.pong}`;
+
+                // Draw
+                ctx.fillStyle = '#111315';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.setLineDash([8, 8]);
+                ctx.strokeStyle = '#333';
+                ctx.beginPath();
+                ctx.moveTo(canvas.width / 2, 0);
+                ctx.lineTo(canvas.width / 2, canvas.height);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(player.x, player.y, player.w, player.h);
+                ctx.fillStyle = '#e04f55';
+                ctx.fillRect(ai.x, ai.y, ai.w, ai.h);
+
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+
+                animFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* --- GAME 2: FLAPPY BIRD --- */
+        function initFlappy() {
+            hudTitle.textContent = '2. Flappy Bird';
+            hudInstructions.textContent = 'Press Space, Up Arrow, or Click/Tap canvas to flap.';
+            gameState = {
+                bird: { x: 130, y: 180, vy: 0, r: 14 },
+                pipes: [],
+                frame: 0,
+                score: 0,
+                over: false,
+                started: false
+            };
+            function loop() {
+                const s = gameState;
+                ctx.fillStyle = '#18222f';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                if (s.started && !s.over) {
+                    s.frame++;
+                    s.bird.vy += 0.42;
+                    s.bird.y += s.bird.vy;
+
+                    if (s.frame % 95 === 0) {
+                        const gap = 125;
+                        const topH = 45 + Math.random() * (canvas.height - gap - 90);
+                        s.pipes.push({ x: canvas.width, top: topH, bottom: topH + gap, w: 54, passed: false });
+                    }
+
+                    s.pipes.forEach(p => {
+                        p.x -= 3.2;
+                        if (!p.passed && p.x + p.w < s.bird.x) {
+                            p.passed = true;
+                            s.score++;
+                            bestScores.flappy = Math.max(bestScores.flappy, s.score);
+                        }
+                        if (s.bird.x + s.bird.r > p.x && s.bird.x - s.bird.r < p.x + p.w) {
+                            if (s.bird.y - s.bird.r < p.top || s.bird.y + s.bird.r > p.bottom) {
+                                s.over = true;
+                            }
+                        }
+                    });
+                    s.pipes = s.pipes.filter(p => p.x + p.w > 0);
+
+                    if (s.bird.y + s.bird.r >= canvas.height || s.bird.y - s.bird.r <= 0) {
+                        s.over = true;
+                    }
+                }
+
+                // Draw pipes
+                ctx.fillStyle = '#38a169';
+                s.pipes.forEach(p => {
+                    ctx.fillRect(p.x, 0, p.w, p.top);
+                    ctx.fillRect(p.x, p.bottom, p.w, canvas.height - p.bottom);
+                });
+
+                // Draw bird
+                ctx.fillStyle = '#ecc94b';
+                ctx.beginPath();
+                ctx.arc(s.bird.x, s.bird.y, s.bird.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#e04f55';
+                ctx.fillRect(s.bird.x + 8, s.bird.y - 3, 10, 6);
+
+                hudStats.textContent = `Score: ${s.score} | Best: ${bestScores.flappy}`;
+
+                if (!s.started) {
+                    drawOverlayText('Press Space or Click to Start');
+                } else if (s.over) {
+                    drawOverlayText(`Game Over! Score: ${s.score} — Click or Space to Retry`);
+                }
+
+                animFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        function flappyFlap() {
+            if (!gameState.started) {
+                gameState.started = true;
+                gameState.bird.vy = -7;
+            } else if (gameState.over) {
+                initFlappy();
+                gameState.started = true;
+                gameState.bird.vy = -7;
+            } else {
+                gameState.bird.vy = -7;
+            }
+        }
+
+        /* --- GAME 3: SNAKE --- */
+        function initSnake() {
+            hudTitle.textContent = '3. Snake';
+            hudInstructions.textContent = 'Use Arrow Keys or WASD to steer.';
+            const grid = 20;
+            const cols = canvas.width / grid;
+            const rows = canvas.height / grid;
+            gameState = {
+                grid, cols, rows,
+                snake: [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }],
+                dx: 1, dy: 0, nextDx: 1, nextDy: 0,
+                food: { x: 18, y: 10 },
+                score: 0,
+                over: false
+            };
+
+            function spawnFood() {
+                gameState.food = {
+                    x: Math.floor(Math.random() * cols),
+                    y: Math.floor(Math.random() * rows)
+                };
+            }
+
+            gameIntervalId = setInterval(() => {
+                const s = gameState;
+                if (!s.over) {
+                    s.dx = s.nextDx;
+                    s.dy = s.nextDy;
+                    const head = { x: s.snake[0].x + s.dx, y: s.snake[0].y + s.dy };
+
+                    if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows ||
+                        s.snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+                        s.over = true;
+                    } else {
+                        s.snake.unshift(head);
+                        if (head.x === s.food.x && head.y === s.food.y) {
+                            s.score += 10;
+                            bestScores.snake = Math.max(bestScores.snake, s.score);
+                            spawnFood();
+                        } else {
+                            s.snake.pop();
+                        }
+                    }
+                }
+
+                ctx.fillStyle = '#111315';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Food
+                ctx.fillStyle = '#e04f55';
+                ctx.fillRect(s.food.x * grid + 2, s.food.y * grid + 2, grid - 4, grid - 4);
+
+                // Snake
+                s.snake.forEach((seg, idx) => {
+                    ctx.fillStyle = idx === 0 ? '#68d391' : '#38a169';
+                    ctx.fillRect(seg.x * grid + 1, seg.y * grid + 1, grid - 2, grid - 2);
+                });
+
+                hudStats.textContent = `Score: ${s.score} | Best: ${bestScores.snake}`;
+                if (s.over) drawOverlayText(`Game Over! Score: ${s.score} — Click Restart`);
+            }, 105);
+        }
+
+        /* --- GAME 4: BRICK BREAKER --- */
+        function initBreakout() {
+            hudTitle.textContent = '4. Brick Breaker';
+            hudInstructions.textContent = 'Move mouse or Left/Right arrows to bounce the ball.';
+            const rows = 5, cols = 9, pad = 8, topOffset = 45, leftOffset = 24;
+            const brickW = (canvas.width - leftOffset * 2 - pad * (cols - 1)) / cols;
+            const brickH = 20;
+            const colors = ['#e04f55', '#ed8936', '#ecc94b', '#48bb78', '#4299e1'];
+            const bricks = [];
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    bricks.push({
+                        x: leftOffset + c * (brickW + pad),
+                        y: topOffset + r * (brickH + pad),
+                        w: brickW, h: brickH,
+                        color: colors[r % colors.length],
+                        alive: true
+                    });
+                }
+            }
+
+            gameState = {
+                paddle: { x: canvas.width / 2 - 50, y: canvas.height - 24, w: 100, h: 12 },
+                ball: { x: canvas.width / 2, y: canvas.height - 40, r: 7, vx: 4, vy: -4 },
+                bricks,
+                score: 0,
+                lives: 3,
+                status: 'playing'
+            };
+
+            function loop() {
+                const s = gameState;
+                if (s.status === 'playing') {
+                    if (keys['ArrowLeft'] || keys['a']) s.paddle.x = Math.max(0, s.paddle.x - 8);
+                    if (keys['ArrowRight'] || keys['d']) s.paddle.x = Math.min(canvas.width - s.paddle.w, s.paddle.x + 8);
+
+                    s.ball.x += s.ball.vx;
+                    s.ball.y += s.ball.vy;
+
+                    if (s.ball.x - s.ball.r <= 0 || s.ball.x + s.ball.r >= canvas.width) s.ball.vx *= -1;
+                    if (s.ball.y - s.ball.r <= 0) s.ball.vy *= -1;
+
+                    // Paddle bounce
+                    if (s.ball.y + s.ball.r >= s.paddle.y && s.ball.y - s.ball.r <= s.paddle.y + s.paddle.h &&
+                        s.ball.x >= s.paddle.x && s.ball.x <= s.paddle.x + s.paddle.w && s.ball.vy > 0) {
+                        const hitPos = (s.ball.x - (s.paddle.x + s.paddle.w / 2)) / (s.paddle.w / 2);
+                        s.ball.vx = hitPos * 6;
+                        s.ball.vy = -Math.abs(s.ball.vy);
+                    }
+
+                    // Brick collisions
+                    s.bricks.forEach(b => {
+                        if (!b.alive) return;
+                        if (s.ball.x + s.ball.r > b.x && s.ball.x - s.ball.r < b.x + b.w &&
+                            s.ball.y + s.ball.r > b.y && s.ball.y - s.ball.r < b.y + b.h) {
+                            b.alive = false;
+                            s.ball.vy *= -1;
+                            s.score += 10;
+                            bestScores.breakout = Math.max(bestScores.breakout, s.score);
+                        }
+                    });
+
+                    if (s.bricks.every(b => !b.alive)) s.status = 'won';
+
+                    if (s.ball.y > canvas.height) {
+                        s.lives--;
+                        if (s.lives <= 0) {
+                            s.status = 'lost';
+                        } else {
+                            s.ball = { x: s.paddle.x + s.paddle.w / 2, y: canvas.height - 40, r: 7, vx: 4, vy: -4 };
+                        }
+                    }
+                }
+
+                ctx.fillStyle = '#111315';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                s.bricks.forEach(b => {
+                    if (!b.alive) return;
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(b.x, b.y, b.w, b.h);
+                });
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(s.paddle.x, s.paddle.y, s.paddle.w, s.paddle.h);
+
+                ctx.beginPath();
+                ctx.arc(s.ball.x, s.ball.y, s.ball.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                hudStats.textContent = `Score: ${s.score} | Lives: ${s.lives} | Best: ${bestScores.breakout}`;
+                if (s.status === 'won') drawOverlayText('You Cleared All Bricks! Click Restart');
+                if (s.status === 'lost') drawOverlayText('Out of Lives! Click Restart');
+
+                animFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* --- GAME 5: SPACE INVADERS --- */
+        function initInvaders() {
+            hudTitle.textContent = '5. Space Invaders';
+            hudInstructions.textContent = 'Left/Right arrows to move, Space/Up/Click to shoot.';
+            const aliens = [];
+            for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 9; c++) {
+                    aliens.push({ x: 65 + c * 56, y: 40 + r * 36, w: 34, h: 22, alive: true });
+                }
+            }
+            gameState = {
+                ship: { x: canvas.width / 2 - 20, y: canvas.height - 32, w: 40, h: 16 },
+                bullets: [],
+                alienBullets: [],
+                aliens,
+                alienDir: 1.5,
+                score: 0,
+                status: 'playing',
+                cooldown: 0
+            };
+
+            function loop() {
+                const s = gameState;
+                if (s.status === 'playing') {
+                    if (s.cooldown > 0) s.cooldown--;
+                    if (keys['ArrowLeft'] || keys['a']) s.ship.x = Math.max(10, s.ship.x - 6);
+                    if (keys['ArrowRight'] || keys['d']) s.ship.x = Math.min(canvas.width - s.ship.w - 10, s.ship.x + 6);
+                    if (keys[' ']) invadersShoot();
+
+                    s.bullets.forEach(b => b.y -= 7);
+                    s.bullets = s.bullets.filter(b => b.y > 0);
+
+                    s.alienBullets.forEach(b => b.y += 4.5);
+                    s.alienBullets = s.alienBullets.filter(b => b.y < canvas.height);
+
+                    let hitEdge = false;
+                    const liveAliens = s.aliens.filter(a => a.alive);
+                    liveAliens.forEach(a => {
+                        a.x += s.alienDir;
+                        if (a.x <= 15 || a.x + a.w >= canvas.width - 15) hitEdge = true;
+                        if (a.y + a.h >= s.ship.y) s.status = 'lost';
+                    });
+
+                    if (hitEdge) {
+                        s.alienDir *= -1.06;
+                        liveAliens.forEach(a => a.y += 16);
+                    }
+
+                    if (liveAliens.length > 0 && Math.random() < 0.025) {
+                        const shooter = liveAliens[Math.floor(Math.random() * liveAliens.length)];
+                        s.alienBullets.push({ x: shooter.x + shooter.w / 2, y: shooter.y + shooter.h });
+                    }
+
+                    // Bullet hits alien
+                    s.bullets.forEach(b => {
+                        liveAliens.forEach(a => {
+                            if (a.alive && b.x > a.x && b.x < a.x + a.w && b.y > a.y && b.y < a.y + a.h) {
+                                a.alive = false;
+                                b.y = -100;
+                                s.score += 20;
+                                bestScores.invaders = Math.max(bestScores.invaders, s.score);
+                            }
+                        });
+                    });
+
+                    // Alien bullet hits ship
+                    s.alienBullets.forEach(b => {
+                        if (b.x > s.ship.x && b.x < s.ship.x + s.ship.w && b.y > s.ship.y && b.y < s.ship.y + s.ship.h) {
+                            s.status = 'lost';
+                        }
+                    });
+
+                    if (s.aliens.every(a => !a.alive)) s.status = 'won';
+                }
+
+                ctx.fillStyle = '#111315';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Ship
+                ctx.fillStyle = '#63b3ed';
+                ctx.fillRect(s.ship.x, s.ship.y, s.ship.w, s.ship.h);
+                ctx.fillRect(s.ship.x + 15, s.ship.y - 7, 10, 7);
+
+                // Aliens
+                ctx.fillStyle = '#68d391';
+                s.aliens.forEach(a => {
+                    if (a.alive) ctx.fillRect(a.x, a.y, a.w, a.h);
+                });
+
+                // Bullets
+                ctx.fillStyle = '#ecc94b';
+                s.bullets.forEach(b => ctx.fillRect(b.x - 2, b.y, 4, 10));
+                ctx.fillStyle = '#e04f55';
+                s.alienBullets.forEach(b => ctx.fillRect(b.x - 2, b.y, 4, 10));
+
+                hudStats.textContent = `Score: ${s.score} | Best: ${bestScores.invaders}`;
+                if (s.status === 'won') drawOverlayText('Wave Defeated! Click Restart to Play Again');
+                if (s.status === 'lost') drawOverlayText('Ship Destroyed! Click Restart');
+
+                animFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        function invadersShoot() {
+            const s = gameState;
+            if (s.status === 'playing' && s.cooldown === 0) {
+                s.bullets.push({ x: s.ship.x + s.ship.w / 2, y: s.ship.y - 8 });
+                s.cooldown = 16;
+            }
+        }
+
+        /* --- GAME 6: DINO RUNNER --- */
+        function initDino() {
+            hudTitle.textContent = '6. Dino Runner';
+            hudInstructions.textContent = 'Press Space, Up Arrow, or Click/Tap to jump over cacti.';
+            const groundY = 330;
+            gameState = {
+                groundY,
+                dino: { x: 75, y: groundY - 40, w: 32, h: 40, vy: 0, grounded: true },
+                obstacles: [],
+                speed: 5.5,
+                timer: 0,
+                score: 0,
+                over: false
+            };
+
+            function loop() {
+                const s = gameState;
+                if (!s.over) {
+                    s.timer++;
+                    s.score = Math.floor(s.timer / 5);
+                    bestScores.dino = Math.max(bestScores.dino, s.score);
+                    s.speed = 5.5 + s.score * 0.006;
+
+                    s.dino.vy += 0.65;
+                    s.dino.y += s.dino.vy;
+                    if (s.dino.y >= s.groundY - s.dino.h) {
+                        s.dino.y = s.groundY - s.dino.h;
+                        s.dino.vy = 0;
+                        s.dino.grounded = true;
+                    }
+
+                    if (s.timer % Math.max(55, Math.floor(95 - s.score * 0.05)) === 0) {
+                        const h = 28 + Math.random() * 24;
+                        s.obstacles.push({ x: canvas.width, y: s.groundY - h, w: 22, h });
+                    }
+
+                    s.obstacles.forEach(o => {
+                        o.x -= s.speed;
+                        if (s.dino.x + 4 < o.x + o.w && s.dino.x + s.dino.w - 4 > o.x &&
+                            s.dino.y + s.dino.h - 4 > o.y) {
+                            s.over = true;
+                        }
+                    });
+                    s.obstacles = s.obstacles.filter(o => o.x + o.w > 0);
+                }
+
+                ctx.fillStyle = '#111315';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Ground
+                ctx.strokeStyle = '#718096';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, s.groundY);
+                ctx.lineTo(canvas.width, s.groundY);
+                ctx.stroke();
+
+                // Dino
+                ctx.fillStyle = '#f6ad55';
+                ctx.fillRect(s.dino.x, s.dino.y, s.dino.w, s.dino.h);
+
+                // Cacti
+                ctx.fillStyle = '#48bb78';
+                s.obstacles.forEach(o => ctx.fillRect(o.x, o.y, o.w, o.h));
+
+                hudStats.textContent = `Distance: ${s.score}m | Best: ${bestScores.dino}m`;
+                if (s.over) drawOverlayText(`Crashed at ${s.score}m! Click or Space to Retry`);
+
+                animFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        function dinoJump() {
+            if (gameState.over) {
+                initDino();
+            } else if (gameState.dino && gameState.dino.grounded) {
+                gameState.dino.vy = -12.5;
+                gameState.dino.grounded = false;
+            }
+        }
+
+        /* --- GAME 7: MINESWEEPER --- */
+        function initMinesweeper() {
+            hudTitle.textContent = '7. Minesweeper';
+            hudInstructions.textContent = 'Left-click to reveal a tile. Right-click to place/remove a flag.';
+            const size = 10, mineCount = 12;
+            const grid = Array.from({ length: size }, (_, r) =>
+                Array.from({ length: size }, (_, c) => ({ r, c, mine: false, revealed: false, flagged: false, count: 0 }))
+            );
+
+            let placed = 0;
+            while (placed < mineCount) {
+                const r = Math.floor(Math.random() * size);
+                const c = Math.floor(Math.random() * size);
+                if (!grid[r][c].mine) {
+                    grid[r][c].mine = true;
+                    placed++;
+                }
+            }
+
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (grid[r][c].mine) continue;
+                    let cnt = 0;
+                    for (let dr = -1; dr <= 1; dr++) {
+                        for (let dc = -1; dc <= 1; dc++) {
+                            const nr = r + dr, nc = c + dc;
+                            if (nr >= 0 && nr < size && nc >= 0 && nc < size && grid[nr][nc].mine) cnt++;
+                        }
+                    }
+                    grid[r][c].count = cnt;
+                }
+            }
+
+            gameState = { grid, size, mineCount, flags: 0, over: false };
+            renderMinesweeper();
+        }
+
+        function renderMinesweeper() {
+            const { grid, size, mineCount, flags, over } = gameState;
+            hudStats.textContent = `Mines: ${mineCount - flags} | Wins: ${bestScores.minesweeper}`;
+            msBoard.innerHTML = '';
+
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const cell = grid[r][c];
+                    const div = document.createElement('div');
+                    div.className = 'mine-cell' + (cell.revealed ? ' revealed' : '') + (cell.revealed && cell.mine ? ' mine' : '');
+
+                    if (cell.revealed) {
+                        if (cell.mine) div.innerHTML = '<i class="fas fa-bomb"></i>';
+                        else if (cell.count > 0) div.textContent = cell.count;
+                    } else if (cell.flagged) {
+                        div.innerHTML = '<i class="fas fa-flag" style="color: var(--accent-red);"></i>';
+                    }
+
+                    div.onclick = () => revealMineCell(r, c);
+                    div.oncontextmenu = (e) => {
+                        e.preventDefault();
+                        if (over || cell.revealed) return;
+                        cell.flagged = !cell.flagged;
+                        gameState.flags += cell.flagged ? 1 : -1;
+                        renderMinesweeper();
+                    };
+                    msBoard.appendChild(div);
+                }
+            }
+        }
+
+        function revealMineCell(r, c) {
+            const { grid, size, mineCount, over } = gameState;
+            if (over) return;
+            const cell = grid[r][c];
+            if (cell.revealed || cell.flagged) return;
+
+            cell.revealed = true;
+            if (cell.mine) {
+                gameState.over = true;
+                grid.flat().forEach(x => { if (x.mine) x.revealed = true; });
+                renderMinesweeper();
+                hudStats.textContent = 'BOOM! Hit a mine — Click Restart Game';
+                return;
+            }
+
+            if (cell.count === 0) {
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        const nr = r + dr, nc = c + dc;
+                        if (nr >= 0 && nr < size && nc >= 0 && nc < size) revealMineCell(nr, nc);
+                    }
+                }
+            }
+
+            const unrevealedSafe = grid.flat().filter(x => !x.mine && !x.revealed).length;
+            if (unrevealedSafe === 0) {
+                gameState.over = true;
+                bestScores.minesweeper++;
+                renderMinesweeper();
+                hudStats.textContent = `CLEARED! Wins: ${bestScores.minesweeper}`;
+                return;
+            }
+
+            renderMinesweeper();
+        }
+
+        function drawOverlayText(text) {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+            ctx.fillRect(0, canvas.height / 2 - 28, canvas.width, 56);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 6);
+        }
+
+        /* Theme Toggle */
+        (function() {
+            const body = document.body;
+            const toggleBtn = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeLabel = document.getElementById('themeLabel');
+
+            if (localStorage.getItem('theme') === 'dark') {
+                body.classList.add('dark-mode');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                themeLabel.textContent = 'Light Mode';
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                themeIcon.classList.toggle('fa-moon', !isDark);
+                themeIcon.classList.toggle('fa-sun', isDark);
+                themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            });
+        })();
+
+        loadAllArticles();
+    </script>
+</body>
+</html>
