@@ -132,12 +132,15 @@
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 2.5rem;
-            padding-bottom: 2.5rem;
+            padding-bottom: 0;
             border-bottom: 2px solid var(--border-heavy);
         }
 
         .lead-story {
+            width: 100%;
+            height: 100%;
             padding-right: 2.5rem;
+            padding-bottom: 0;
             border-right: 1px solid var(--border-light);
             cursor: pointer;
         }
@@ -179,7 +182,7 @@
             font-size: 1.15rem;
             color: var(--text-secondary);
             line-height: 1.65;
-            margin-bottom: 1.2rem;
+            margin-bottom: 0;
         }
 
         .article-image {
@@ -193,6 +196,11 @@
             color: var(--text-muted);
             font-family: var(--font-sans);
             font-size: 0.8rem;
+        }
+
+        .lead-story .article-image {
+            height: 260px;
+            margin-bottom: 0.5rem;
         }
 
         .sidebar-column {
@@ -403,11 +411,21 @@
                 grid-template-columns: 1fr;
             }
             .lead-story {
+                height: auto;
                 padding-right: 0;
                 border-right: none;
                 border-bottom: 1px solid var(--border-light);
-                padding-bottom: 2rem;
+                padding-bottom: 0;
             }
+            .lead-story .article-image {
+                height: 260px;
+                margin-bottom: 1rem;
+            }
+
+            .lead-story .excerpt {
+                margin-bottom: 1rem;
+            }
+
             .secondary-grid {
                 grid-template-columns: 1fr;
             }
@@ -427,19 +445,19 @@
         const newsData = {
             publication: {
                 title: "The Modern Times",
-                subtitle: "Your Source for Modern News",
-                edition: "1st Edition",
+                subtitle: "Your Source of Satirical News To Make Fun of Donald Trump",
+                edition: "1st and Only Edition",
                 date: "1/1/2027",
-                issue: "Volume 1, Issue 1",
-                footerCopyright: "Copyright 2026 Perth Modern Times",
+                issue: "",
+                footerCopyright: "Copyright 2027 Perth Modern Times",
                 footerDate: "Published on 1/1/2027"
             },
-            secondaryHeading: "Campus & Controversy",
+            secondaryHeading: "Satirical Articles on Donald Trump",
             articles: {
                 article_1: {
                     category: "Infrastructure",
                     title: "Roberts Rd Renamed to Perth Modern St",
-                    byline: "By Chammy",
+                    byline: "Parody of Donald Trump Renaming Gulf of Mexico to Gulf of America",
                     image: "article_1.png",
                     excerpt: "Following an extensive 3 minute meeting with the council of The City of Subiaco, Dr. Trumpet has emerged confirming the renaming of Roberts Rd to Perth Modern St. ",
                     body: `<p>In a recent move by Perth Modern School, cartographers have been left scratching their heads in confusion. Following an extensive 3 minute meeting with the council of The City of Subiaco, Perth Modern Principal, Dr. Onald Trumpet, exits, the meeting hall, greeted by media.</p>
@@ -451,7 +469,7 @@
                 article_2: {
                     category: "Politics",
                     title: "Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach",
-                    byline: "By Chammy",
+                    byline: "Parody of DonaldTrump Kidnapping Venezuelan President",
                     image: "article_2.png",
                     excerpt: "In a shocking escalation of rivalry, Perth Modern School have allegedly kidnapped the principal of Subiaco Primary School",
                     body: `<p>In a shocking escalation of rivalry, Perth Modern School have allegedly kidnapped the principal of Subiaco Primary School in an operation which was took place at 6 AM in the morning. Perth Modern claims the action was a "strategic intervention" necessitated by the Subiaco Primary principal's refusal to comply with Perth Modern's '2025-2029 Business Plan,' a document ensuring the thriving future and safety of the Perth Modern community, and the image of Perth Modern to the wider Perth region.</p>
@@ -465,32 +483,36 @@
                                <li>Subiaco Primary end all cooperation with Shenton College and Bob Hawke College.</li>
                                <li>Subiaco Primary replace the current principal with a new principal chosen by Perth Modern School.</li>
                            </ul>
-                           <p>[[ERROR]] List too long: Exceeds max character limit</p>`
+                           <p>[[ERROR]] list too long</p>`
                 },
                 article_3: {
-                    category: " ",
-                    title: " ",
-                    byline: "By Chammy",
+                    category: "Politics",
+                    title: "Perth Modern Principal Drops 3 Ranks in WA's School Rankings",
+                    byline: "Parody of Donald Trumps Reaction to Covid-19",
                     image: "article_3.png",
-                    excerpt: " ",
-                    body: `<p> </p>
-                           <p> </p>
-                           <p> </p>`
+                    excerpt: "Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings",
+                    body: `<p>Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings, falling behind Willeton Senior High School and Bob Hawke College. </p>
+                           <p>Perth Modern's newly appointed princiapl, Dr. Onald Trump, stated before the release of results and rankings: </p>
+                           <p>"We are the best school WA, we have it totally under control. Nothing to worry about here. Nothing to worry about here. Wait for this years result and we will be at the top of the ladder again. In the mean time, we are encouring our students to inject themseves with spec textbooks.</p>
+                           <p>Following the results, researchers and specialists have raised concerns about the school's handling of this situation, stating that the schools process and procedures are "stupid" and "delusional"</p>`
                 },
                 article_4: {
                     category: "School Security",
                     title: "Perth Mod Builds Wall To Keep Trespassers Out",
-                    byline: "By Chammy",
+                    byline: "Parody of Trumps Wall On The USA-Mexico Border",
                     image: "article_4.png",
                     excerpt: "Perth Mod's councillor team decides to build a wall to keep out expelled students.",
                     body: `<p>After the introduction of the new policy that kicks out, all students who have grades less than 80% on mathematics or Science to Shenton College, some of these banned students have snuck their way back into the school. To prevent this from happening again, the Perth Mod councillor team has decided to build a wall to keep out these students. There will now be an admission chekup station to make sure that no expelled students sneak back into school grounds.</p>
-                           <p></p>
-                           <p> </p>`
+                           <p>Perth Modern Principal was aksed in a live interview why he has allowed the construction of this wall to occur.</p>
+                           <p>“Thank you, thank you for the attention to this matter. Our school is meant for gifted and talented. For the most gifted and the most talented in Western Australia. As the greatest school principal in the state, I really have to live up to my expectations.”</p>
+                           <p>“This move is really important for our school to be the best in the state. Which it already is, but we’re gonna make it even better. These little kiddies that aren’t smart enough – they’re an invasion. They’re taking up spots, where some better kiddies could be thriving. They’re corrupting the gifted’s minds, destroying them with their stupid little thoughts. So unfair. And we’re not gonna stand for it. Sending them back to their home school, its for our school to be better, to keep our gifted family safe.“</p>
+                           <p>“This is all a part of putting Perth Modern’s gifted standards first. God bless Perth Mod.” </p>
+                           <p>This has seen backlash with the wider community being introduced to the harsh system in Perth Modern, bringing pressure to all students.</p>`
                 },
                 article_5: {
                     category: "Infrastructure",
                     title: "Perth Mod Blows Up Andrews Building, Claims No Asbestos Released",
-                    byline: "By Chammy",
+                    byline: "Parody of USA Blowing Up Iowa",
                     image: "article_5.png",
                     excerpt: "Perth Mod's demolition team levels the Andrews building in Week 7 as questions swirl over missing GoFundMe funds and air safety.",
                     body: `<p>On the Monday of Week 7, the Perth Mod demolition department blew up the Andrews building. Principal Dr Onald Trumpet said that "The building was getting too old, very old and the wood was really creaky- really creaky," stating that there was no better alternative for the safety of students. The demolition was carried out under the authority of the Perth Modern Executive who refused to comment on the situation.</p>
@@ -517,7 +539,7 @@
 
         <div class="breaking-bar">
             <span class="breaking-label">Breaking News</span>
-            <span class="breaking-text" id="tickerText">BREAKING NEWS</span>
+            <span class="breaking-text" id="tickerText">Roberts Rd Renamed to Perth Modern Street</span>
         </div>
 
         <main>
