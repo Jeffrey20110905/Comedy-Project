@@ -486,17 +486,6 @@
                            <p>[[ERROR]] list too long</p>`
                 },
                 article_3: {
-                    category: "Politics",
-                    title: "Perth Modern Principal Drops 3 Ranks in WA's School Rankings",
-                    byline: "Parody of Donald Trumps Reaction to Covid-19",
-                    image: "article_3.png",
-                    excerpt: "Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings",
-                    body: `<p>Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings, falling behind Willeton Senior High School and Bob Hawke College. </p>
-                           <p>Perth Modern's newly appointed princiapl, Dr. Onald Trump, stated before the release of results and rankings: </p>
-                           <p>"We are the best school WA, we have it totally under control. Nothing to worry about here. Nothing to worry about here. Wait for this years result and we will be at the top of the ladder again. In the mean time, we are encouring our students to inject themseves with spec textbooks.</p>
-                           <p>Following the results, researchers and specialists have raised concerns about the school's handling of this situation, stating that the schools process and procedures are "stupid" and "delusional"</p>`
-                },
-                article_4: {
                     category: "School Security",
                     title: "Perth Mod Builds Wall To Keep Trespassers Out",
                     byline: "Parody of Trumps Wall On The USA-Mexico Border",
@@ -509,6 +498,17 @@
                            <p>“This is all a part of putting Perth Modern’s gifted standards first. God bless Perth Mod.” </p>
                            <p>This has seen backlash with the wider community being introduced to the harsh system in Perth Modern, bringing pressure to all students.</p>`
                 },
+                article_4: {
+                    category: "Politics",
+                    title: "Perth Modern Principal Drops 3 Ranks in WA's School Rankings",
+                    byline: "Parody of Donald Trumps Reaction to Covid-19",
+                    image: "article_3.png",
+                    excerpt: "Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings",
+                    body: `<p>Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings, falling behind Willeton Senior High School and Bob Hawke College. </p>
+                           <p>Perth Modern's newly appointed princiapl, Dr. Onald Trump, stated before the release of results and rankings: </p>
+                           <p>"We are the best school WA, we have it totally under control. Nothing to worry about here. Nothing to worry about here. Wait for this years result and we will be at the top of the ladder again. In the mean time, we are encouring our students to inject themseves with spec textbooks.</p>
+                           <p>Following the results, researchers and specialists have raised concerns about the school's handling of this situation, stating that the schools process and procedures are "stupid" and "delusional"</p>`
+                },
                 article_5: {
                     category: "Infrastructure",
                     title: "Perth Mod Blows Up Andrews Building, Claims No Asbestos Released",
@@ -518,7 +518,21 @@
                     body: `<p>On the Monday of Week 7, the Perth Mod demolition department blew up the Andrews building. Principal Dr Onald Trumpet said that "The building was getting too old, very old and the wood was really creaky- really creaky," stating that there was no better alternative for the safety of students. The demolition was carried out under the authority of the Perth Modern Executive who refused to comment on the situation.</p>
                            <p>Analysts estimate that the demolition cost around $5 million AUD, although Perth Mod had raised $10 million AUD for the cause through a GoFundMe link, the rest of the money has not been found. In other news, Principal Dr Onald Trump has bought a new villa in Sydney. When prompted about the lack of classrooms at Perth Modern School due to the recent demolition at his new villa, Dr Onald Trump commented that "Theres no lack of classrooms, we've got it under control, under control." as he drank a margarita in his hot tub.</p>
                            <p>There were also concerns about asbestos being released by health experts. The executive board reported that a check by the Perth Modern Health Department had found that the surrounding air was completely safe although health auditors are still not allowed on the site. The incident came 3 days after Perth Modern had said that Bob Hawke was threatening to blow it up.</p>`
-                }
+                },
+                article_6: {
+                    category: "Enforcement",
+                    title: "Perth Modern Enforces Officers to Crack Down on Wheelie Bags",
+                    byline: "Parody of Donald Trump Sending Military to LA",
+                    image: "article_6.png",
+                    excerpt: "",
+                    body: `<p>Principal Dr. Onald Trumpet today authorised the deployment of T.R.O.L.L.E.Y officers in the Parsons and Andrews building areas to catch any undocumented wheelie bag users. The move comes as no surprise to analysts, who have seen this pattern since Trumpet's inauguration as the school's Principal this year and even prior in his election campaign.</p>
+                           <p>"The situation is really bad with those wheelies you know, it's really bad. We need to protect the school from invasion by illegal aliens like below-average students and wheelie bag users. They're taking up spots in classrooms, lots of spots, and excluding hard-working students." which was said by Principal Trumpet in his December principal debate last year.</p>
+                           <p>For context, upon inauguration, Trumpet immediately moved to rebrand the student-led Wellness Committee to the T.R.O.L.L.E.Y agency - the Towed Rolling Object & Luggage Law Enforcement agency and immediately authorised the agency to begin giving out detentions to wheelie bag students users, a group the Principal has labelled as 'woke' and 'illegal aliens', along with students who score below 75%.</p>
+                           <p>@realOnaldTrumpet says:</p>
+                           <p>"Our Nation’s T.R.O.L.L.E.Y Officers have shown incredible strength, determination, and courage as they facilitate a very important mission, the largest Mass Deportation Operation of Illegal Aliens in History. Every day, the Brave Men and Women of T.R.O.L.L.E.Y are subjected to violence, harassment, and even threats from Radical Board Members, but nothing will stop us from executing our mission and fulfilling our Mandate to the Modernian People. T.R.O.L.L.E.Y Officers are herewith ordered, by notice of this TRUTH, to do all in their power to achieve the very important goal of delivering the single largest Mass Deportation Program in History."</p>
+                           <p>The decision to station T.R.O.L.L.E.Y officers at the entrances to Parsons and Andrews hubs has been met with criticism by Board members, who were not consulted before the decision was made, as it was enacted through a Principal Order.</p>
+                           <p>Principal Trumpet replied by labelling dissenting Board members as 'woke communists'.</p>`
+                },
             }
         };
     </script>
@@ -588,6 +602,8 @@
             const secondaryStories = document.getElementById('secondaryStories');
 
             articles.forEach(([id, article], index) => {
+                if (!article.title) return;
+
                 const story = createArticleCard(id, article, index);
                 if (index === 0) leadStory.append(story);
                 else if (index < 3) sidebarStories.append(story);
