@@ -19,6 +19,7 @@
             --border-light: #dcd9d0;
             --accent-red: #b81d24;
             --accent-blue: #1a4b84;
+            --accent-gold: #b45309;
             --font-masthead: 'Playfair Display', Georgia, serif;
             --font-headline: 'Playfair Display', Georgia, serif;
             --font-body: 'Source Serif 4', Georgia, serif;
@@ -53,6 +54,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
             padding: 0.6rem 0;
             border-bottom: 1px solid var(--border-light);
             font-family: var(--font-sans);
@@ -66,11 +69,48 @@
             display: flex;
             gap: 1.2rem;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .edition-badge {
             font-weight: 700;
             color: var(--text-primary);
+        }
+
+        .page-tabs {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-heavy);
+            padding: 0.35rem 0.85rem;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .tab-btn:hover {
+            background: #e5e1d8;
+        }
+
+        .tab-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-paper);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
         }
 
         .masthead {
@@ -132,7 +172,7 @@
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 2.5rem;
-            padding-bottom: 1.5rem;
+            padding-bottom: 0;
             border-bottom: 2px solid var(--border-heavy);
         }
 
@@ -256,8 +296,6 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 2.5rem;
-            padding-bottom: 2.5rem;
-            border-bottom: 2px solid var(--border-heavy);
         }
 
         .secondary-story {
@@ -302,90 +340,91 @@
             color: var(--accent-blue);
         }
 
-        /* --- SATIRICAL GAME SECTION --- */
-        .game-section {
-            margin-top: 2rem;
-            background: var(--bg-secondary);
-            border: 2px solid var(--border-heavy);
-            padding: 1.8rem;
-        }
-
-        .game-header {
+        /* --- ARCADE TAB STYLES --- */
+        .arcade-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             flex-wrap: wrap;
             gap: 1rem;
-            border-bottom: 1px solid var(--border-heavy);
-            padding-bottom: 1rem;
-            margin-bottom: 1.2rem;
+            padding: 1.5rem 0 1.2rem 0;
+            border-bottom: 2px solid var(--border-heavy);
+            margin-bottom: 1.5rem;
         }
 
-        .game-title {
+        .arcade-title {
             font-family: var(--font-headline);
-            font-size: 1.85rem;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
             font-weight: 900;
             line-height: 1.1;
             margin-top: 0.25rem;
         }
 
-        .game-subtitle {
-            font-family: var(--font-body);
-            font-size: 0.95rem;
+        .arcade-subtitle {
+            font-size: 1rem;
             color: var(--text-secondary);
-            margin-top: 0.3rem;
+            margin-top: 0.35rem;
         }
 
-        .game-scoreboard {
-            display: flex;
-            gap: 1.5rem;
-            background: var(--bg-paper);
-            border: 1px solid var(--border-heavy);
-            padding: 0.6rem 1.2rem;
+        .arcade-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .game-panel {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-heavy);
+            padding: 1.25rem;
+        }
+
+        .hud-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.6rem;
+            margin-bottom: 1rem;
             font-family: var(--font-sans);
         }
 
-        .stat-box {
+        .hud-card {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-heavy);
+            padding: 0.5rem 0.6rem;
             text-align: center;
         }
 
-        .stat-label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            font-weight: 700;
+        .hud-label {
             display: block;
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
         }
 
-        .stat-value {
-            font-size: 1.25rem;
+        .hud-val {
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-primary);
         }
 
-        .stat-value.red {
-            color: var(--accent-red);
-        }
+        .hud-val.red { color: var(--accent-red); }
+        .hud-val.blue { color: var(--accent-blue); }
+        .hud-val.gold { color: var(--accent-gold); }
 
-        .stat-value.blue {
-            color: var(--accent-blue);
-        }
-
-        .game-canvas-wrapper {
+        .canvas-frame {
             position: relative;
             width: 100%;
-            max-width: 820px;
-            margin: 0 auto;
             border: 2px solid var(--border-heavy);
             background: #fdfcf9;
-            box-shadow: 4px 4px 0px var(--border-heavy);
+            box-shadow: 4px 4px 0 var(--border-heavy);
         }
 
         #satireCanvas {
             display: block;
             width: 100%;
-            height: 400px;
+            height: 430px;
             cursor: pointer;
             touch-action: none;
         }
@@ -393,13 +432,13 @@
         .game-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(249, 248, 246, 0.92);
+            background: rgba(249, 248, 246, 0.94);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 2rem;
+            padding: 1.5rem;
             z-index: 10;
         }
 
@@ -409,66 +448,167 @@
 
         .overlay-headline {
             font-family: var(--font-headline);
-            font-size: 2rem;
+            font-size: 1.9rem;
             font-weight: 900;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
+            margin-bottom: 0.45rem;
         }
 
         .overlay-quote {
-            font-family: var(--font-body);
             font-style: italic;
-            font-size: 1.05rem;
-            max-width: 520px;
+            font-size: 1rem;
+            max-width: 540px;
             color: var(--text-secondary);
-            margin-bottom: 1.2rem;
             border-left: 3px solid var(--accent-red);
-            padding-left: 0.8rem;
+            padding-left: 0.75rem;
+            margin-bottom: 1rem;
+            text-align: left;
         }
 
-        .game-legend {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.45rem 1rem;
             font-family: var(--font-sans);
-            font-size: 0.78rem;
-            margin-bottom: 1.4rem;
+            font-size: 0.74rem;
             background: var(--bg-paper);
-            padding: 0.6rem 1rem;
             border: 1px solid var(--border-light);
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 1.15rem;
+            text-align: left;
         }
 
-        .start-game-btn {
-            background: var(--accent-red);
-            color: #ffffff;
-            border: 2px solid var(--border-heavy);
-            padding: 0.75rem 1.8rem;
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: transform 0.1s, background 0.2s;
-        }
-
-        .start-game-btn:hover {
-            background: var(--text-primary);
-            transform: translateY(-1px);
-        }
-
-        .game-controls-hint {
-            text-align: center;
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.9rem;
             font-family: var(--font-sans);
             font-size: 0.75rem;
             color: var(--text-muted);
-            margin-top: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
-        /* --- MODAL & FOOTER --- */
+        .btn-primary {
+            background: var(--accent-red);
+            color: #ffffff;
+            border: 2px solid var(--border-heavy);
+            padding: 0.7rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--text-primary);
+        }
+
+        .btn-secondary {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border: 2px solid var(--border-heavy);
+            padding: 0.48rem 0.9rem;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .sidebar-upgrades {
+            background: var(--bg-paper);
+            border: 2px solid var(--border-heavy);
+            padding: 1.25rem;
+        }
+
+        .upgrades-title {
+            font-family: var(--font-headline);
+            font-size: 1.4rem;
+            font-weight: 900;
+            border-bottom: 1px solid var(--border-heavy);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .bank-readout {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .upgrade-item {
+            border: 1px solid var(--border-light);
+            background: var(--bg-body);
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .upgrade-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .upgrade-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            line-height: 1.35;
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            background: var(--text-primary);
+            color: var(--bg-paper);
+            border: none;
+            padding: 0.42rem 0.6rem;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+
+        .upgrade-btn:hover:not(:disabled) {
+            background: var(--accent-red);
+        }
+
+        .upgrade-btn:disabled {
+            background: #b5b0a6;
+            cursor: not-allowed;
+        }
+
+        .records-box {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-light);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .records-box div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.35rem;
+        }
+
         .article-modal {
             display: none;
             position: fixed;
@@ -562,7 +702,7 @@
         }
 
         .site-footer {
-            margin-top: 3rem;
+            margin-top: 3.5rem;
             padding-top: 1.5rem;
             border-top: 3px double var(--border-heavy);
             display: flex;
@@ -573,6 +713,18 @@
             font-family: var(--font-sans);
             font-size: 0.75rem;
             color: var(--text-muted);
+        }
+
+        @media (max-width: 960px) {
+            .arcade-layout {
+                grid-template-columns: 1fr;
+            }
+            .hud-bar {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .legend-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 900px) {
@@ -696,7 +848,7 @@
                     excerpt: "",
                     body: `<p>Principal Dr. Onald Trumpet today authorised the deployment of T.R.O.L.L.E.Y officers in the Parsons and Andrews building areas to catch any undocumented wheelie bag users. The move comes as no surprise to analysts, who have seen this pattern since Trumpet's inauguration as the school's Principal this year and even prior in his election campaign.</p>
                            <p>"The situation is really bad with those wheelies you know, it's really bad. We need to protect the school from invasion by illegal aliens like below-average students and wheelie bag users. They're taking up spots in classrooms, lots of spots, and excluding hard-working students." which was said by Principal Trumpet in his December principal debate last year.</p>
-                           <p>For context, upon inauguration, Trumpet immediately moved to rebrand the student-led Wellness Committee to the T.R.O.L.L.E.Y agency - the Towed Rolling Object & Luggage Law Enforcement agency and immediately authorised the agency to begin giving out detentions to wheelie bag students users, a group the Principal has labelled as 'woke' and 'illegal aliens', along with students who score below 75%.</p>
+                           <p>For context, upon inauguration, Trumpet immediately moved to rebrand the student-led Wellness Committee to the T.R.O.L.L.E.Y agency - the Towed Rolling Object &amp; Luggage Law Enforcement agency and immediately authorised the agency to begin giving out detentions to wheelie bag students users, a group the Principal has labelled as 'woke' and 'illegal aliens', along with students who score below 75%.</p>
                            <p>@realOnaldTrumpet says:</p>
                            <p>"Our Nation’s T.R.O.L.L.E.Y Officers have shown incredible strength, determination, and courage as they facilitate a very important mission, the largest Mass Deportation Operation of Illegal Aliens in History. Every day, the Brave Men and Women of T.R.O.L.L.E.Y are subjected to violence, harassment, and even threats from Radical Board Members, but nothing will stop us from executing our mission and fulfilling our Mandate to the Modernian People. T.R.O.L.L.E.Y Officers are herewith ordered, by notice of this TRUTH, to do all in their power to achieve the very important goal of delivering the single largest Mass Deportation Program in History."</p>
                            <p>The decision to station T.R.O.L.L.E.Y officers at the entrances to Parsons and Andrews hubs has been met with criticism by Board members, who were not consulted before the decision was made, as it was enacted through a Principal Order.</p>
@@ -713,6 +865,10 @@
                 <span id="currentDate"></span>
                 <span id="issueLabel"></span>
             </div>
+            <nav class="page-tabs" aria-label="Section Navigation">
+                <button class="tab-btn active" id="tabFrontPage" onclick="switchTab('frontPage')">Front Page</button>
+                <button class="tab-btn" id="tabArcade" onclick="switchTab('arcade')">Arcade &amp; Funnies</button>
+            </nav>
         </div>
 
         <header class="masthead">
@@ -725,7 +881,8 @@
             <span class="breaking-text" id="tickerText">Roberts Rd Renamed to Perth Modern Street</span>
         </div>
 
-        <main>
+        <!-- TAB 1: MAIN NEWSPAPER -->
+        <main class="tab-panel active" id="panelFrontPage">
             <div class="front-page-grid">
                 <div id="leadStory"></div>
                 <div class="sidebar-column" id="sidebarStories"></div>
@@ -733,51 +890,120 @@
 
             <div class="secondary-section-header" id="secondaryHeading"></div>
             <div class="secondary-grid" id="secondaryStories"></div>
-
-            <!-- SATIRICAL PARODY GAME SECTION -->
-            <section class="game-section" aria-label="Satirical Mini-Game">
-                <div class="game-header">
-                    <div>
-                        <span class="category-tag">Sunday Funnies &amp; Interactive Diversions</span>
-                        <h2 class="game-title">Build The Wall: Gifted &amp; Talented Defender</h2>
-                        <p class="game-subtitle">Help Principal Dr. Onald Trumpet block undocumented Wheelie Bags &amp; Sub-80% Tests while collecting 100% ATAR Scores!</p>
-                    </div>
-                    <div class="game-scoreboard">
-                        <div class="stat-box">
-                            <span class="stat-label">ATAR Points</span>
-                            <span class="stat-value blue" id="scoreDisplay">0</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-label">WA Rank</span>
-                            <span class="stat-value" id="rankDisplay">#4</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-label">Wall Integrity</span>
-                            <span class="stat-value red" id="livesDisplay">100%</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="game-canvas-wrapper">
-                    <canvas id="satireCanvas" width="820" height="400"></canvas>
-                    
-                    <div class="game-overlay" id="gameOverlay">
-                        <h3 class="overlay-headline" id="overlayTitle">Defend Perth Modern Street!</h3>
-                        <p class="overlay-quote" id="overlayQuote">"We are going to build a tremendous wall along Roberts Rd. Nobody builds walls better than Dr. Trumpet, believe me!"</p>
-                        <div class="game-legend">
-                            <span>🧳 <strong>Wheelie Bag:</strong> Block (+10 pts) / Miss (-20% Wall)</span>
-                            <span>📉 <strong>74% Test:</strong> Block (+10 pts) / Miss (-20% Wall)</span>
-                            <span>💯 <strong>100% ATAR:</strong> Collect (+25 pts)</span>
-                            <span>🧱 <strong>GoFundMe Brick:</strong> Collect (+20% Wall)</span>
-                        </div>
-                        <button class="start-game-btn" id="startGameBtn">Enact Principal Order (Play)</button>
-                    </div>
-                </div>
-                <div class="game-controls-hint">
-                    Controls: Use <strong>Left / Right Arrow Keys</strong>, <strong>A / D</strong>, or <strong>Move Mouse / Touch</strong> inside the perimeter
-                </div>
-            </section>
         </main>
+
+        <!-- TAB 2: DEDICATED SATIRICAL ARCADE TAB -->
+        <section class="tab-panel" id="panelArcade" aria-label="Satirical Arcade Tab">
+            <div class="arcade-header">
+                <div>
+                    <span class="category-tag">Exclusive Pull-Out Supplement &bull; Satirical Arcade</span>
+                    <h2 class="arcade-title">Trumpet’s T.R.O.L.L.E.Y. Perimeter &amp; Wall Blitz</h2>
+                    <p class="arcade-subtitle">Block wheelie bags, sub-80% math tests, and asbestos clouds while injecting spec textbooks and climbing the WA rankings.</p>
+                </div>
+                <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
+            </div>
+
+            <div class="arcade-layout">
+                <div class="game-panel">
+                    <div class="hud-bar">
+                        <div class="hud-card">
+                            <span class="hud-label">Run Score</span>
+                            <span class="hud-val blue" id="hudScore">0</span>
+                        </div>
+                        <div class="hud-card">
+                            <span class="hud-label">Wave</span>
+                            <span class="hud-val gold" id="hudWave">1</span>
+                        </div>
+                        <div class="hud-card">
+                            <span class="hud-label">Combo</span>
+                            <span class="hud-val" id="hudCombo">1x</span>
+                        </div>
+                        <div class="hud-card">
+                            <span class="hud-label">WA Rank</span>
+                            <span class="hud-val" id="hudRank">#4</span>
+                        </div>
+                        <div class="hud-card">
+                            <span class="hud-label">Wall</span>
+                            <span class="hud-val red" id="hudWall">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="canvas-frame">
+                        <canvas id="satireCanvas" width="760" height="430"></canvas>
+
+                        <div class="game-overlay" id="gameOverlay">
+                            <h3 class="overlay-headline" id="overlayTitle">Defend Perth Modern Street!</h3>
+                            <p class="overlay-quote" id="overlayQuote">"Nobody builds walls on Roberts Rd better than Dr. Trumpet. People come up to me—big strong cartographers, tears in their eyes—and say, 'Sir, it’s the greatest wall.'"</p>
+                            <div class="legend-grid">
+                                <span>🧳 <strong>Wheelie Bag:</strong> Block (+15) / Breach (-18% Wall)</span>
+                                <span>📉 <strong>74% Math:</strong> Block (+15) / Breach (-18% Wall)</span>
+                                <span>📋 <strong>Board Memo:</strong> Block (+20) / Breach (-22% Wall)</span>
+                                <span>☣️ <strong>Asbestos Puff:</strong> Block (+20) / Breach (-22% Wall)</span>
+                                <span>💯 <strong>100% ATAR:</strong> Catch (+35 pts &amp; +1 Combo)</span>
+                                <span>🧱 <strong>GoFundMe Brick:</strong> Catch (+20% Wall)</span>
+                                <span>💉 <strong>Spec Injection:</strong> Catch (Turbo + Shield)</span>
+                                <span>🏖️ <strong>Sydney Villa:</strong> Catch (+60 pts &amp; +2 Combo)</span>
+                            </div>
+                            <button class="btn-primary" id="startGameBtn">Sign Executive Principal Order (Play)</button>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <span>Move: <strong>A / D</strong>, <strong>Arrows</strong>, or <strong>Mouse / Touch</strong></span>
+                        <button class="btn-secondary" id="shockwaveBtn" disabled>
+                            Executive Shockwave [Space] (<span id="chargePct">0%</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <aside class="sidebar-upgrades">
+                    <h3 class="upgrades-title">Principal’s Upgrade Desk</h3>
+                    <div class="bank-readout">ATAR Treasury Bank: <span id="bankPoints">0</span> pts</div>
+
+                    <div class="upgrade-item">
+                        <div class="upgrade-top">
+                            <span>T.R.O.L.L.E.Y. Barrier Width</span>
+                            <span id="lvlWidth">Lv.1</span>
+                        </div>
+                        <p class="upgrade-desc">Wider barricade to intercept rolling luggage and failing tests.</p>
+                        <button class="upgrade-btn" id="buyWidth" onclick="buyUpgrade('width')">Upgrade (80 pts)</button>
+                    </div>
+
+                    <div class="upgrade-item">
+                        <div class="upgrade-top">
+                            <span>Golden Swoop Velocity</span>
+                            <span id="lvlSpeed">Lv.1</span>
+                        </div>
+                        <p class="upgrade-desc">Faster lateral sprint speed along the Subiaco perimeter.</p>
+                        <button class="upgrade-btn" id="buySpeed" onclick="buyUpgrade('speed')">Upgrade (70 pts)</button>
+                    </div>
+
+                    <div class="upgrade-item">
+                        <div class="upgrade-top">
+                            <span>Spec Textbook Armor</span>
+                            <span id="lvlArmor">Lv.1</span>
+                        </div>
+                        <p class="upgrade-desc">Reduces wall damage taken when a threat slips past.</p>
+                        <button class="upgrade-btn" id="buyArmor" onclick="buyUpgrade('armor')">Upgrade (100 pts)</button>
+                    </div>
+
+                    <div class="upgrade-item">
+                        <div class="upgrade-top">
+                            <span>Truth Post Charge Rate</span>
+                            <span id="lvlCharge">Lv.1</span>
+                        </div>
+                        <p class="upgrade-desc">Charges Executive Shockwaves faster from catches and blocks.</p>
+                        <button class="upgrade-btn" id="buyCharge" onclick="buyUpgrade('charge')">Upgrade (90 pts)</button>
+                    </div>
+
+                    <div class="records-box">
+                        <div><span>All-Time High Score:</span><strong id="recScore">0</strong></div>
+                        <div><span>Highest Wave Reached:</span><strong id="recWave">1</strong></div>
+                        <div><span>Peak WA Ranking:</span><strong id="recRank">#4</strong></div>
+                    </div>
+                </aside>
+            </div>
+        </section>
 
         <footer class="site-footer">
             <div id="footerCopyright"></div>
@@ -797,6 +1023,15 @@
     </div>
 
     <script>
+        function switchTab(tabName) {
+            const isArcade = tabName === 'arcade';
+            document.getElementById('tabFrontPage').classList.toggle('active', !isArcade);
+            document.getElementById('tabArcade').classList.toggle('active', isArcade);
+            document.getElementById('panelFrontPage').classList.toggle('active', !isArcade);
+            document.getElementById('panelArcade').classList.toggle('active', isArcade);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function loadAllArticles() {
             const publication = newsData.publication;
             document.getElementById('publicationTitle').textContent = publication.title;
@@ -895,332 +1130,515 @@
         loadAllArticles();
 
         /* =========================================================
-           SATIRICAL MINI-GAME LOGIC: BUILD THE WALL DEFENDER
+           SATIRICAL ARCADE ENGINE: WAVES, COMBOS, POWER-UPS & UPGRADES
            ========================================================= */
-        (function initSatireGame() {
+        const arcadeState = {
+            bank: 0,
+            highScore: 0,
+            bestWave: 1,
+            bestRankIndex: 3, // 0 = #1, 3 = #4
+            upgrades: {
+                width: 1,
+                speed: 1,
+                armor: 1,
+                charge: 1
+            }
+        };
+
+        const upgradeCosts = {
+            width: 80,
+            speed: 70,
+            armor: 100,
+            charge: 90
+        };
+
+        const ranksList = [
+            '#1 (SUPREME)',
+            '#2 (GOLDEN)',
+            '#3 (REBOUND)',
+            '#4 (TRAILING)'
+        ];
+
+        const waveTitles = [
+            'Wave 1: Roberts Rd Renaming',
+            'Wave 2: Wheelie Bag Surge',
+            'Wave 3: 74% Math Invasion',
+            'Wave 4: Radical Board Memos',
+            'Wave 5: Asbestos & Villa Blitz'
+        ];
+
+        const gameOverQuotes = [
+            '"Total witch hunt! Even with 100% spec injections, Bob Hawke tried to move the goalposts!"',
+            '"We had the wall—the best wall, everyone says so—until someone brought a rolling suitcase!"',
+            '"Fake news! Our ATAR rankings are actually #1 if you count in dog years and Sydney villas!"',
+            '"T.R.O.L.L.E.Y. officers did a tremendous job. Radical board members are very unfair!"'
+        ];
+
+        let triggerShockwaveFn = null;
+
+        function getUpgradeCost(key) {
+            return Math.round(upgradeCosts[key] * Math.pow(1.45, arcadeState.upgrades[key] - 1));
+        }
+
+        function updateShopUI() {
+            document.getElementById('bankPoints').textContent = arcadeState.bank;
+            document.getElementById('recScore').textContent = arcadeState.highScore;
+            document.getElementById('recWave').textContent = arcadeState.bestWave;
+            document.getElementById('recRank').textContent = ranksList[arcadeState.bestRankIndex] || '#4';
+
+            ['width', 'speed', 'armor', 'charge'].forEach(key => {
+                const cap = key.charAt(0).toUpperCase() + key.slice(1);
+                const lvl = arcadeState.upgrades[key];
+                const cost = getUpgradeCost(key);
+                document.getElementById('lvl' + cap).textContent = 'Lv.' + lvl;
+                const btn = document.getElementById('buy' + cap);
+                btn.textContent = `Upgrade (${cost} pts)`;
+                btn.disabled = arcadeState.bank < cost;
+            });
+        }
+
+        function buyUpgrade(key) {
+            const cost = getUpgradeCost(key);
+            if (arcadeState.bank < cost) return;
+            arcadeState.bank -= cost;
+            arcadeState.upgrades[key] += 1;
+            updateShopUI();
+        }
+
+        (function initArcadeGame() {
             const canvas = document.getElementById('satireCanvas');
             const ctx = canvas.getContext('2d');
             const overlay = document.getElementById('gameOverlay');
-            const startBtn = document.getElementById('startGameBtn');
             const overlayTitle = document.getElementById('overlayTitle');
             const overlayQuote = document.getElementById('overlayQuote');
+            const startBtn = document.getElementById('startGameBtn');
+            const shockwaveBtn = document.getElementById('shockwaveBtn');
 
-            const scoreEl = document.getElementById('scoreDisplay');
-            const rankEl = document.getElementById('rankDisplay');
-            const livesEl = document.getElementById('livesDisplay');
+            const hudScore = document.getElementById('hudScore');
+            const hudWave = document.getElementById('hudWave');
+            const hudCombo = document.getElementById('hudCombo');
+            const hudRank = document.getElementById('hudRank');
+            const hudWall = document.getElementById('hudWall');
+            const chargePct = document.getElementById('chargePct');
 
-            let gameRunning = false;
+            let running = false;
             let score = 0;
-            let wallIntegrity = 100;
-            let items = [];
-            let floatingTexts = [];
-            let spawnTimer = 0;
-            let frameCount = 0;
+            let wave = 1;
+            let combo = 1;
+            let streak = 0;
+            let wall = 100;
+            let charge = 0;
+            let turboTimer = 0;
+            let shockwaveAnim = 0;
+            let bannerTimer = 0;
+            let bannerText = '';
 
-            const player = {
-                x: canvas.width / 2 - 45,
-                y: canvas.height - 68,
-                width: 90,
-                height: 44,
-                speed: 8
-            };
+            let items = [];
+            let popups = [];
+            let spawnTick = 0;
 
             const keys = { left: false, right: false };
 
-            const satireQuotes = [
-                '"Fake news! Bob Hawke College rigged the wheelie bag metrics. Total disaster!"',
-                '"We had it totally under control, very under control. Time to buy another villa in Sydney."',
-                '"The T.R.O.L.L.E.Y. agency did a tremendous job, the greatest job in WA history, despite radical board members!"',
-                '"Nothing to worry about! Injecting spec textbooks will bring our ranking right back to #1!"'
+            const player = {
+                x: canvas.width / 2 - 50,
+                y: canvas.height - 72,
+                width: 100,
+                height: 46
+            };
+
+            const catalog = [
+                { kind: 'threat', emoji: '🧳', tag: 'WHEELIE', pts: 15, dmg: 18, w: 32 },
+                { kind: 'threat', emoji: '📉', tag: '74% MATH', pts: 15, dmg: 18, w: 28 },
+                { kind: 'threat', emoji: '📋', tag: 'BOARD MEMO', pts: 20, dmg: 22, w: 16 },
+                { kind: 'threat', emoji: '☣️', tag: 'ASBESTOS', pts: 20, dmg: 22, w: 12 },
+                { kind: 'atar',   emoji: '💯', tag: '100% ATAR', pts: 35, heal: 0, w: 14 },
+                { kind: 'brick',  emoji: '🧱', tag: 'BRICK', pts: 20, heal: 20, w: 8 },
+                { kind: 'inject', emoji: '💉', tag: 'SPEC BOOST', pts: 25, heal: 0, w: 6 },
+                { kind: 'villa',  emoji: '🏖️', tag: 'VILLA FUND', pts: 60, heal: 5, w: 5 }
             ];
 
-            const itemTypes = [
-                { type: 'threat', emoji: '🧳', label: 'WHEELIE', points: 10, damage: 20, weight: 40 },
-                { type: 'threat', emoji: '📉', label: '74% MATH', points: 10, damage: 20, weight: 35 },
-                { type: 'bonus',  emoji: '💯', label: '100% ATAR', points: 25, heal: 0, weight: 18 },
-                { type: 'repair', emoji: '🧱', label: 'GOFUNDME', points: 15, heal: 20, weight: 7 }
-            ];
-
-            function pickRandomItemType() {
-                const totalWeight = itemTypes.reduce((sum, i) => sum + i.weight, 0);
-                let r = Math.random() * totalWeight;
-                for (const item of itemTypes) {
-                    if (r < item.weight) return item;
-                    r -= item.weight;
-                }
-                return itemTypes[0];
+            function getBarrierWidth() {
+                return 96 + (arcadeState.upgrades.width - 1) * 18;
             }
 
-            function spawnItem() {
-                const template = pickRandomItemType();
-                const speedBoost = Math.min(3.5, score / 150);
-                items.push({
-                    ...template,
-                    x: 40 + Math.random() * (canvas.width - 80),
-                    y: -30,
-                    radius: 22,
-                    vy: 2.3 + Math.random() * 1.4 + speedBoost
-                });
+            function getMoveSpeed() {
+                const base = 7.5 + (arcadeState.upgrades.speed - 1) * 1.4;
+                return turboTimer > 0 ? base * 1.45 : base;
             }
 
-            function addFloatingText(text, x, y, color) {
-                floatingTexts.push({ text, x, y, color, alpha: 1 });
+            function getDamageFactor() {
+                return Math.max(0.45, 1 - (arcadeState.upgrades.armor - 1) * 0.11);
+            }
+
+            function getChargeGain() {
+                return 16 + (arcadeState.upgrades.charge - 1) * 5;
+            }
+
+            function computeRankIndex() {
+                if (score >= 550) return 0;
+                if (score >= 300) return 1;
+                if (score >= 120) return 2;
+                return 3;
+            }
+
+            function addPopup(text, x, y, color) {
+                popups.push({ text, x, y, color, alpha: 1 });
+            }
+
+            function addCharge(amount) {
+                charge = Math.min(100, charge + amount);
+                chargePct.textContent = Math.floor(charge) + '%';
+                shockwaveBtn.disabled = charge < 100 || !running;
             }
 
             function updateHUD() {
-                scoreEl.textContent = score;
-                livesEl.textContent = Math.max(0, wallIntegrity) + '%';
+                hudScore.textContent = score;
+                hudWave.textContent = wave;
+                hudCombo.textContent = combo + 'x';
+                const rankIdx = computeRankIndex();
+                hudRank.textContent = ranksList[rankIdx];
+                hudWall.textContent = Math.max(0, Math.round(wall)) + '%';
 
-                if (score >= 300) rankEl.textContent = '#1 (TREMENDOUS)';
-                else if (score >= 180) rankEl.textContent = '#2';
-                else if (score >= 80) rankEl.textContent = '#3';
-                else rankEl.textContent = '#4 (Behind Bob Hawke)';
+                if (score > arcadeState.highScore) arcadeState.highScore = score;
+                if (wave > arcadeState.bestWave) arcadeState.bestWave = wave;
+                if (rankIdx < arcadeState.bestRankIndex) arcadeState.bestRankIndex = rankIdx;
             }
 
-            function resetGame() {
-                score = 0;
-                wallIntegrity = 100;
-                items = [];
-                floatingTexts = [];
-                spawnTimer = 0;
-                frameCount = 0;
-                player.x = canvas.width / 2 - player.width / 2;
+            function showWaveBanner(w) {
+                bannerText = waveTitles[Math.min(w - 1, waveTitles.length - 1)] || `Wave ${w}: Maximum Trumpet Overdrive`;
+                bannerTimer = 110;
+            }
+
+            function pickItem() {
+                const total = catalog.reduce((acc, c) => acc + c.w, 0);
+                let r = Math.random() * total;
+                for (const c of catalog) {
+                    if (r < c.w) return c;
+                    r -= c.w;
+                }
+                return catalog[0];
+            }
+
+            function spawnItem() {
+                const spec = pickItem();
+                const speedScale = 2.1 + wave * 0.42 + Math.random() * 1.25;
+                items.push({
+                    ...spec,
+                    x: 36 + Math.random() * (canvas.width - 72),
+                    y: -28,
+                    r: 22,
+                    vy: speedScale,
+                    sway: (Math.random() - 0.5) * (wave >= 3 ? 1.8 : 0.6)
+                });
+            }
+
+            function triggerShockwave() {
+                if (!running || charge < 100) return;
+                charge = 0;
+                chargePct.textContent = '0%';
+                shockwaveBtn.disabled = true;
+                shockwaveAnim = 24;
+
+                let cleared = 0;
+                for (let i = items.length - 1; i >= 0; i--) {
+                    if (items[i].kind === 'threat') {
+                        score += 15 * combo;
+                        cleared++;
+                        items.splice(i, 1);
+                    }
+                }
+                addPopup(`PRINCIPAL DECREE! (${cleared} CLEARED)`, canvas.width / 2, canvas.height / 2, '#1a4b84');
                 updateHUD();
             }
 
-            function endGame() {
-                gameRunning = false;
-                overlayTitle.textContent = `Wall Breached! Final ATAR Score: ${score}`;
-                overlayQuote.textContent = satireQuotes[Math.floor(Math.random() * satireQuotes.length)];
-                startBtn.textContent = 'Issue Another Principal Order (Retry)';
+            triggerShockwaveFn = triggerShockwave;
+            shockwaveBtn.addEventListener('click', triggerShockwave);
+
+            function resetGame() {
+                score = 0;
+                wave = 1;
+                combo = 1;
+                streak = 0;
+                wall = 100;
+                charge = 0;
+                turboTimer = 0;
+                shockwaveAnim = 0;
+                items = [];
+                popups = [];
+                spawnTick = 0;
+                player.width = getBarrierWidth();
+                player.x = canvas.width / 2 - player.width / 2;
+                chargePct.textContent = '0%';
+                shockwaveBtn.disabled = true;
+                showWaveBanner(1);
+                updateHUD();
+            }
+
+            function gameOver() {
+                running = false;
+                shockwaveBtn.disabled = true;
+                arcadeState.bank += Math.floor(score * 0.5);
+                updateShopUI();
+
+                overlayTitle.textContent = `Perimeter Breached — Score: ${score}`;
+                overlayQuote.textContent = gameOverQuotes[Math.floor(Math.random() * gameOverQuotes.length)];
+                startBtn.textContent = 'Sign Another Executive Order (Retry)';
                 overlay.classList.remove('hidden');
             }
 
-            function drawBackground() {
+            function drawScene() {
                 ctx.fillStyle = '#fdfcf9';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // Subtle newspaper column lines
+                // Newsprint column guides
                 ctx.strokeStyle = '#ece9e0';
                 ctx.lineWidth = 1;
-                for (let x = 164; x < canvas.width; x += 164) {
+                for (let x = 152; x < canvas.width; x += 152) {
                     ctx.beginPath();
                     ctx.moveTo(x, 0);
                     ctx.lineTo(x, canvas.height);
                     ctx.stroke();
                 }
 
-                // Watermark headline
-                ctx.fillStyle = 'rgba(18, 18, 18, 0.05)';
-                ctx.font = '900 38px "Playfair Display", Georgia, serif';
+                // Watermark
+                ctx.fillStyle = 'rgba(18, 18, 18, 0.045)';
+                ctx.font = '900 34px "Playfair Display", Georgia, serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('PERTH MODERN ST. PERIMETER', canvas.width / 2, canvas.height / 2);
+                ctx.fillText('THE MODERN TIMES • PERTH MOD', canvas.width / 2, canvas.height / 2 + 8);
 
-                // Brick Wall at the bottom
-                const wallY = canvas.height - 22;
-                ctx.fillStyle = wallIntegrity > 40 ? '#b81d24' : '#7a1216';
-                ctx.fillRect(0, wallY, canvas.width, 22);
+                // Shockwave ring effect
+                if (shockwaveAnim > 0) {
+                    const radius = (24 - shockwaveAnim) * 24;
+                    ctx.strokeStyle = `rgba(26, 75, 132, ${shockwaveAnim / 24})`;
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.arc(player.x + player.width / 2, player.y + 20, radius, 0, Math.PI * 2);
+                    ctx.stroke();
+                    shockwaveAnim--;
+                }
 
+                // Bottom wall
+                const wallY = canvas.height - 24;
+                ctx.fillStyle = wall > 45 ? '#b81d24' : '#7a1216';
+                ctx.fillRect(0, wallY, canvas.width, 24);
                 ctx.strokeStyle = '#f9f8f6';
                 ctx.lineWidth = 1.5;
                 for (let bx = 0; bx < canvas.width; bx += 40) {
-                    ctx.strokeRect(bx, wallY, 40, 11);
-                    ctx.strokeRect(bx - 20, wallY + 11, 40, 11);
+                    ctx.strokeRect(bx, wallY, 40, 12);
+                    ctx.strokeRect(bx - 20, wallY + 12, 40, 12);
                 }
-            }
 
-            function drawPlayer() {
+                // Items
+                items.forEach(it => {
+                    ctx.fillStyle = it.kind === 'threat' ? '#fff1f2' : '#eff6ff';
+                    ctx.strokeStyle = it.kind === 'threat' ? '#b81d24' : '#1a4b84';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.font = '20px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(it.emoji, it.x, it.y - 2);
+
+                    ctx.fillStyle = '#121212';
+                    ctx.font = '700 7.5px "Inter", sans-serif';
+                    ctx.fillText(it.tag, it.x, it.y + 14);
+                });
+
+                // Player / T.R.O.L.L.E.Y. Barrier
+                player.width = getBarrierWidth();
                 const cx = player.x + player.width / 2;
 
-                // T.R.O.L.L.E.Y. Barrier Shield
+                if (turboTimer > 0) {
+                    ctx.strokeStyle = '#b45309';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(player.x - 4, player.y - 18, player.width + 8, player.height + 22);
+                }
+
                 ctx.fillStyle = '#1a4b84';
-                ctx.fillRect(player.x, player.y + 18, player.width, 24);
+                ctx.fillRect(player.x, player.y + 18, player.width, 26);
                 ctx.strokeStyle = '#121212';
                 ctx.lineWidth = 2;
-                ctx.strokeRect(player.x, player.y + 18, player.width, 24);
+                ctx.strokeRect(player.x, player.y + 18, player.width, 26);
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '700 10px "Inter", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('T.R.O.L.L.E.Y.', cx, player.y + 34);
+                ctx.fillText(turboTimer > 0 ? 'SPEC TURBO SHIELD' : 'T.R.O.L.L.E.Y.', cx, player.y + 35);
 
-                // Dr. Onald Trumpet Caricature Head
+                // Caricature Head & Hair
                 ctx.fillStyle = '#f4a261';
                 ctx.beginPath();
                 ctx.arc(cx, player.y + 6, 14, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                // Signature Golden Swoop Hair
                 ctx.fillStyle = '#facc15';
                 ctx.beginPath();
-                ctx.ellipse(cx + 2, player.y - 6, 17, 7, -0.15, 0, Math.PI * 2);
+                ctx.ellipse(cx + 2, player.y - 6, 18, 7.5, -0.15, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                // Red Tie
                 ctx.fillStyle = '#b81d24';
                 ctx.beginPath();
                 ctx.moveTo(cx - 3, player.y + 18);
                 ctx.lineTo(cx + 3, player.y + 18);
-                ctx.lineTo(cx + 5, player.y + 36);
-                ctx.lineTo(cx, player.y + 41);
-                ctx.lineTo(cx - 5, player.y + 36);
+                ctx.lineTo(cx + 5, player.y + 38);
+                ctx.lineTo(cx, player.y + 43);
+                ctx.lineTo(cx - 5, player.y + 38);
                 ctx.closePath();
                 ctx.fill();
-            }
 
-            function drawItems() {
-                items.forEach(item => {
-                    // Stamp badge background
-                    ctx.fillStyle = item.type === 'threat' ? '#fff1f2' : '#eff6ff';
-                    ctx.strokeStyle = item.type === 'threat' ? '#b81d24' : '#1a4b84';
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.arc(item.x, item.y, item.radius, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
-
-                    // Emoji
-                    ctx.font = '20px sans-serif';
+                // Popups
+                popups.forEach(p => {
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.font = '700 12px "Inter", sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(item.emoji, item.x, item.y - 2);
-
-                    // Tag text
-                    ctx.fillStyle = '#121212';
-                    ctx.font = '700 8px "Inter", sans-serif';
-                    ctx.fillText(item.label, item.x, item.y + 14);
-                });
-            }
-
-            function drawFloatingTexts() {
-                floatingTexts.forEach(ft => {
-                    ctx.globalAlpha = ft.alpha;
-                    ctx.fillStyle = ft.color;
-                    ctx.font = '700 13px "Inter", sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(ft.text, ft.x, ft.y);
+                    ctx.fillText(p.text, p.x, p.y);
                     ctx.globalAlpha = 1;
                 });
+
+                // Wave Banner
+                if (bannerTimer > 0) {
+                    ctx.fillStyle = 'rgba(18, 18, 18, 0.85)';
+                    ctx.fillRect(canvas.width / 2 - 210, 22, 420, 32);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 12px "Inter", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(bannerText, canvas.width / 2, 42);
+                    bannerTimer--;
+                }
             }
 
-            function update() {
-                if (!gameRunning) return;
+            function step() {
+                if (!running) return;
 
-                frameCount++;
-                if (keys.left) player.x -= player.speed;
-                if (keys.right) player.x += player.speed;
+                if (turboTimer > 0) turboTimer--;
 
-                // Keep inside canvas
-                if (player.x < 4) player.x = 4;
-                if (player.x + player.width > canvas.width - 4) {
-                    player.x = canvas.width - player.width - 4;
+                // Advance wave every 140 points
+                const nextWave = Math.floor(score / 140) + 1;
+                if (nextWave > wave) {
+                    wave = nextWave;
+                    showWaveBanner(wave);
                 }
 
-                // Spawn pacing
-                const spawnInterval = Math.max(32, 75 - Math.floor(score / 15));
-                spawnTimer++;
-                if (spawnTimer >= spawnInterval) {
+                const spd = getMoveSpeed();
+                if (keys.left) player.x -= spd;
+                if (keys.right) player.x += spd;
+                player.x = Math.max(4, Math.min(canvas.width - player.width - 4, player.x));
+
+                const spawnEvery = Math.max(24, 68 - wave * 5);
+                spawnTick++;
+                if (spawnTick >= spawnEvery) {
                     spawnItem();
-                    spawnTimer = 0;
+                    spawnTick = 0;
                 }
 
-                // Update falling items
                 for (let i = items.length - 1; i >= 0; i--) {
-                    const item = items[i];
-                    item.y += item.vy;
+                    const it = items[i];
+                    it.y += it.vy;
+                    it.x += it.sway;
+                    if (it.x < 26 || it.x > canvas.width - 26) it.sway *= -1;
 
-                    // Check collision with Dr. Trumpet / Barrier
-                    const hitX = item.x + item.radius > player.x && item.x - item.radius < player.x + player.width;
-                    const hitY = item.y + item.radius > player.y && item.y - item.radius < player.y + player.height;
+                    const hitX = it.x + it.r > player.x && it.x - it.r < player.x + player.width;
+                    const hitY = it.y + it.r > player.y && it.y - it.r < player.y + player.height;
 
                     if (hitX && hitY) {
-                        if (item.type === 'threat') {
-                            score += item.points;
-                            addFloatingText(`DEPORTED! +${item.points}`, item.x, item.y, '#1a4b84');
-                        } else if (item.type === 'bonus') {
-                            score += item.points;
-                            addFloatingText(`GIFTED! +${item.points}`, item.x, item.y, '#15803d');
-                        } else if (item.type === 'repair') {
-                            score += item.points;
-                            wallIntegrity = Math.min(100, wallIntegrity + item.heal);
-                            addFloatingText(`WALL +${item.heal}%`, item.x, item.y, '#15803d');
+                        streak++;
+                        combo = Math.min(5, 1 + Math.floor(streak / 5));
+                        const gained = it.pts * combo;
+                        score += gained;
+                        addCharge(getChargeGain());
+
+                        if (it.kind === 'brick') {
+                            wall = Math.min(100, wall + it.heal);
+                            addPopup(`WALL +${it.heal}% (+${gained})`, it.x, it.y, '#15803d');
+                        } else if (it.kind === 'inject') {
+                            turboTimer = 300;
+                            addPopup(`SPEC TURBO! (+${gained})`, it.x, it.y, '#b45309');
+                        } else if (it.kind === 'villa') {
+                            wall = Math.min(100, wall + it.heal);
+                            combo = Math.min(5, combo + 1);
+                            addPopup(`SYDNEY VILLA! +${gained}`, it.x, it.y, '#1a4b84');
+                        } else {
+                            addPopup(`+${gained} (${combo}x)`, it.x, it.y, '#1a4b84');
                         }
+
                         items.splice(i, 1);
                         updateHUD();
                         continue;
                     }
 
-                    // Check if item hits the bottom wall
-                    if (item.y + item.radius >= canvas.height - 22) {
-                        if (item.type === 'threat') {
-                            wallIntegrity -= item.damage;
-                            addFloatingText(`BREACH! -${item.damage}%`, item.x, canvas.height - 35, '#b81d24');
+                    if (it.y + it.r >= canvas.height - 24) {
+                        if (it.kind === 'threat') {
+                            const dmg = Math.round(it.dmg * getDamageFactor());
+                            wall -= dmg;
+                            streak = 0;
+                            combo = 1;
+                            addPopup(`BREACH -${dmg}%!`, it.x, canvas.height - 38, '#b81d24');
                             updateHUD();
                         }
                         items.splice(i, 1);
 
-                        if (wallIntegrity <= 0) {
-                            endGame();
+                        if (wall <= 0) {
+                            gameOver();
                             return;
                         }
                     }
                 }
 
-                // Update floating labels
-                for (let i = floatingTexts.length - 1; i >= 0; i--) {
-                    floatingTexts[i].y -= 1;
-                    floatingTexts[i].alpha -= 0.025;
-                    if (floatingTexts[i].alpha <= 0) floatingTexts.splice(i, 1);
+                for (let i = popups.length - 1; i >= 0; i--) {
+                    popups[i].y -= 1.1;
+                    popups[i].alpha -= 0.025;
+                    if (popups[i].alpha <= 0) popups.splice(i, 1);
                 }
 
-                drawBackground();
-                drawItems();
-                drawPlayer();
-                drawFloatingTexts();
-
-                requestAnimationFrame(update);
+                drawScene();
+                requestAnimationFrame(step);
             }
 
-            // Keyboard Controls
-            window.addEventListener('keydown', (e) => {
+            window.addEventListener('keydown', e => {
                 if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
                 if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+                if (e.code === 'Space' && document.getElementById('panelArcade').classList.contains('active')) {
+                    e.preventDefault();
+                    triggerShockwave();
+                }
             });
 
-            window.addEventListener('keyup', (e) => {
+            window.addEventListener('keyup', e => {
                 if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
                 if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
             });
 
-            // Pointer / Touch Controls
-            function movePlayerToPointer(clientX) {
-                if (!gameRunning) return;
+            function setPointerX(clientX) {
+                if (!running) return;
                 const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / rect.width;
-                const canvasX = (clientX - rect.left) * scaleX;
-                player.x = Math.max(4, Math.min(canvas.width - player.width - 4, canvasX - player.width / 2));
+                const x = (clientX - rect.left) * (canvas.width / rect.width);
+                player.x = Math.max(4, Math.min(canvas.width - player.width - 4, x - player.width / 2));
             }
 
-            canvas.addEventListener('mousemove', (e) => movePlayerToPointer(e.clientX));
-            canvas.addEventListener('touchmove', (e) => {
+            canvas.addEventListener('mousemove', e => setPointerX(e.clientX));
+            canvas.addEventListener('touchmove', e => {
                 if (e.touches.length > 0) {
                     e.preventDefault();
-                    movePlayerToPointer(e.touches[0].clientX);
+                    setPointerX(e.touches[0].clientX);
                 }
             }, { passive: false });
 
             startBtn.addEventListener('click', () => {
                 resetGame();
                 overlay.classList.add('hidden');
-                gameRunning = true;
-                requestAnimationFrame(update);
+                running = true;
+                requestAnimationFrame(step);
             });
 
-            // Initial static render behind overlay
-            drawBackground();
-            drawPlayer();
+            updateShopUI();
+            drawScene();
         })();
     </script>
 </body>
