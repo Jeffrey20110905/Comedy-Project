@@ -339,7 +339,7 @@
             color: var(--accent-blue);
         }
 
-        /* --- ENDLESS BORDER DEFENSE (REAR WALLS) STYLES --- */
+        /* --- ENDLESS BORDER DEFENSE (99 ATAR HEAL + 2 BRICKS) STYLES --- */
         .arcade-header {
             display: flex;
             justify-content: space-between;
@@ -785,13 +785,13 @@
             <div class="secondary-grid" id="secondaryStories"></div>
         </main>
 
-        <!-- TAB 2: ENDLESS BORDER DEFENSE (REAR WALLS) -->
+        <!-- TAB 2: ENDLESS BORDER DEFENSE (99 ATAR HEAL + 2 BRICKS) -->
         <section class="tab-panel" id="panelArcade" aria-label="Endless Border Defense">
             <div class="arcade-header">
                 <div>
-                    <span class="category-tag">Satirical Mini-Game &bull; Endless Border Defense &bull; Rear Wall Line</span>
+                    <span class="category-tag">Satirical Mini-Game &bull; Endless Border Defense &bull; 99 ATAR Heal &amp; +2 Bricks</span>
                     <h2 class="arcade-title">Trump’s Endless Border Wall Defense</h2>
-                    <p class="arcade-subtitle">Patrol forward with Donald Trump and place wall blocks behind him to guard the border line.</p>
+                    <p class="arcade-subtitle">Patrol forward with Donald Trump, place wall blocks behind him, and grab 99 ATAR tokens to heal +1 life and gain +2 bricks.</p>
                 </div>
                 <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
             </div>
@@ -815,7 +815,7 @@
                         <span class="trump-stat-val" id="trumpCombo">x1</span>
                     </div>
                     <div class="trump-stat">
-                        <span class="trump-stat-label">Border Lives</span>
+                        <span class="trump-stat-label">Border Lives (Max 3)</span>
                         <span class="trump-stat-val red" id="trumpLives">3</span>
                     </div>
                 </div>
@@ -832,14 +832,14 @@
                     <div class="trump-overlay" id="trumpOverlay">
                         <h3 class="trump-overlay-title" id="trumpOverlayTitle">Rear-Wall Border Defense!</h3>
                         <p class="trump-overlay-text" id="trumpOverlayText">
-                            Trump patrols forward while wall blocks build behind him toward the border line. Stop 7 enemies: 📉 74% Math, 🧳 Wheelie Bag, 📋 Fast Memo, 💣 Wrecking Ball, ⚖️ 2-HP Lobbyist, 🌀 Detour &amp; 📣 Rally Megaphone. Grab 💯 ATAR for +1 brick!
+                            Trump patrols forward while wall blocks build behind him toward the border line. Grab <strong>99 ATAR</strong> for <strong>+1 Life &amp; +2 Bricks</strong> against 7 enemies: 📉 74% Math, 🧳 Wheelie Bag, 📋 Fast Memo, 💣 Wrecking Ball, ⚖️ 2-HP Lobbyist, 🌀 Detour &amp; 📣 Rally Megaphone.
                         </p>
                         <button class="trump-start-btn" id="trumpStartBtn">Start Border Defense</button>
                     </div>
                 </div>
 
                 <div class="trump-help">
-                    <span><strong>Rear Wall:</strong> Builds behind Trump along the border line</span>
+                    <span><strong>99 ATAR:</strong> Restores +1 Life &amp; +2 Wall Bricks</span>
                     <span>📉 Math &bull; 🧳 Bag &bull; 📋 Memo &bull; 💣 Bomb &bull; ⚖️ 2HP &bull; 🌀 Detour &bull; 📣 Rally</span>
                 </div>
             </div>
@@ -970,7 +970,7 @@
         loadAllArticles();
 
         /* =========================================================
-           ENDLESS BORDER WALL DEFENSE (WALLS PLACED BEHIND TRUMP)
+           ENDLESS BORDER WALL DEFENSE (99 ATAR HEAL + 2 BRICKS)
            ========================================================= */
         (function initRearWallBorderDefense() {
             const canvas = document.getElementById('trumpCanvas');
@@ -991,13 +991,14 @@
             const LANE_H = 74;
             const TOP_OFFSET = 56;
             const BORDER_X = 52;
+            const MAX_LIVES = 3;
 
             let playing = false;
             let score = 0;
             let bestScore = 0;
             let bricks = 5;
             let combo = 1;
-            let lives = 3;
+            let lives = MAX_LIVES;
             let elapsedTicks = 0;
 
             const player = {
@@ -1037,11 +1038,20 @@
                 buildBtn.disabled = !playing || bricks <= 0;
             }
 
+            function claim99Atar(x, y) {
+                const healed = lives < MAX_LIVES;
+                lives = Math.min(MAX_LIVES, lives + 1);
+                bricks = Math.min(9, bricks + 2);
+                score += 30 * combo;
+                combo = Math.min(6, combo + 1);
+                addFloat(healed ? '99 ATAR! +1❤️ +2🧱' : '99 ATAR! MAX❤️ +2🧱', x, y - 22, '#1a4b84');
+            }
+
             function resetGame() {
                 score = 0;
                 bricks = 5;
                 combo = 1;
-                lives = 3;
+                lives = MAX_LIVES;
                 elapsedTicks = 0;
 
                 player.lane = 1;
@@ -1073,7 +1083,6 @@
                 }
             }
 
-            // Place wall block BEHIND Donald Trump (toward the border line)
             function placeWallBehind(targetLane) {
                 if (!playing || bricks <= 0) return;
 
@@ -1101,7 +1110,7 @@
             function rallyNearby(sourceLane, sourceX) {
                 let boosted = 0;
                 items.forEach(other => {
-                    if (other.kind !== 'atar' && Math.abs(other.lane - sourceLane) <= 1 && Math.abs(other.x - sourceX) < 280) {
+                    if (other.kind !== 'atar99' && Math.abs(other.lane - sourceLane) <= 1 && Math.abs(other.x - sourceX) < 280) {
                         other.speed = Math.min(10.5, other.speed * 1.25);
                         boosted++;
                     }
@@ -1117,48 +1126,49 @@
                 const roll = Math.random();
 
                 let kind = 'math';
-                let emoji = '📉';
+                let label = '📉';
                 let speed = baseSpeed;
                 let hp = 1;
                 let pts = 20;
                 let swerved = false;
 
-                if (roll < 0.13) {
-                    kind = 'atar';
-                    emoji = '💯';
+                if (roll < 0.14) {
+                    // 99 ATAR Bonus: +1 Life & +2 Bricks
+                    kind = 'atar99';
+                    label = '99';
                     pts = 30;
-                } else if (roll < 0.26) {
+                } else if (roll < 0.265) {
                     kind = 'math';
-                    emoji = '📉';
+                    label = '📉';
                     pts = 20;
                 } else if (roll < 0.39) {
                     kind = 'bag';
-                    emoji = '🧳';
+                    label = '🧳';
                     pts = 20;
                 } else if (roll < 0.52) {
                     kind = 'memo';
-                    emoji = '📋';
+                    label = '📋';
                     speed = baseSpeed * 1.32;
                     pts = 25;
                 } else if (roll < 0.65) {
                     kind = 'bomb';
-                    emoji = '💣';
+                    label = '💣';
                     speed = baseSpeed * 0.95;
                     pts = 35;
                 } else if (roll < 0.78) {
                     kind = 'lobbyist';
-                    emoji = '⚖️';
+                    label = '⚖️';
                     speed = baseSpeed * 0.88;
                     hp = 2;
                     pts = 40;
                 } else if (roll < 0.90) {
                     kind = 'detour';
-                    emoji = '🌀';
+                    label = '🌀';
                     speed = baseSpeed * 1.05;
                     pts = 30;
                 } else {
                     kind = 'megaphone';
-                    emoji = '📣';
+                    label = '📣';
                     speed = baseSpeed * 1.0;
                     pts = 30;
                 }
@@ -1169,7 +1179,7 @@
                     y: laneCenterY(lane),
                     r: 18,
                     kind,
-                    emoji,
+                    label,
                     speed,
                     hp,
                     pts,
@@ -1266,18 +1276,26 @@
                 });
 
                 items.forEach(it => {
-                    ctx.fillStyle = it.kind === 'atar' ? '#eff6ff' : it.kind === 'lobbyist' ? '#fef3c7' : '#fff1f2';
-                    ctx.strokeStyle = it.kind === 'atar' ? '#1a4b84' : '#121212';
-                    ctx.lineWidth = it.kind === 'lobbyist' || it.kind === 'bomb' ? 2.2 : 1.5;
+                    ctx.fillStyle = it.kind === 'atar99' ? '#eff6ff' : it.kind === 'lobbyist' ? '#fef3c7' : '#fff1f2';
+                    ctx.strokeStyle = it.kind === 'atar99' ? '#1a4b84' : '#121212';
+                    ctx.lineWidth = it.kind === 'atar99' || it.kind === 'lobbyist' || it.kind === 'bomb' ? 2.2 : 1.5;
                     ctx.beginPath();
                     ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
 
-                    ctx.font = '18px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(it.emoji, it.x, it.y + 1);
+                    if (it.kind === 'atar99') {
+                        ctx.fillStyle = '#1a4b84';
+                        ctx.font = '700 13px "Inter", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('99', it.x, it.y + 0.5);
+                    } else {
+                        ctx.font = '18px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(it.label, it.x, it.y + 1);
+                    }
 
                     if (it.kind === 'lobbyist' && it.hp > 1) {
                         ctx.fillStyle = '#121212';
@@ -1340,11 +1358,8 @@
                     const dist = Math.hypot(it.x - player.x, it.y - player.y);
                     if (it.lane === player.lane && dist < it.r + player.r - 4 && player.jumpZ < 16) {
                         items.splice(i, 1);
-                        if (it.kind === 'atar') {
-                            score += it.pts * combo;
-                            bricks = Math.min(9, bricks + 1);
-                            combo = Math.min(6, combo + 1);
-                            addFloat(`100% ATAR +1🧱`, player.x, player.y - 28, '#1a4b84');
+                        if (it.kind === 'atar99') {
+                            claim99Atar(player.x, player.y);
                         } else {
                             if (it.kind === 'megaphone') {
                                 rallyNearby(it.lane, it.x);
@@ -1370,10 +1385,8 @@
                         if (w.lane === it.lane && Math.abs(it.x - (w.x + w.w / 2)) < it.r + w.w / 2) {
                             walls.splice(wIdx, 1);
 
-                            if (it.kind === 'atar') {
-                                score += it.pts * combo;
-                                bricks = Math.min(9, bricks + 2);
-                                addFloat(`ATAR +${it.pts * combo} & +2🧱`, it.x, it.y - 16, '#1a4b84');
+                            if (it.kind === 'atar99') {
+                                claim99Atar(it.x, it.y);
                                 items.splice(i, 1);
                                 removed = true;
                             } else {
@@ -1398,11 +1411,11 @@
                     }
                     if (removed) continue;
 
-                    // Enemy crossed the border line
+                    // Enemy or 99 ATAR crossed the border line
                     if (it.x - it.r <= BORDER_X) {
                         items.splice(i, 1);
-                        if (it.kind === 'atar') {
-                            score += 15 * combo;
+                        if (it.kind === 'atar99') {
+                            claim99Atar(BORDER_X + 36, it.y);
                             updateHUD();
                         } else {
                             if (it.kind === 'megaphone') {
