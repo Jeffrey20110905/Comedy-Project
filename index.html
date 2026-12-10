@@ -339,7 +339,7 @@
             color: var(--accent-blue);
         }
 
-        /* --- ENDLESS BORDER DEFENSE (SCALING RAMP) STYLES --- */
+        /* --- ENDLESS BORDER DEFENSE STYLES --- */
         .arcade-header {
             display: flex;
             justify-content: space-between;
@@ -785,13 +785,13 @@
             <div class="secondary-grid" id="secondaryStories"></div>
         </main>
 
-        <!-- TAB 2: ENDLESS BORDER DEFENSE (SCALING RAMP) -->
+        <!-- TAB 2: ENDLESS BORDER DEFENSE -->
         <section class="tab-panel" id="panelArcade" aria-label="Endless Border Defense">
             <div class="arcade-header">
                 <div>
-                    <span class="category-tag">Satirical Mini-Game &bull; Endless Border Defense &bull; Progressive Difficulty</span>
+                    <span class="category-tag">Satirical Mini-Game &bull; Endless Border Defense &bull; Slow-to-Steep Ramp</span>
                     <h2 class="arcade-title">Trump’s Endless Border Wall Defense</h2>
-                    <p class="arcade-subtitle">Starts gentle so you can build your rear wall, then ramps up speed and tough enemies as you progress.</p>
+                    <p class="arcade-subtitle">Starts extra easy with very slow early scaling before ramping up into tough waves against 7 enemy types.</p>
                 </div>
                 <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
             </div>
@@ -832,14 +832,14 @@
                     <div class="trump-overlay" id="trumpOverlay">
                         <h3 class="trump-overlay-title" id="trumpOverlayTitle">Rear-Wall Border Defense!</h3>
                         <p class="trump-overlay-text" id="trumpOverlayText">
-                            Starts easy with slower waves and plenty of <strong>99 ATAR</strong> pickups (<strong>+1 Life &amp; +2 Bricks</strong>), then ramps up fast against 7 enemy types as your score climbs.
+                            <strong>99 ATAR</strong> heals <strong>+1 Life</strong> &bull; <strong>100 ATAR</strong> heals <strong>+1 Life &amp; gives +3 Bricks</strong>. Scales slowly at first, then ramps up hard against 7 enemy types.
                         </p>
                         <button class="trump-start-btn" id="trumpStartBtn">Start Border Defense</button>
                     </div>
                 </div>
 
                 <div class="trump-help">
-                    <span><strong>99 ATAR:</strong> Restores +1 Life &amp; +2 Wall Bricks</span>
+                    <span><strong>99:</strong> +1 Life &bull; <strong>100:</strong> +1 Life &amp; +3 Bricks</span>
                     <span>📉 Math &bull; 🧳 Bag &bull; 📋 Memo &bull; 💣 Bomb &bull; ⚖️ 2HP &bull; 🌀 Detour &bull; 📣 Rally</span>
                 </div>
             </div>
@@ -970,7 +970,7 @@
         loadAllArticles();
 
         /* =========================================================
-           ENDLESS BORDER WALL DEFENSE (EASY START -> STEEP RAMP)
+           ENDLESS BORDER WALL DEFENSE (EASY START -> SLOW EARLY RAMP -> HARD PEAK)
            ========================================================= */
         (function initRearWallBorderDefense() {
             const canvas = document.getElementById('trumpCanvas');
@@ -1024,23 +1024,25 @@
                 floats.push({ txt, x, y, color, alpha: 1 });
             }
 
-            // Difficulty progression: 0 (easy start) -> 1+ (steep ramp as score & time grow)
+            // Very slow early scaling, rising into the hard late-game difficulty
             function difficultyProgress() {
-                const timeFactor = Math.pow(elapsedTicks / 3600, 1.35);
-                const scoreFactor = Math.pow(score / 1200, 1.3);
-                return Math.min(3.5, timeFactor + scoreFactor);
+                const timeNorm = elapsedTicks / 5400; // ~90s at 60fps for 1.0
+                const scoreNorm = score / 2400;
+                const raw = Math.min(1.65, timeNorm * 0.65 + scoreNorm * 0.85);
+                // Convex curve: stays low at first, then accelerates toward peak intensity
+                return Math.pow(raw, 1.9);
             }
 
             function currentSpeedScale() {
                 const p = difficultyProgress();
-                // Starts gentler at ~0.72x and ramps up steeply toward ~3.4x
-                return 0.72 + Math.pow(p, 1.15) * 0.78;
+                // Starts around 0.58x (way easier) and climbs up to ~3.25x at high progress
+                return 0.58 + Math.pow(p, 1.25) * 1.15;
             }
 
             function currentSpawnInterval() {
                 const p = difficultyProgress();
-                // Starts relaxed (~92 ticks) and tightens down to 19 ticks
-                return Math.max(19, Math.round(92 - Math.min(73, Math.pow(p, 1.05) * 24)));
+                // Starts relaxed at 105 ticks and tightens down to 20 ticks
+                return Math.max(20, Math.round(105 - Math.min(85, Math.pow(p, 1.15) * 34)));
             }
 
             function updateHUD() {
@@ -1053,13 +1055,22 @@
                 buildBtn.disabled = !playing || bricks <= 0;
             }
 
-            function claim99Atar(x, y) {
-                const healed = lives < MAX_LIVES;
+            function claimAtarToken(kind, x, y) {
                 lives = Math.min(MAX_LIVES, lives + 1);
-                bricks = Math.min(9, bricks + 2);
-                score += 30 * combo;
-                combo = Math.min(6, combo + 1);
-                addFloat(healed ? '99 ATAR! +1❤️ +2🧱' : '99 ATAR! MAX❤️ +2🧱', x, y - 22, '#1a4b84');
+                if (kind === 'atar100') {
+                    bricks = Math.min(9, bricks + 3);
+                    score += 40 * combo;
+                    combo = Math.min(6, combo + 1);
+                    addFloat('100 ATAR! +1❤️ +3🧱', x, y - 22, '#1a4b84');
+                } else {
+                    score += 30 * combo;
+                    combo = Math.min(6, combo + 1);
+                    addFloat('99 ATAR! +1❤️', x, y - 22, '#1a4b84');
+                }
+            }
+
+            function isAtarKind(kind) {
+                return kind === 'atar99' || kind === 'atar100';
             }
 
             function resetGame() {
@@ -1125,7 +1136,7 @@
             function rallyNearby(sourceLane, sourceX) {
                 let boosted = 0;
                 items.forEach(other => {
-                    if (other.kind !== 'atar99' && Math.abs(other.lane - sourceLane) <= 1 && Math.abs(other.x - sourceX) < 280) {
+                    if (!isAtarKind(other.kind) && Math.abs(other.lane - sourceLane) <= 1 && Math.abs(other.x - sourceX) < 280) {
                         other.speed = Math.min(12.5, other.speed * 1.25);
                         boosted++;
                     }
@@ -1138,12 +1149,13 @@
             function spawnItem() {
                 const lane = Math.floor(Math.random() * LANES);
                 const p = difficultyProgress();
-                const baseSpeed = (3.4 + Math.random() * 0.75) * currentSpeedScale();
+                const baseSpeed = (3.4 + Math.random() * 0.7) * currentSpeedScale();
                 const roll = Math.random();
 
-                // Early game favors 99 ATAR and lighter enemies; tougher enemies rise with progress
-                const atarChance = Math.max(0.07, 0.17 - p * 0.03);
-                const heavyWeight = Math.min(0.62, 0.16 + p * 0.15);
+                // Early game has higher ATAR support and mostly basic threats; tough enemies grow with p
+                const atarTotal = Math.max(0.08, 0.19 - p * 0.035);
+                const atar100Share = 0.45;
+                const heavyWeight = Math.min(0.64, 0.12 + p * 0.22);
 
                 let kind = 'math';
                 let label = '📉';
@@ -1152,21 +1164,27 @@
                 let pts = 20;
                 let swerved = false;
 
-                if (roll < atarChance) {
-                    kind = 'atar99';
-                    label = '99';
-                    pts = 30;
+                if (roll < atarTotal) {
+                    if (roll < atarTotal * atar100Share) {
+                        kind = 'atar100';
+                        label = '100';
+                        pts = 40;
+                    } else {
+                        kind = 'atar99';
+                        label = '99';
+                        pts = 30;
+                    }
                 } else {
-                    const enemyRoll = (roll - atarChance) / (1 - atarChance);
+                    const enemyRoll = (roll - atarTotal) / (1 - atarTotal);
                     const lightCutoff = 1 - heavyWeight;
 
                     if (enemyRoll < lightCutoff) {
                         const sub = enemyRoll / lightCutoff;
-                        if (sub < 0.42) {
+                        if (sub < 0.44) {
                             kind = 'math';
                             label = '📉';
                             pts = 20;
-                        } else if (sub < 0.80) {
+                        } else if (sub < 0.82) {
                             kind = 'bag';
                             label = '🧳';
                             pts = 20;
@@ -1306,20 +1324,21 @@
                 });
 
                 items.forEach(it => {
-                    ctx.fillStyle = it.kind === 'atar99' ? '#eff6ff' : it.kind === 'lobbyist' ? '#fef3c7' : '#fff1f2';
-                    ctx.strokeStyle = it.kind === 'atar99' ? '#1a4b84' : '#121212';
-                    ctx.lineWidth = it.kind === 'atar99' || it.kind === 'lobbyist' || it.kind === 'bomb' ? 2.2 : 1.5;
+                    const isAtar = isAtarKind(it.kind);
+                    ctx.fillStyle = isAtar ? '#eff6ff' : it.kind === 'lobbyist' ? '#fef3c7' : '#fff1f2';
+                    ctx.strokeStyle = isAtar ? '#1a4b84' : '#121212';
+                    ctx.lineWidth = isAtar || it.kind === 'lobbyist' || it.kind === 'bomb' ? 2.2 : 1.5;
                     ctx.beginPath();
                     ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
 
-                    if (it.kind === 'atar99') {
+                    if (isAtar) {
                         ctx.fillStyle = '#1a4b84';
-                        ctx.font = '700 13px "Inter", sans-serif';
+                        ctx.font = '700 12px "Inter", sans-serif';
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
-                        ctx.fillText('99', it.x, it.y + 0.5);
+                        ctx.fillText(it.label, it.x, it.y + 0.5);
                     } else {
                         ctx.font = '18px sans-serif';
                         ctx.textAlign = 'center';
@@ -1387,8 +1406,8 @@
                     const dist = Math.hypot(it.x - player.x, it.y - player.y);
                     if (it.lane === player.lane && dist < it.r + player.r - 4 && player.jumpZ < 16) {
                         items.splice(i, 1);
-                        if (it.kind === 'atar99') {
-                            claim99Atar(player.x, player.y);
+                        if (isAtarKind(it.kind)) {
+                            claimAtarToken(it.kind, player.x, player.y);
                         } else {
                             if (it.kind === 'megaphone') {
                                 rallyNearby(it.lane, it.x);
@@ -1413,8 +1432,8 @@
                         if (w.lane === it.lane && Math.abs(it.x - (w.x + w.w / 2)) < it.r + w.w / 2) {
                             walls.splice(wIdx, 1);
 
-                            if (it.kind === 'atar99') {
-                                claim99Atar(it.x, it.y);
+                            if (isAtarKind(it.kind)) {
+                                claimAtarToken(it.kind, it.x, it.y);
                                 items.splice(i, 1);
                                 removed = true;
                             } else {
@@ -1441,8 +1460,8 @@
 
                     if (it.x - it.r <= BORDER_X) {
                         items.splice(i, 1);
-                        if (it.kind === 'atar99') {
-                            claim99Atar(BORDER_X + 36, it.y);
+                        if (isAtarKind(it.kind)) {
+                            claimAtarToken(it.kind, BORDER_X + 36, it.y);
                             updateHUD();
                         } else {
                             if (it.kind === 'megaphone') {
