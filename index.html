@@ -19,6 +19,7 @@
             --border-light: #dcd9d0;
             --accent-red: #b81d24;
             --accent-blue: #1a4b84;
+            --accent-gold: #b45309;
             --font-masthead: 'Playfair Display', Georgia, serif;
             --font-headline: 'Playfair Display', Georgia, serif;
             --font-body: 'Source Serif 4', Georgia, serif;
@@ -53,6 +54,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
             padding: 0.6rem 0;
             border-bottom: 1px solid var(--border-light);
             font-family: var(--font-sans);
@@ -66,11 +69,48 @@
             display: flex;
             gap: 1.2rem;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .edition-badge {
             font-weight: 700;
             color: var(--text-primary);
+        }
+
+        .page-tabs {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-heavy);
+            padding: 0.35rem 0.85rem;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .tab-btn:hover {
+            background: #e5e1d8;
+        }
+
+        .tab-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-paper);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
         }
 
         .masthead {
@@ -300,6 +340,301 @@
             color: var(--accent-blue);
         }
 
+        /* --- PARODY SPIN-DOCTOR TYCOON TAB --- */
+        .arcade-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1.5rem 0 1.2rem 0;
+            border-bottom: 2px solid var(--border-heavy);
+            margin-bottom: 1.5rem;
+        }
+
+        .arcade-title {
+            font-family: var(--font-headline);
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-top: 0.25rem;
+        }
+
+        .arcade-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 0.35rem;
+        }
+
+        .tycoon-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .press-desk {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-heavy);
+            padding: 1.5rem;
+        }
+
+        .meters-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            font-family: var(--font-sans);
+        }
+
+        .meter-box {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-heavy);
+            padding: 0.65rem 0.75rem;
+        }
+
+        .meter-label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .meter-num {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .meter-num.red { color: var(--accent-red); }
+        .meter-num.blue { color: var(--accent-blue); }
+        .meter-num.gold { color: var(--accent-gold); }
+
+        .progress-track {
+            height: 7px;
+            background: #e2dfd7;
+            border: 1px solid var(--border-heavy);
+            margin-top: 0.35rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 50%;
+            transition: width 0.25s ease;
+        }
+
+        .fill-blue { background: var(--accent-blue); }
+        .fill-red { background: var(--accent-red); }
+
+        .post-card {
+            background: var(--bg-paper);
+            border: 2px solid var(--border-heavy);
+            padding: 1.35rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 4px 4px 0 var(--border-heavy);
+        }
+
+        .post-handle {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 0.35rem;
+        }
+
+        .post-headline {
+            font-family: var(--font-headline);
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-detail {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .choices-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        .spin-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .spin-btn {
+            text-align: left;
+            background: var(--bg-paper);
+            color: var(--text-primary);
+            border: 2px solid var(--border-heavy);
+            padding: 0.9rem 1.1rem;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.15s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .spin-btn:hover:not(:disabled) {
+            background: #fff8e7;
+            transform: translateX(3px);
+        }
+
+        .spin-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .spin-quote {
+            font-family: var(--font-body);
+            font-style: italic;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .spin-tag {
+            font-family: var(--font-sans);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--border-heavy);
+            background: var(--bg-secondary);
+            white-space: nowrap;
+        }
+
+        .outcome-box {
+            margin-top: 1.15rem;
+            padding: 0.9rem 1.1rem;
+            background: var(--bg-paper);
+            border-left: 4px solid var(--accent-blue);
+            border-top: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-action {
+            margin-top: 1rem;
+            background: var(--accent-red);
+            color: #ffffff;
+            border: 2px solid var(--border-heavy);
+            padding: 0.65rem 1.35rem;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+        }
+
+        .btn-action:hover {
+            background: var(--text-primary);
+        }
+
+        .perks-panel {
+            background: var(--bg-paper);
+            border: 2px solid var(--border-heavy);
+            padding: 1.25rem;
+        }
+
+        .perks-title {
+            font-family: var(--font-headline);
+            font-size: 1.4rem;
+            font-weight: 900;
+            border-bottom: 1px solid var(--border-heavy);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .bank-line {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .perk-card {
+            border: 1px solid var(--border-light);
+            background: var(--bg-body);
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .perk-head {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .perk-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            line-height: 1.35;
+        }
+
+        .perk-btn {
+            width: 100%;
+            background: var(--text-primary);
+            color: var(--bg-paper);
+            border: none;
+            padding: 0.42rem 0.6rem;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+
+        .perk-btn:hover:not(:disabled) {
+            background: var(--accent-red);
+        }
+
+        .perk-btn:disabled {
+            background: #b5b0a6;
+            cursor: not-allowed;
+        }
+
+        .stats-summary {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-light);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .stats-summary div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.35rem;
+        }
+
         .article-modal {
             display: none;
             position: fixed;
@@ -406,6 +741,15 @@
             color: var(--text-muted);
         }
 
+        @media (max-width: 960px) {
+            .tycoon-grid {
+                grid-template-columns: 1fr;
+            }
+            .meters-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 900px) {
             .front-page-grid {
                 grid-template-columns: 1fr;
@@ -457,7 +801,7 @@
                 article_1: {
                     category: "Infrastructure",
                     title: "Roberts Rd Renamed to Perth Modern St",
-                    byline: "Parody of Trump Renaming Gulf of Mexico to Gulf of America",
+                    byline: "Parody of Donald Trump Renaming Gulf of Mexico to Gulf of America",
                     image: "article_1.png",
                     excerpt: "Following an extensive 3 minute meeting with the council of The City of Subiaco, Dr. Trumpet has emerged confirming the renaming of Roberts Rd to Perth Modern St. ",
                     body: `<p>In a recent move by Perth Modern School, cartographers have been left scratching their heads in confusion. Following an extensive 3 minute meeting with the council of The City of Subiaco, Perth Modern Principal, Dr. Onald Trumpet, exits, the meeting hall, greeted by media.</p>
@@ -469,7 +813,7 @@
                 article_2: {
                     category: "Politics",
                     title: "Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach",
-                    byline: "Parody of Trump Kidnapping Venezuelan President",
+                    byline: "Parody of DonaldTrump Kidnapping Venezuelan President",
                     image: "article_2.png",
                     excerpt: "In a shocking escalation of rivalry, Perth Modern School have allegedly kidnapped the principal of Subiaco Primary School",
                     body: `<p>In a shocking escalation of rivalry, Perth Modern School have allegedly kidnapped the principal of Subiaco Primary School in an operation which was took place at 6 AM in the morning. Perth Modern claims the action was a "strategic intervention" necessitated by the Subiaco Primary principal's refusal to comply with Perth Modern's '2025-2029 Business Plan,' a document ensuring the thriving future and safety of the Perth Modern community, and the image of Perth Modern to the wider Perth region.</p>
@@ -486,7 +830,7 @@
                            <p>[[ERROR]] list too long</p>`
                 },
                 article_3: {
-                    category: "Conflict",
+                    category: "School Security",
                     title: "Perth Mod Builds Wall To Keep Trespassers Out",
                     byline: "Parody of Trumps Wall On The USA-Mexico Border",
                     image: "article_4.png",
@@ -501,7 +845,7 @@
                 article_4: {
                     category: "Politics",
                     title: "Perth Modern Principal Drops 3 Ranks in WA's School Rankings",
-                    byline: "Parody of Trumps Reaction to Covid-19",
+                    byline: "Parody of Donald Trumps Reaction to Covid-19",
                     image: "article_3.png",
                     excerpt: "Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings",
                     body: `<p>Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings, falling behind Willeton Senior High School and Bob Hawke College. </p>
@@ -520,14 +864,14 @@
                            <p>There were also concerns about asbestos being released by health experts. The executive board reported that a check by the Perth Modern Health Department had found that the surrounding air was completely safe although health auditors are still not allowed on the site. The incident came 3 days after Perth Modern had said that Bob Hawke was threatening to blow it up.</p>`
                 },
                 article_6: {
-                    category: "Conflict",
+                    category: "Enforcement",
                     title: "Perth Modern Enforces Officers to Crack Down on Wheelie Bags",
-                    byline: "Parody of Trump Sending Military to LA",
+                    byline: "Parody of Donald Trump Sending Military to LA",
                     image: "article_6.png",
                     excerpt: "",
                     body: `<p>Principal Dr. Onald Trumpet today authorised the deployment of T.R.O.L.L.E.Y officers in the Parsons and Andrews building areas to catch any undocumented wheelie bag users. The move comes as no surprise to analysts, who have seen this pattern since Trumpet's inauguration as the school's Principal this year and even prior in his election campaign.</p>
                            <p>"The situation is really bad with those wheelies you know, it's really bad. We need to protect the school from invasion by illegal aliens like below-average students and wheelie bag users. They're taking up spots in classrooms, lots of spots, and excluding hard-working students." which was said by Principal Trumpet in his December principal debate last year.</p>
-                           <p>For context, upon inauguration, Trumpet immediately moved to rebrand the student-led Wellness Committee to the T.R.O.L.L.E.Y agency - the Towed Rolling Object & Luggage Law Enforcement AgencY and immediately authorised the agency to begin giving out detentions to wheelie bag students users, a group the Principal has labelled as 'woke' and 'illegal aliens', along with students who score below 75%.</p>
+                           <p>For context, upon inauguration, Trumpet immediately moved to rebrand the student-led Wellness Committee to the T.R.O.L.L.E.Y agency - the Towed Rolling Object &amp; Luggage Law Enforcement agency and immediately authorised the agency to begin giving out detentions to wheelie bag students users, a group the Principal has labelled as 'woke' and 'illegal aliens', along with students who score below 75%.</p>
                            <p>@realOnaldTrumpet says:</p>
                            <p>"Our Nation’s T.R.O.L.L.E.Y Officers have shown incredible strength, determination, and courage as they facilitate a very important mission, the largest Mass Deportation Operation of Illegal Aliens in History. Every day, the Brave Men and Women of T.R.O.L.L.E.Y are subjected to violence, harassment, and even threats from Radical Board Members, but nothing will stop us from executing our mission and fulfilling our Mandate to the Modernian People. T.R.O.L.L.E.Y Officers are herewith ordered, by notice of this TRUTH, to do all in their power to achieve the very important goal of delivering the single largest Mass Deportation Program in History."</p>
                            <p>The decision to station T.R.O.L.L.E.Y officers at the entrances to Parsons and Andrews hubs has been met with criticism by Board members, who were not consulted before the decision was made, as it was enacted through a Principal Order.</p>
@@ -544,6 +888,10 @@
                 <span id="currentDate"></span>
                 <span id="issueLabel"></span>
             </div>
+            <nav class="page-tabs" aria-label="Section Navigation">
+                <button class="tab-btn active" id="tabFrontPage" onclick="switchTab('frontPage')">Front Page</button>
+                <button class="tab-btn" id="tabArcade" onclick="switchTab('arcade')">Arcade &amp; Funnies</button>
+            </nav>
         </div>
 
         <header class="masthead">
@@ -556,7 +904,8 @@
             <span class="breaking-text" id="tickerText">Roberts Rd Renamed to Perth Modern Street</span>
         </div>
 
-        <main>
+        <!-- TAB 1: MAIN NEWSPAPER -->
+        <main class="tab-panel active" id="panelFrontPage">
             <div class="front-page-grid">
                 <div id="leadStory"></div>
                 <div class="sidebar-column" id="sidebarStories"></div>
@@ -565,6 +914,100 @@
             <div class="secondary-section-header" id="secondaryHeading"></div>
             <div class="secondary-grid" id="secondaryStories"></div>
         </main>
+
+        <!-- TAB 2: SPIN-DOCTOR PRESS TYCOON PARODY GAME -->
+        <section class="tab-panel" id="panelArcade" aria-label="Satirical Parody Game">
+            <div class="arcade-header">
+                <div>
+                    <span class="category-tag">Exclusive Pull-Out Parody &bull; Press &amp; Spin Tycoon</span>
+                    <h2 class="arcade-title">Truth Post &amp; Ranking Spin-Doctor</h2>
+                    <p class="arcade-subtitle">Field absurd school &amp; media crises as Dr. Onald Trumpet. Keep Hype high and Board Fury low before your press run collapses!</p>
+                </div>
+                <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
+            </div>
+
+            <div class="tycoon-grid">
+                <div class="press-desk">
+                    <div class="meters-bar">
+                        <div class="meter-box">
+                            <span class="meter-label">Hype &amp; Spin</span>
+                            <span class="meter-num blue" id="statHype">50%</span>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-blue" id="barHype" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="meter-box">
+                            <span class="meter-label">Board Fury</span>
+                            <span class="meter-num red" id="statFury">20%</span>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-red" id="barFury" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div class="meter-box">
+                            <span class="meter-label">WA Spin Rank</span>
+                            <span class="meter-num gold" id="statRank">#4</span>
+                        </div>
+                        <div class="meter-box">
+                            <span class="meter-label">Run Spin Pts</span>
+                            <span class="meter-num" id="statRunPts">0</span>
+                        </div>
+                    </div>
+
+                    <div class="post-card">
+                        <div class="post-handle" id="crisisSource">INCOMING PRESS ALERT</div>
+                        <h3 class="post-headline" id="crisisHeadline">Loading press briefing...</h3>
+                        <p class="post-detail" id="crisisDetail"></p>
+                    </div>
+
+                    <div class="choices-label">Choose Dr. Trumpet’s Official Response:</div>
+                    <div class="spin-options" id="spinOptions"></div>
+
+                    <div class="outcome-box" id="outcomeBox">
+                        Select a satirical response above to see how the media, board members, and ranking algorithms react.
+                    </div>
+
+                    <button class="btn-action" id="nextOrRestartBtn" style="display: none;">Next Press Crisis &rarr;</button>
+                </div>
+
+                <aside class="perks-panel">
+                    <h3 class="perks-title">Spin Room Upgrades</h3>
+                    <div class="bank-line">Total Spin Bank: <span id="bankDisplay">0</span> pts</div>
+
+                    <div class="perk-card">
+                        <div class="perk-head">
+                            <span>ALL-CAPS MEGAFON</span>
+                            <span id="lvlMegafon">Lv.1</span>
+                        </div>
+                        <p class="perk-desc">Boosts Hype gained from bold Truth posts (+8 Hype per boost).</p>
+                        <button class="perk-btn" id="buyMegafon" onclick="buyPerk('megafon')">Upgrade (50 pts)</button>
+                    </div>
+
+                    <div class="perk-card">
+                        <div class="perk-head">
+                            <span>SILENCE BOARD BUTTON</span>
+                            <span id="lvlBoard">Lv.1</span>
+                        </div>
+                        <p class="perk-desc">Cuts Board Fury spike on chaotic responses (-6 Fury reduction).</p>
+                        <button class="perk-btn" id="buyBoard" onclick="buyPerk('board')">Upgrade (60 pts)</button>
+                    </div>
+
+                    <div class="perk-card">
+                        <div class="perk-head">
+                            <span>CREATIVE ARITHMETIC</span>
+                            <span id="lvlMath">Lv.1</span>
+                        </div>
+                        <p class="perk-desc">Earns extra Spin Points on every press briefing (+15 pts/round).</p>
+                        <button class="perk-btn" id="buyMath" onclick="buyPerk('math')">Upgrade (70 pts)</button>
+                    </div>
+
+                    <div class="stats-summary">
+                        <div><span>Best Spin Score:</span><strong id="bestScore">0</strong></div>
+                        <div><span>Crises Survived:</span><strong id="bestStreak">0</strong></div>
+                        <div><span>Best WA Rank:</span><strong id="bestRank">#4</strong></div>
+                    </div>
+                </aside>
+            </div>
+        </section>
 
         <footer class="site-footer">
             <div id="footerCopyright"></div>
@@ -584,6 +1027,15 @@
     </div>
 
     <script>
+        function switchTab(tabName) {
+            const isArcade = tabName === 'arcade';
+            document.getElementById('tabFrontPage').classList.toggle('active', !isArcade);
+            document.getElementById('tabArcade').classList.toggle('active', isArcade);
+            document.getElementById('panelFrontPage').classList.toggle('active', !isArcade);
+            document.getElementById('panelArcade').classList.toggle('active', isArcade);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function loadAllArticles() {
             const publication = newsData.publication;
             document.getElementById('publicationTitle').textContent = publication.title;
@@ -680,6 +1132,329 @@
         });
 
         loadAllArticles();
+
+        /* =========================================================
+           TRUTH POST & RANKING SPIN-DOCTOR TYCOON LOGIC
+           ========================================================= */
+        const spinState = {
+            bank: 0,
+            bestScore: 0,
+            bestStreak: 0,
+            bestRankIdx: 3,
+            perks: {
+                megafon: 1,
+                board: 1,
+                math: 1
+            }
+        };
+
+        const perkBaseCost = { megafon: 50, board: 60, math: 70 };
+        const rankLabels = ['#1 (UNSTOPPABLE)', '#2 (RISING)', '#3 (SPINNING)', '#4 (TRAILING)'];
+
+        const pressCrises = [
+            {
+                source: 'WA EDUCATION WIRE',
+                headline: 'Perth Modern Drops 3 Ranks Behind Bob Hawke & Willetton',
+                detail: 'Reporters ask why the school fell in the rankings right after a 3-minute council meeting.',
+                options: [
+                    {
+                        quote: '"FAKE RANKINGS! We actually won #1 by a landslide if you count upside down!"',
+                        tag: 'MAX SPIN',
+                        hype: 18,
+                        fury: 14,
+                        pts: 35,
+                        result: 'Truth Post goes viral! Hype surges, though Board members groan at the chart math.'
+                    },
+                    {
+                        quote: '"Nothing to worry about! Injecting spec textbooks fixes everything by lunch."',
+                        tag: 'UNHINGED',
+                        hype: 12,
+                        fury: 22,
+                        pts: 45,
+                        result: 'Health auditors panic, but loyal spin fans love the sheer confidence.'
+                    },
+                    {
+                        quote: '"We are conducting a very thorough review. Quietly. Very quiet."',
+                        tag: 'SAFE PLAY',
+                        hype: 4,
+                        fury: -8,
+                        pts: 20,
+                        result: 'Board Fury drops, though media calls the press conference weirdly low-energy.'
+                    }
+                ]
+            },
+            {
+                source: 'T.R.O.L.L.E.Y. DISPATCH',
+                headline: 'Student Spotted Rolling a Wheelie Bag Near Parsons Hub',
+                detail: 'Enforcement officers request immediate executive guidance on luggage deportation protocols.',
+                options: [
+                    {
+                        quote: '"ILLEGAL ROLLING LUGGAGE! Deploy T.R.O.L.L.E.Y. immediately! Sad!"',
+                        tag: 'ENFORCEMENT',
+                        hype: 16,
+                        fury: 16,
+                        pts: 40,
+                        result: 'Rolling luggage is banned on sight. Hallway traffic jams instantly.'
+                    },
+                    {
+                        quote: '"We are renaming the wheelie bag to the Modernist Glide-Cart!"',
+                        tag: 'REBRAND',
+                        hype: 14,
+                        fury: 8,
+                        pts: 35,
+                        result: 'Cartographers sigh again, but the spin feels oddly convincing.'
+                    },
+                    {
+                        quote: '"Let them roll—as long as they pay a 400% Subiaco tariff."',
+                        tag: 'TARIFF SPIN',
+                        hype: 10,
+                        fury: 12,
+                        pts: 30,
+                        result: 'Nobody understands how a hallway tariff works, yet applause breaks out.'
+                    }
+                ]
+            },
+            {
+                source: 'SUBIACO COUNCIL DESK',
+                headline: 'Roberts Rd Family Demands Name Stay Put After WW1 Legacy',
+                detail: 'City officials push back on renaming Roberts Rd to Perth Modern St.',
+                options: [
+                    {
+                        quote: '"Roberts was okay, fine guy, VERY fine—but PERTH MODERN ST sounds way bigger!"',
+                        tag: 'BOLD SPIN',
+                        hype: 15,
+                        fury: 15,
+                        pts: 35,
+                        result: 'Half the street signs say Roberts, half say Modern. Total chaos.'
+                    },
+                    {
+                        quote: '"Fine! We will rename Loftus Street instead without telling anyone!"',
+                        tag: 'SURPRISE MOVE',
+                        hype: 20,
+                        fury: 18,
+                        pts: 50,
+                        result: 'Massive hype spike! Board members demand to know who authorized that.'
+                    },
+                    {
+                        quote: '"We honor history—by putting a giant gold plaque on it."',
+                        tag: 'DIPLOMATIC',
+                        hype: 6,
+                        fury: -10,
+                        pts: 25,
+                        result: 'Board Fury cools down while the plaque invoice gets sent to someone else.'
+                    }
+                ]
+            },
+            {
+                source: 'DEMOLITION & VILLA WATCH',
+                headline: '$5M Missing After Andrews Blow-Up; New Sydney Villa Spotted',
+                detail: 'Journalists hold up photos of a hot tub with a margarita while asking about classrooms.',
+                options: [
+                    {
+                        quote: '"There is NO lack of classrooms! We are holding class inside the hot tub!"',
+                        tag: 'DENIAL',
+                        hype: 17,
+                        fury: 20,
+                        pts: 45,
+                        result: 'Wildly funny press clip! Board Fury climbs, but spin points skyrocket.'
+                    },
+                    {
+                        quote: '"The air is 100% safe. Auditors are banned because they are bad at vibes."',
+                        tag: 'VIBE CHECK',
+                        hype: 12,
+                        fury: 14,
+                        pts: 35,
+                        result: 'The "vibes" defense baffles half the room and hypes up the other half.'
+                    },
+                    {
+                        quote: '"It was an executive retreat to study coastal architecture!"',
+                        tag: 'SPIN COVER',
+                        hype: 7,
+                        fury: -5,
+                        pts: 25,
+                        result: 'Board Fury ticks down slightly as executives pretend to take notes.'
+                    }
+                ]
+            },
+            {
+                source: 'INTER-SCHOOL RIVALRY BULLETIN',
+                headline: 'Bob Hawke Principal Refuses to Sign 2025–2029 Business Plan',
+                detail: 'Rival executives threaten to team up with Shenton College unless terms change.',
+                options: [
+                    {
+                        quote: '"TOTAL BREACH! Hand over the funding and the best teachers RIGHT NOW!"',
+                        tag: 'ULTIMATUM',
+                        hype: 19,
+                        fury: 17,
+                        pts: 45,
+                        result: 'Dramatic press statement! Crowd goes wild while the board clutches its pearls.'
+                    },
+                    {
+                        quote: '"Bob Hawke is a total disaster. Everyone knows Modernian executives are 10x taller!"',
+                        tag: 'ROAST',
+                        hype: 15,
+                        fury: 11,
+                        pts: 35,
+                        result: 'Sharp roast lands well on social media with moderate board pushback.'
+                    },
+                    {
+                        quote: '"Let’s negotiate over a 3-minute meeting and a handshake."',
+                        tag: 'CLASSIC 3-MIN',
+                        hype: 8,
+                        fury: -9,
+                        pts: 25,
+                        result: 'A quick 3-minute spin calms the room down.'
+                    }
+                ]
+            }
+        ];
+
+        let hype = 50;
+        let fury = 20;
+        let runPts = 0;
+        let streak = 0;
+        let currentCrisis = null;
+        let roundOver = false;
+        let runEnded = false;
+
+        function getPerkCost(key) {
+            return Math.round(perkBaseCost[key] * Math.pow(1.4, spinState.perks[key] - 1));
+        }
+
+        function updatePerkUI() {
+            document.getElementById('bankDisplay').textContent = spinState.bank;
+            document.getElementById('bestScore').textContent = spinState.bestScore;
+            document.getElementById('bestStreak').textContent = spinState.bestStreak;
+            document.getElementById('bestRank').textContent = rankLabels[spinState.bestRankIdx] || '#4';
+
+            ['megafon', 'board', 'math'].forEach(key => {
+                const cap = key.charAt(0).toUpperCase() + key.slice(1);
+                const cost = getPerkCost(key);
+                document.getElementById('lvl' + cap).textContent = 'Lv.' + spinState.perks[key];
+                const btn = document.getElementById('buy' + cap);
+                btn.textContent = `Upgrade (${cost} pts)`;
+                btn.disabled = spinState.bank < cost;
+            });
+        }
+
+        function buyPerk(key) {
+            const cost = getPerkCost(key);
+            if (spinState.bank < cost) return;
+            spinState.bank -= cost;
+            spinState.perks[key] += 1;
+            updatePerkUI();
+        }
+
+        function getRankIndex() {
+            if (runPts >= 260 && hype >= 70) return 0;
+            if (runPts >= 150 && hype >= 50) return 1;
+            if (runPts >= 70) return 2;
+            return 3;
+        }
+
+        function renderMeters() {
+            hype = Math.max(0, Math.min(100, hype));
+            fury = Math.max(0, Math.min(100, fury));
+
+            document.getElementById('statHype').textContent = hype + '%';
+            document.getElementById('statFury').textContent = fury + '%';
+            document.getElementById('barHype').style.width = hype + '%';
+            document.getElementById('barFury').style.width = fury + '%';
+            document.getElementById('statRunPts').textContent = runPts;
+
+            const rIdx = getRankIndex();
+            document.getElementById('statRank').textContent = rankLabels[rIdx];
+
+            if (runPts > spinState.bestScore) spinState.bestScore = runPts;
+            if (streak > spinState.bestStreak) spinState.bestStreak = streak;
+            if (rIdx < spinState.bestRankIdx) spinState.bestRankIdx = rIdx;
+        }
+
+        function pickNextCrisis() {
+            const idx = Math.floor(Math.random() * pressCrises.length);
+            currentCrisis = pressCrises[idx];
+            roundOver = false;
+
+            document.getElementById('crisisSource').textContent = currentCrisis.source;
+            document.getElementById('crisisHeadline').textContent = currentCrisis.headline;
+            document.getElementById('crisisDetail').textContent = currentCrisis.detail;
+
+            const container = document.getElementById('spinOptions');
+            container.innerHTML = '';
+
+            currentCrisis.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'spin-btn';
+                btn.innerHTML = `<span class="spin-quote">${opt.quote}</span><span class="spin-tag">${opt.tag}</span>`;
+                btn.addEventListener('click', () => chooseSpin(i));
+                container.appendChild(btn);
+            });
+
+            document.getElementById('nextOrRestartBtn').style.display = 'none';
+        }
+
+        function chooseSpin(optIndex) {
+            if (roundOver || runEnded) return;
+            roundOver = true;
+
+            const opt = currentCrisis.options[optIndex];
+            const hypeBonus = (spinState.perks.megafon - 1) * 8;
+            const furyShield = (spinState.perks.board - 1) * 6;
+            const mathBonus = (spinState.perks.math - 1) * 15;
+
+            const hypeDelta = opt.hype > 0 ? opt.hype + hypeBonus : opt.hype;
+            const furyDelta = opt.fury > 0 ? Math.max(2, opt.fury - furyShield) : opt.fury;
+            const earned = opt.pts + mathBonus;
+
+            hype += hypeDelta;
+            fury += furyDelta;
+            runPts += earned;
+            streak += 1;
+
+            renderMeters();
+
+            const buttons = document.querySelectorAll('.spin-btn');
+            buttons.forEach(b => (b.disabled = true));
+
+            const outcomeBox = document.getElementById('outcomeBox');
+            const nextBtn = document.getElementById('nextOrRestartBtn');
+
+            if (fury >= 100 || hype <= 0) {
+                runEnded = true;
+                spinState.bank += Math.round(runPts * 0.5);
+                updatePerkUI();
+                const reason = fury >= 100
+                    ? 'The Board passed an emergency motion to unplug the megafon!'
+                    : 'Hype hit rock bottom and everyone went back to normal schoolwork.';
+                outcomeBox.innerHTML = `<strong>PRESS RUN OVER:</strong> ${reason} You banked <strong>+${Math.round(runPts * 0.5)} Spin Points</strong>.`;
+                nextBtn.textContent = 'Start New Press Run';
+                nextBtn.style.display = 'inline-block';
+            } else {
+                outcomeBox.innerHTML = `<strong>+${earned} Spin Pts</strong> (Hype ${hypeDelta >= 0 ? '+' : ''}${hypeDelta}%, Board Fury ${furyDelta >= 0 ? '+' : ''}${furyDelta}%) — ${opt.result}`;
+                nextBtn.textContent = 'Next Press Crisis →';
+                nextBtn.style.display = 'inline-block';
+            }
+        }
+
+        function startFreshRun() {
+            hype = 50;
+            fury = 20;
+            runPts = 0;
+            streak = 0;
+            runEnded = false;
+            document.getElementById('outcomeBox').textContent = 'New press cycle active. Pick a satirical spin line!';
+            renderMeters();
+            pickNextCrisis();
+        }
+
+        document.getElementById('nextOrRestartBtn').addEventListener('click', () => {
+            if (runEnded) startFreshRun();
+            else pickNextCrisis();
+        });
+
+        updatePerkUI();
+        renderMeters();
+        pickNextCrisis();
     </script>
 </body>
 </html>
