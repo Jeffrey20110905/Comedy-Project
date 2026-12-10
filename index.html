@@ -339,7 +339,7 @@
             color: var(--accent-blue);
         }
 
-        /* --- DONALD TRUMP RUNNER + WALL BUILDER STYLES --- */
+        /* --- ENDLESS 7-ENEMY WALL DASH STYLES --- */
         .arcade-header {
             display: flex;
             justify-content: space-between;
@@ -366,7 +366,7 @@
         }
 
         .trump-game-box {
-            max-width: 840px;
+            max-width: 860px;
             margin: 0 auto;
             background: var(--bg-secondary);
             border: 2px solid var(--border-heavy);
@@ -449,14 +449,14 @@
         #trumpCanvas {
             display: block;
             width: 100%;
-            height: 400px;
+            height: 410px;
             touch-action: none;
         }
 
         .trump-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(249, 248, 246, 0.93);
+            background: rgba(249, 248, 246, 0.94);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -479,7 +479,7 @@
         .trump-overlay-text {
             font-size: 0.98rem;
             color: var(--text-secondary);
-            max-width: 480px;
+            max-width: 540px;
             margin-bottom: 1.15rem;
         }
 
@@ -503,7 +503,7 @@
         .trump-help {
             margin-top: 0.85rem;
             font-family: var(--font-sans);
-            font-size: 0.74rem;
+            font-size: 0.71rem;
             color: var(--text-muted);
             display: flex;
             justify-content: space-between;
@@ -785,13 +785,13 @@
             <div class="secondary-grid" id="secondaryStories"></div>
         </main>
 
-        <!-- TAB 2: DONALD TRUMP RUNNER + WALL BUILDING -->
-        <section class="tab-panel" id="panelArcade" aria-label="Donald Trump Wall Runner">
+        <!-- TAB 2: ENDLESS DONALD TRUMP RUNNER + WALL BUILDING (7 ENEMIES) -->
+        <section class="tab-panel" id="panelArcade" aria-label="Endless Trump Wall Dash">
             <div class="arcade-header">
                 <div>
-                    <span class="category-tag">Satirical Mini-Game &bull; Run, Jump &amp; Build Walls</span>
-                    <h2 class="arcade-title">Trump’s Roberts Rd Wall Dash</h2>
-                    <p class="arcade-subtitle">Steer and jump with Donald Trump while dropping wall bricks to block incoming hazards.</p>
+                    <span class="category-tag">Satirical Mini-Game &bull; Endless Mode &bull; 7 Enemy Types</span>
+                    <h2 class="arcade-title">Trump’s Endless Roberts Rd Wall Dash</h2>
+                    <p class="arcade-subtitle">Survive endlessly as speeds climb—build wall blocks and dodge 7 distinct enemy types.</p>
                 </div>
                 <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
             </div>
@@ -799,16 +799,16 @@
             <div class="trump-game-box">
                 <div class="trump-hud">
                     <div class="trump-stat">
-                        <span class="trump-stat-label">Score (Goal 300)</span>
+                        <span class="trump-stat-label">Score</span>
                         <span class="trump-stat-val blue" id="trumpScore">0</span>
+                    </div>
+                    <div class="trump-stat">
+                        <span class="trump-stat-label">Best Score</span>
+                        <span class="trump-stat-val" id="trumpBest">0</span>
                     </div>
                     <div class="trump-stat">
                         <span class="trump-stat-label">Wall Bricks</span>
                         <span class="trump-stat-val gold" id="trumpBricks">4</span>
-                    </div>
-                    <div class="trump-stat">
-                        <span class="trump-stat-label">Wave</span>
-                        <span class="trump-stat-val" id="trumpWave">1 / 5</span>
                     </div>
                     <div class="trump-stat">
                         <span class="trump-stat-label">Combo</span>
@@ -822,25 +822,25 @@
 
                 <div class="trump-controls-bar">
                     <span style="font-size: 0.78rem; color: var(--text-secondary);">
-                        <strong>Move:</strong> ←/→ or A/D &bull; <strong>Jump:</strong> ↑/W &bull; <strong>Build Wall:</strong> B or Space
+                        <strong>Move:</strong> ←/→ or A/D &bull; <strong>Jump:</strong> J &bull; <strong>Build Wall:</strong> B or Space
                     </span>
                     <button class="build-action-btn" id="buildWallBtn">🧱 Build Wall [B]</button>
                 </div>
 
                 <div class="trump-canvas-wrap">
-                    <canvas id="trumpCanvas" width="780" height="400"></canvas>
+                    <canvas id="trumpCanvas" width="800" height="410"></canvas>
                     <div class="trump-overlay" id="trumpOverlay">
-                        <h3 class="trump-overlay-title" id="trumpOverlayTitle">Trump’s Wall Dash!</h3>
+                        <h3 class="trump-overlay-title" id="trumpOverlayTitle">Endless Wall Dash!</h3>
                         <p class="trump-overlay-text" id="trumpOverlayText">
-                            Dodge or jump hazards with Donald Trump, or press <strong>B</strong> to place a 🧱 Wall Block that smashes incoming 📉 74% Math Tests, 🧳 Wheelie Bags, and 📋 Memos! Grab 💯 ATAR for +1 brick.
+                            7 enemies: 📉 74% Math, 🧳 Wheelie Bag, 📋 Fast Memo, 💣 Wrecking Ball, ⚖️ 2-HP Lobbyist, 🌀 Lane-Swerving Detour &amp; 📣 Rally Megaphone. Grab 💯 ATAR for +1 brick!
                         </p>
-                        <button class="trump-start-btn" id="trumpStartBtn">Start Run</button>
+                        <button class="trump-start-btn" id="trumpStartBtn">Start Endless Run</button>
                     </div>
                 </div>
 
                 <div class="trump-help">
-                    <span><strong>Walls:</strong> Cost 1 brick &bull; Block threats for +20 pts</span>
-                    <span><strong>Hazards:</strong> 📉 74% Math &bull; 🧳 Wheelie Bag &bull; 📋 Fast Memo &bull; 💯 +1 Brick</span>
+                    <span><strong>Walls:</strong> Cost 1 brick &bull; ⚖️ Lobbyists need 2 wall hits</span>
+                    <span>📉 Math &bull; 🧳 Bag &bull; 📋 Memo &bull; 💣 Bomb &bull; ⚖️ 2HP &bull; 🌀 Detour &bull; 📣 Rally</span>
                 </div>
             </div>
         </section>
@@ -970,9 +970,9 @@
         loadAllArticles();
 
         /* =========================================================
-           DONALD TRUMP RUNNER + WALL BUILDER ENGINE
+           ENDLESS DONALD TRUMP RUNNER + WALL BUILDING (7 ENEMIES)
            ========================================================= */
-        (function initTrumpWallDash() {
+        (function initEndlessTrumpWallDash() {
             const canvas = document.getElementById('trumpCanvas');
             const ctx = canvas.getContext('2d');
             const overlay = document.getElementById('trumpOverlay');
@@ -982,38 +982,34 @@
             const buildBtn = document.getElementById('buildWallBtn');
 
             const scoreEl = document.getElementById('trumpScore');
+            const bestEl = document.getElementById('trumpBest');
             const bricksEl = document.getElementById('trumpBricks');
-            const waveEl = document.getElementById('trumpWave');
             const comboEl = document.getElementById('trumpCombo');
             const livesEl = document.getElementById('trumpLives');
 
             const LANES = 4;
-            const LANE_H = 72;
+            const LANE_H = 74;
             const TOP_OFFSET = 56;
-            const ROAD_H = LANES * LANE_H;
-            const MAX_WAVES = 5;
-            const WIN_SCORE = 300;
 
             let playing = false;
             let score = 0;
+            let bestScore = 0;
             let bricks = 4;
-            let wave = 1;
-            let waveSpawns = 0;
             let combo = 1;
             let lives = 3;
+            let elapsedTicks = 0;
 
             const player = {
                 lane: 1,
                 x: 120,
                 y: 0,
-                vy: 0,
                 jumpZ: 0,
                 vJump: 0,
                 r: 22
             };
 
-            let walls = [];   // { lane, x, y, w, h, hp }
-            let items = [];   // { lane, x, y, r, kind, emoji, speed }
+            let walls = [];
+            let items = [];
             let floats = [];
             let spawnTick = 0;
             const keys = {};
@@ -1026,10 +1022,16 @@
                 floats.push({ txt, x, y, color, alpha: 1 });
             }
 
+            function currentSpeedScale() {
+                // Smooth endless speed ramp over time and score
+                return 1 + Math.min(2.2, elapsedTicks / 2400 + score / 1800);
+            }
+
             function updateHUD() {
+                if (score > bestScore) bestScore = score;
                 scoreEl.textContent = score;
+                bestEl.textContent = bestScore;
                 bricksEl.textContent = bricks;
-                waveEl.textContent = `${wave} / ${MAX_WAVES}`;
                 comboEl.textContent = `x${combo}`;
                 livesEl.textContent = lives;
                 buildBtn.disabled = !playing || bricks <= 0;
@@ -1038,15 +1040,13 @@
             function resetGame() {
                 score = 0;
                 bricks = 4;
-                wave = 1;
-                waveSpawns = 0;
                 combo = 1;
                 lives = 3;
+                elapsedTicks = 0;
 
                 player.lane = 1;
                 player.x = 120;
                 player.y = laneCenterY(player.lane);
-                player.vy = 0;
                 player.jumpZ = 0;
                 player.vJump = 0;
 
@@ -1057,11 +1057,11 @@
                 updateHUD();
             }
 
-            function endGame(won, msg) {
+            function endGame(msg) {
                 playing = false;
                 buildBtn.disabled = true;
-                overlayTitle.textContent = won ? 'Wall Dash Victory!' : 'Run Ended!';
-                overlayText.textContent = `${msg} Final Score: ${score}.`;
+                overlayTitle.textContent = 'Endless Run Over!';
+                overlayText.textContent = `${msg} Final Score: ${score} (Best: ${bestScore}).`;
                 startBtn.textContent = 'Run Again';
                 overlay.classList.remove('hidden');
             }
@@ -1078,7 +1078,6 @@
                 const wx = Math.min(canvas.width - 70, player.x + 56);
                 const wy = laneCenterY(player.lane) - 22;
 
-                // Prevent overlapping wall blocks in the same spot
                 const overlaps = walls.some(w => w.lane === player.lane && Math.abs(w.x - wx) < 38);
                 if (overlaps) return;
 
@@ -1088,8 +1087,7 @@
                     x: wx,
                     y: wy,
                     w: 24,
-                    h: 44,
-                    hp: 1
+                    h: 44
                 });
                 addFloat('WALL BUILT!', wx + 12, wy - 8, '#b81d24');
                 updateHUD();
@@ -1097,23 +1095,77 @@
 
             buildBtn.addEventListener('click', buildWallBlock);
 
+            function rallyNearby(sourceLane, sourceX) {
+                let boosted = 0;
+                items.forEach(other => {
+                    if (other.kind !== 'atar' && Math.abs(other.lane - sourceLane) <= 1 && Math.abs(other.x - sourceX) < 260) {
+                        other.speed = Math.min(10.5, other.speed * 1.25);
+                        boosted++;
+                    }
+                });
+                if (boosted > 0) {
+                    addFloat('RALLY SPEED UP!', sourceX, laneCenterY(sourceLane) - 22, '#b45309');
+                }
+            }
+
+            // 7 Enemy Types + 1 Bonus Token (atar)
             function spawnItem() {
                 const lane = Math.floor(Math.random() * LANES);
+                const baseSpeed = (3.4 + Math.random() * 0.85) * currentSpeedScale();
                 const roll = Math.random();
-                const speed = 3.2 + wave * 0.55 + Math.random() * 0.75;
 
                 let kind = 'math';
                 let emoji = '📉';
+                let speed = baseSpeed;
+                let hp = 1;
+                let pts = 20;
+                let swerved = false;
 
-                if (roll < 0.2) {
+                if (roll < 0.13) {
                     kind = 'atar';
                     emoji = '💯';
-                } else if (roll < 0.52) {
+                    pts = 30;
+                } else if (roll < 0.26) {
+                    // 1. 74% Math Test
+                    kind = 'math';
+                    emoji = '📉';
+                    pts = 20;
+                } else if (roll < 0.39) {
+                    // 2. Wheelie Bag
                     kind = 'bag';
                     emoji = '🧳';
-                } else if (roll < 0.78) {
+                    pts = 20;
+                } else if (roll < 0.52) {
+                    // 3. Fast Board Memo
                     kind = 'memo';
                     emoji = '📋';
+                    speed = baseSpeed * 1.32;
+                    pts = 25;
+                } else if (roll < 0.65) {
+                    // 4. Heavy Wrecking Ball
+                    kind = 'bomb';
+                    emoji = '💣';
+                    speed = baseSpeed * 0.95;
+                    pts = 35;
+                } else if (roll < 0.78) {
+                    // 5. Armored 2-HP Spec Lobbyist
+                    kind = 'lobbyist';
+                    emoji = '⚖️';
+                    speed = baseSpeed * 0.88;
+                    hp = 2;
+                    pts = 40;
+                } else if (roll < 0.90) {
+                    // 6. Lane-Swerving Detour Runner
+                    kind = 'detour';
+                    emoji = '🌀';
+                    speed = baseSpeed * 1.05;
+                    pts = 30;
+                } else {
+                    // 7. Rally Megaphone
+                    kind = 'megaphone';
+                    emoji = '📣';
+                    speed = baseSpeed * 1.0;
+                    pts = 30;
                 }
 
                 items.push({
@@ -1123,38 +1175,36 @@
                     r: 18,
                     kind,
                     emoji,
-                    speed: kind === 'memo' ? speed * 1.25 : speed
+                    speed,
+                    hp,
+                    pts,
+                    swerved
                 });
             }
 
             function drawTrump(x, y, z) {
                 const py = y - z;
 
-                // Ground shadow
                 ctx.fillStyle = 'rgba(18, 18, 18, 0.16)';
                 ctx.beginPath();
                 ctx.ellipse(x, y + 14, 18, 6, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Suit torso
                 ctx.fillStyle = '#1a4b84';
                 ctx.fillRect(x - 12, py - 2, 24, 18);
                 ctx.strokeStyle = '#121212';
                 ctx.lineWidth = 1.5;
                 ctx.strokeRect(x - 12, py - 2, 24, 18);
 
-                // Red tie
                 ctx.fillStyle = '#b81d24';
                 ctx.fillRect(x - 2, py - 1, 4, 14);
 
-                // Head
                 ctx.fillStyle = '#f6c59f';
                 ctx.beginPath();
                 ctx.arc(x, py - 12, 11, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                // Signature golden sweep hair
                 ctx.fillStyle = '#eab308';
                 ctx.beginPath();
                 ctx.moveTo(x - 12, py - 16);
@@ -1168,7 +1218,6 @@
                 ctx.fillStyle = '#fdfcf9';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // Header strip inside canvas
                 ctx.fillStyle = '#f2f0ec';
                 ctx.fillRect(0, 0, canvas.width, TOP_OFFSET);
                 ctx.strokeStyle = '#121212';
@@ -1181,9 +1230,8 @@
                 ctx.fillStyle = '#121212';
                 ctx.font = '700 12px "Inter", sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText('ROBERTS RD / PERTH MODERN ST — LIVE WALL RUN', 16, 33);
+                ctx.fillText(`ENDLESS RUN — SPEED ${currentSpeedScale().toFixed(1)}x`, 16, 33);
 
-                // Lanes
                 for (let l = 0; l < LANES; l++) {
                     const ly = TOP_OFFSET + l * LANE_H;
                     ctx.fillStyle = l % 2 === 0 ? '#ffffff' : '#faf8f4';
@@ -1199,7 +1247,6 @@
                     ctx.setLineDash([]);
                 }
 
-                // Placed wall segments
                 walls.forEach(w => {
                     ctx.fillStyle = '#b81d24';
                     ctx.fillRect(w.x, w.y, w.w, w.h);
@@ -1207,18 +1254,16 @@
                     ctx.lineWidth = 2;
                     ctx.strokeRect(w.x, w.y, w.w, w.h);
 
-                    // Mortar line
                     ctx.beginPath();
                     ctx.moveTo(w.x, w.y + w.h / 2);
                     ctx.lineTo(w.x + w.w, w.y + w.h / 2);
                     ctx.stroke();
                 });
 
-                // Incoming hazards & ATAR bonuses
                 items.forEach(it => {
-                    ctx.fillStyle = it.kind === 'atar' ? '#eff6ff' : '#fff1f2';
+                    ctx.fillStyle = it.kind === 'atar' ? '#eff6ff' : it.kind === 'lobbyist' ? '#fef3c7' : '#fff1f2';
                     ctx.strokeStyle = it.kind === 'atar' ? '#1a4b84' : '#121212';
-                    ctx.lineWidth = 1.5;
+                    ctx.lineWidth = it.kind === 'lobbyist' || it.kind === 'bomb' ? 2.2 : 1.5;
                     ctx.beginPath();
                     ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
                     ctx.fill();
@@ -1228,12 +1273,16 @@
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(it.emoji, it.x, it.y + 1);
+
+                    if (it.kind === 'lobbyist' && it.hp > 1) {
+                        ctx.fillStyle = '#121212';
+                        ctx.font = '700 9px "Inter", sans-serif';
+                        ctx.fillText('2', it.x + 12, it.y - 11);
+                    }
                 });
 
-                // Donald Trump sprite
                 drawTrump(player.x, player.y, player.jumpZ);
 
-                // Floating callouts
                 floats.forEach(f => {
                     ctx.globalAlpha = f.alpha;
                     ctx.fillStyle = f.color;
@@ -1246,12 +1295,11 @@
 
             function step() {
                 if (!playing) return;
+                elapsedTicks++;
 
-                // Vertical movement across lanes
                 const targetY = laneCenterY(player.lane);
                 player.y += (targetY - player.y) * 0.28;
 
-                // Jump physics
                 if (player.jumpZ > 0 || player.vJump > 0) {
                     player.jumpZ += player.vJump;
                     player.vJump -= 0.65;
@@ -1261,96 +1309,94 @@
                     }
                 }
 
-                // Spawn incoming items
-                const interval = Math.max(36, 76 - wave * 7);
+                const interval = Math.max(24, Math.floor(68 / currentSpeedScale()));
                 spawnTick++;
                 if (spawnTick >= interval) {
                     spawnTick = 0;
                     spawnItem();
-                    waveSpawns += 1;
-                    if (waveSpawns >= 8 && wave < MAX_WAVES) {
-                        waveSpawns = 0;
-                        wave += 1;
-                        updateHUD();
-                    }
                 }
 
-                // Update items & wall collisions
                 for (let i = items.length - 1; i >= 0; i--) {
                     const it = items[i];
                     it.x -= it.speed;
 
-                    let hitWall = false;
+                    // Lane-swerving detour runner shifts 1 lane near x = 440
+                    if (it.kind === 'detour' && !it.swerved && it.x <= 440) {
+                        it.swerved = true;
+                        const dir = Math.random() < 0.5 ? -1 : 1;
+                        const nextLane = Math.max(0, Math.min(LANES - 1, it.lane + dir));
+                        if (nextLane !== it.lane) {
+                            it.lane = nextLane;
+                            it.y = laneCenterY(nextLane);
+                            addFloat('DETOUR!', it.x, it.y - 18, '#1a4b84');
+                        }
+                    }
+
+                    let removed = false;
                     for (let wIdx = walls.length - 1; wIdx >= 0; wIdx--) {
                         const w = walls[wIdx];
                         if (w.lane === it.lane && Math.abs(it.x - (w.x + w.w / 2)) < it.r + w.w / 2) {
-                            hitWall = true;
                             walls.splice(wIdx, 1);
 
                             if (it.kind === 'atar') {
-                                score += 30 * combo;
-                                bricks = Math.min(8, bricks + 2);
-                                addFloat(`ATAR +${30 * combo} & +2🧱`, it.x, it.y - 16, '#1a4b84');
+                                score += it.pts * combo;
+                                bricks = Math.min(9, bricks + 2);
+                                addFloat(`ATAR +${it.pts * combo} & +2🧱`, it.x, it.y - 16, '#1a4b84');
+                                items.splice(i, 1);
+                                removed = true;
                             } else {
-                                score += 20 * combo;
-                                combo = Math.min(5, combo + 1);
-                                addFloat(`WALL BLOCKED +${20 * combo}`, it.x, it.y - 16, '#15803d');
+                                it.hp -= 1;
+                                if (it.hp > 0) {
+                                    addFloat('SHIELDED! 1 HP LEFT', it.x, it.y - 18, '#b45309');
+                                } else {
+                                    if (it.kind === 'megaphone') {
+                                        rallyNearby(it.lane, it.x);
+                                    }
+                                    score += it.pts * combo;
+                                    combo = Math.min(6, combo + 1);
+                                    addFloat(`BLOCKED +${it.pts * combo}`, it.x, it.y - 16, '#15803d');
+                                    items.splice(i, 1);
+                                    removed = true;
+                                }
                             }
-                            items.splice(i, 1);
                             updateHUD();
                             break;
                         }
                     }
-                    if (hitWall) {
-                        if (score >= WIN_SCORE) {
-                            draw();
-                            endGame(true, `You reached ${score} points on Roberts Rd!`);
-                            return;
-                        }
-                        continue;
-                    }
+                    if (removed) continue;
 
-                    // Player collision (airborne jump clears ground hazards)
                     const dist = Math.hypot(it.x - player.x, it.y - player.y);
                     if (it.lane === player.lane && dist < it.r + player.r - 4 && player.jumpZ < 16) {
                         items.splice(i, 1);
                         if (it.kind === 'atar') {
-                            score += 25 * combo;
-                            bricks = Math.min(8, bricks + 1);
-                            combo = Math.min(5, combo + 1);
+                            score += it.pts * combo;
+                            bricks = Math.min(9, bricks + 1);
+                            combo = Math.min(6, combo + 1);
                             addFloat(`100% ATAR +1🧱`, player.x, player.y - 28, '#1a4b84');
                         } else {
+                            if (it.kind === 'megaphone') {
+                                rallyNearby(it.lane, it.x);
+                            }
                             lives -= 1;
                             combo = 1;
                             addFloat('HIT! -1 LIFE', player.x, player.y - 28, '#b81d24');
                         }
                         updateHUD();
 
-                        if (score >= WIN_SCORE) {
-                            draw();
-                            endGame(true, `You reached ${score} points on Roberts Rd!`);
-                            return;
-                        }
                         if (lives <= 0) {
                             draw();
-                            endGame(false, 'Donald Trump ran out of lives.');
+                            endGame('Donald Trump ran out of lives.');
                             return;
                         }
                         continue;
                     }
 
-                    // Item exited left side cleanly
                     if (it.x + it.r < 0) {
                         items.splice(i, 1);
                         if (it.kind !== 'atar') {
                             score += 10 * combo;
-                            bricks = Math.min(8, bricks + 1);
+                            bricks = Math.min(9, bricks + 1);
                             updateHUD();
-                            if (score >= WIN_SCORE) {
-                                draw();
-                                endGame(true, `You reached ${score} points on Roberts Rd!`);
-                                return;
-                            }
                         }
                     }
                 }
@@ -1359,12 +1405,6 @@
                     floats[i].y -= 1;
                     floats[i].alpha -= 0.025;
                     if (floats[i].alpha <= 0) floats.splice(i, 1);
-                }
-
-                if (wave === MAX_WAVES && waveSpawns >= 8 && items.length === 0) {
-                    draw();
-                    endGame(true, 'All 5 waves cleared!');
-                    return;
                 }
 
                 draw();
