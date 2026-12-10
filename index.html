@@ -37,7 +37,6 @@
             color: var(--text-primary);
             font-family: var(--font-body);
             line-height: 1.6;
-            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         .newspaper-container {
@@ -340,7 +339,7 @@
             color: var(--accent-blue);
         }
 
-        /* --- PARODY SPIN-DOCTOR TYCOON TAB --- */
+        /* --- PARODY SPIN-DOCTOR GAME STYLES --- */
         .arcade-header {
             display: flex;
             justify-content: space-between;
@@ -364,6 +363,19 @@
             font-size: 1rem;
             color: var(--text-secondary);
             margin-top: 0.35rem;
+        }
+
+        .rules-strip {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-heavy);
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.35rem;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            color: var(--text-primary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.75rem;
         }
 
         .tycoon-grid {
@@ -395,7 +407,7 @@
 
         .meter-label {
             display: block;
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.8px;
@@ -434,18 +446,28 @@
             background: var(--bg-paper);
             border: 2px solid var(--border-heavy);
             padding: 1.35rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.2rem;
             box-shadow: 4px 4px 0 var(--border-heavy);
         }
 
-        .post-handle {
+        .post-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             font-family: var(--font-sans);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: var(--accent-red);
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .post-handle {
+            color: var(--accent-red);
+        }
+
+        .briefing-counter {
+            color: var(--text-muted);
         }
 
         .post-headline {
@@ -453,7 +475,7 @@
             font-size: 1.55rem;
             font-weight: 900;
             line-height: 1.2;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
         }
 
         .post-detail {
@@ -463,7 +485,7 @@
 
         .choices-label {
             font-family: var(--font-sans);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -482,7 +504,7 @@
             background: var(--bg-paper);
             color: var(--text-primary);
             border: 2px solid var(--border-heavy);
-            padding: 0.9rem 1.1rem;
+            padding: 0.85rem 1.05rem;
             cursor: pointer;
             transition: transform 0.1s, background-color 0.15s;
             display: flex;
@@ -492,13 +514,19 @@
         }
 
         .spin-btn:hover:not(:disabled) {
-            background: #fff8e7;
+            background: #fff9eb;
             transform: translateX(3px);
         }
 
         .spin-btn:disabled {
-            opacity: 0.55;
+            opacity: 0.6;
             cursor: not-allowed;
+        }
+
+        .spin-main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
         }
 
         .spin-quote {
@@ -509,13 +537,19 @@
             color: var(--text-primary);
         }
 
+        .spin-hint {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
         .spin-tag {
             font-family: var(--font-sans);
             font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            padding: 0.25rem 0.5rem;
+            padding: 0.28rem 0.55rem;
             border: 1px solid var(--border-heavy);
             background: var(--bg-secondary);
             white-space: nowrap;
@@ -549,6 +583,43 @@
 
         .btn-action:hover {
             background: var(--text-primary);
+        }
+
+        .feed-log {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-heavy);
+        }
+
+        .feed-log-title {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .feed-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            max-height: 170px;
+            overflow-y: auto;
+        }
+
+        .feed-item {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 0.75rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .feed-item strong {
+            color: var(--text-primary);
         }
 
         .perks-panel {
@@ -915,32 +986,38 @@
             <div class="secondary-grid" id="secondaryStories"></div>
         </main>
 
-        <!-- TAB 2: SPIN-DOCTOR PRESS TYCOON PARODY GAME -->
+        <!-- TAB 2: DEDICATED SPIN-DOCTOR PARODY ARCADE -->
         <section class="tab-panel" id="panelArcade" aria-label="Satirical Parody Game">
             <div class="arcade-header">
                 <div>
-                    <span class="category-tag">Exclusive Pull-Out Parody &bull; Press &amp; Spin Tycoon</span>
+                    <span class="category-tag">Exclusive Pull-Out Parody &bull; 10-Briefing Campaign</span>
                     <h2 class="arcade-title">Truth Post &amp; Ranking Spin-Doctor</h2>
-                    <p class="arcade-subtitle">Field absurd school &amp; media crises as Dr. Onald Trumpet. Keep Hype high and Board Fury low before your press run collapses!</p>
+                    <p class="arcade-subtitle">Handle 10 fresh satirical crises without repeating a single headline. Keep Hype above 0% and Board Fury below 100% to win!</p>
                 </div>
                 <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
+            </div>
+
+            <div class="rules-strip">
+                <span><strong>How to Win:</strong> Survive all 10 briefings in one run.</span>
+                <span><strong>Lose Condition:</strong> Hype hits 0% OR Board Fury hits 100%.</span>
+                <span><strong>Progression:</strong> Banked Spin Points buy permanent Spin Room upgrades.</span>
             </div>
 
             <div class="tycoon-grid">
                 <div class="press-desk">
                     <div class="meters-bar">
                         <div class="meter-box">
-                            <span class="meter-label">Hype &amp; Spin</span>
-                            <span class="meter-num blue" id="statHype">50%</span>
+                            <span class="meter-label">Hype (Must &gt; 0%)</span>
+                            <span class="meter-num blue" id="statHype">55%</span>
                             <div class="progress-track">
-                                <div class="progress-fill fill-blue" id="barHype" style="width: 50%"></div>
+                                <div class="progress-fill fill-blue" id="barHype" style="width: 55%"></div>
                             </div>
                         </div>
                         <div class="meter-box">
-                            <span class="meter-label">Board Fury</span>
-                            <span class="meter-num red" id="statFury">20%</span>
+                            <span class="meter-label">Board Fury (&lt; 100%)</span>
+                            <span class="meter-num red" id="statFury">15%</span>
                             <div class="progress-track">
-                                <div class="progress-fill fill-red" id="barFury" style="width: 20%"></div>
+                                <div class="progress-fill fill-red" id="barFury" style="width: 15%"></div>
                             </div>
                         </div>
                         <div class="meter-box">
@@ -954,19 +1031,29 @@
                     </div>
 
                     <div class="post-card">
-                        <div class="post-handle" id="crisisSource">INCOMING PRESS ALERT</div>
-                        <h3 class="post-headline" id="crisisHeadline">Loading press briefing...</h3>
+                        <div class="post-meta-row">
+                            <span class="post-handle" id="crisisSource">PRESS WIRE</span>
+                            <span class="briefing-counter" id="briefingCounter">Briefing 1 / 10</span>
+                        </div>
+                        <h3 class="post-headline" id="crisisHeadline">Loading...</h3>
                         <p class="post-detail" id="crisisDetail"></p>
                     </div>
 
-                    <div class="choices-label">Choose Dr. Trumpet’s Official Response:</div>
+                    <div class="choices-label">Pick Dr. Trumpet’s Response:</div>
                     <div class="spin-options" id="spinOptions"></div>
 
                     <div class="outcome-box" id="outcomeBox">
-                        Select a satirical response above to see how the media, board members, and ranking algorithms react.
+                        Pick a response above to see the crowd and board reaction.
                     </div>
 
-                    <button class="btn-action" id="nextOrRestartBtn" style="display: none;">Next Press Crisis &rarr;</button>
+                    <button class="btn-action" id="nextOrRestartBtn" style="display: none;">Next Briefing &rarr;</button>
+
+                    <div class="feed-log">
+                        <div class="feed-log-title">Live Truth Post &amp; Press Log</div>
+                        <ul class="feed-list" id="feedList">
+                            <li class="feed-item">Press desk opened. No repeats across all 10 briefings.</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <aside class="perks-panel">
@@ -978,16 +1065,16 @@
                             <span>ALL-CAPS MEGAFON</span>
                             <span id="lvlMegafon">Lv.1</span>
                         </div>
-                        <p class="perk-desc">Boosts Hype gained from bold Truth posts (+8 Hype per boost).</p>
+                        <p class="perk-desc">+7 extra Hype whenever a response boosts Hype.</p>
                         <button class="perk-btn" id="buyMegafon" onclick="buyPerk('megafon')">Upgrade (50 pts)</button>
                     </div>
 
                     <div class="perk-card">
                         <div class="perk-head">
-                            <span>SILENCE BOARD BUTTON</span>
+                            <span>BOARD MUTE SWITCH</span>
                             <span id="lvlBoard">Lv.1</span>
                         </div>
-                        <p class="perk-desc">Cuts Board Fury spike on chaotic responses (-6 Fury reduction).</p>
+                        <p class="perk-desc">Reduces Board Fury gains by 6 per briefing.</p>
                         <button class="perk-btn" id="buyBoard" onclick="buyPerk('board')">Upgrade (60 pts)</button>
                     </div>
 
@@ -996,13 +1083,13 @@
                             <span>CREATIVE ARITHMETIC</span>
                             <span id="lvlMath">Lv.1</span>
                         </div>
-                        <p class="perk-desc">Earns extra Spin Points on every press briefing (+15 pts/round).</p>
+                        <p class="perk-desc">+15 bonus Spin Points earned on every response.</p>
                         <button class="perk-btn" id="buyMath" onclick="buyPerk('math')">Upgrade (70 pts)</button>
                     </div>
 
                     <div class="stats-summary">
-                        <div><span>Best Spin Score:</span><strong id="bestScore">0</strong></div>
-                        <div><span>Crises Survived:</span><strong id="bestStreak">0</strong></div>
+                        <div><span>Best Run Score:</span><strong id="bestScore">0</strong></div>
+                        <div><span>Campaigns Won:</span><strong id="campaignsWon">0</strong></div>
                         <div><span>Best WA Rank:</span><strong id="bestRank">#4</strong></div>
                     </div>
                 </aside>
@@ -1134,225 +1221,366 @@
         loadAllArticles();
 
         /* =========================================================
-           TRUTH POST & RANKING SPIN-DOCTOR TYCOON LOGIC
+           NON-REPEATING 10-BRIEFING SPIN-DOCTOR CAMPAIGN
            ========================================================= */
-        const spinState = {
+        const spinMeta = {
             bank: 0,
             bestScore: 0,
-            bestStreak: 0,
+            campaignsWon: 0,
             bestRankIdx: 3,
-            perks: {
-                megafon: 1,
-                board: 1,
-                math: 1
-            }
+            perks: { megafon: 1, board: 1, math: 1 }
         };
 
-        const perkBaseCost = { megafon: 50, board: 60, math: 70 };
-        const rankLabels = ['#1 (UNSTOPPABLE)', '#2 (RISING)', '#3 (SPINNING)', '#4 (TRAILING)'];
+        const perkCosts = { megafon: 50, board: 60, math: 70 };
+        const rankNames = ['#1 (SUPREME)', '#2 (CONTENDER)', '#3 (SPINNING)', '#4 (TRAILING)'];
 
-        const pressCrises = [
+        // 10 unique satirical scenarios — dealt in a shuffled deck with zero repeats per run
+        const uniqueBriefings = [
             {
-                source: 'WA EDUCATION WIRE',
-                headline: 'Perth Modern Drops 3 Ranks Behind Bob Hawke & Willetton',
-                detail: 'Reporters ask why the school fell in the rankings right after a 3-minute council meeting.',
+                id: 'b1',
+                source: 'WA RANKINGS DESK',
+                headline: 'Perth Modern Drops 3 Spots Behind Bob Hawke & Willetton',
+                detail: 'Reporters ask why the school slid in the rankings right after a 3-minute council meeting.',
                 options: [
                     {
-                        quote: '"FAKE RANKINGS! We actually won #1 by a landslide if you count upside down!"',
+                        quote: '"FAKE CHARTS! We finished #1 if you count by vibes and vertical height!"',
+                        hint: 'Big Hype + Pts, higher Board Fury',
                         tag: 'MAX SPIN',
-                        hype: 18,
-                        fury: 14,
-                        pts: 35,
-                        result: 'Truth Post goes viral! Hype surges, though Board members groan at the chart math.'
+                        hype: 18, fury: 15, pts: 40,
+                        log: 'Claimed upside-down #1 ranking; board rolled eyes in unison.'
                     },
                     {
-                        quote: '"Nothing to worry about! Injecting spec textbooks fixes everything by lunch."',
+                        quote: '"Nothing to worry about! Injecting spec textbooks fixes it before period 2."',
+                        hint: 'High Pts, risky Board Fury',
                         tag: 'UNHINGED',
-                        hype: 12,
-                        fury: 22,
-                        pts: 45,
-                        result: 'Health auditors panic, but loyal spin fans love the sheer confidence.'
+                        hype: 12, fury: 22, pts: 50,
+                        log: 'Proposed spec-textbook injections; health auditors went quiet.'
                     },
                     {
-                        quote: '"We are conducting a very thorough review. Quietly. Very quiet."',
-                        tag: 'SAFE PLAY',
-                        hype: 4,
-                        fury: -8,
-                        pts: 20,
-                        result: 'Board Fury drops, though media calls the press conference weirdly low-energy.'
+                        quote: '"We are reviewing the algorithm quietly. Very quietly."',
+                        hint: 'Calms Board Fury, small Hype',
+                        tag: 'SAFE SPIN',
+                        hype: 5, fury: -10, pts: 25,
+                        log: 'Promised a quiet review; Board Fury dropped.'
                     }
                 ]
             },
             {
-                source: 'T.R.O.L.L.E.Y. DISPATCH',
-                headline: 'Student Spotted Rolling a Wheelie Bag Near Parsons Hub',
-                detail: 'Enforcement officers request immediate executive guidance on luggage deportation protocols.',
+                id: 'b2',
+                source: 'T.R.O.L.L.E.Y. PATROL',
+                headline: 'Student Rolling a Wheelie Bag Near Parsons Hub',
+                detail: 'T.R.O.L.L.E.Y. officers ask for immediate executive orders on rolling luggage.',
                 options: [
                     {
-                        quote: '"ILLEGAL ROLLING LUGGAGE! Deploy T.R.O.L.L.E.Y. immediately! Sad!"',
-                        tag: 'ENFORCEMENT',
-                        hype: 16,
-                        fury: 16,
-                        pts: 40,
-                        result: 'Rolling luggage is banned on sight. Hallway traffic jams instantly.'
+                        quote: '"UNAUTHORIZED WHEELS! Deploy T.R.O.L.L.E.Y. right now! Sad!"',
+                        hint: 'Strong Hype + Pts, moderate Fury',
+                        tag: 'CRACKDOWN',
+                        hype: 16, fury: 14, pts: 40,
+                        log: 'Ordered a hallway wheelie-bag crackdown.'
                     },
                     {
-                        quote: '"We are renaming the wheelie bag to the Modernist Glide-Cart!"',
+                        quote: '"It’s not a wheelie bag—it’s a Modernist Glide-Vault."',
+                        hint: 'Good Hype, low Board Fury',
                         tag: 'REBRAND',
-                        hype: 14,
-                        fury: 8,
-                        pts: 35,
-                        result: 'Cartographers sigh again, but the spin feels oddly convincing.'
+                        hype: 13, fury: 6, pts: 35,
+                        log: 'Rebranded rolling luggage as a Glide-Vault.'
                     },
                     {
-                        quote: '"Let them roll—as long as they pay a 400% Subiaco tariff."',
-                        tag: 'TARIFF SPIN',
-                        hype: 10,
-                        fury: 12,
-                        pts: 30,
-                        result: 'Nobody understands how a hallway tariff works, yet applause breaks out.'
+                        quote: '"Charge them a 300% corridor toll at the doorway."',
+                        hint: 'Steady Pts, slight Fury',
+                        tag: 'TOLL BOOTH',
+                        hype: 9, fury: 10, pts: 30,
+                        log: 'Suggested a hallway toll booth.'
                     }
                 ]
             },
             {
-                source: 'SUBIACO COUNCIL DESK',
-                headline: 'Roberts Rd Family Demands Name Stay Put After WW1 Legacy',
-                detail: 'City officials push back on renaming Roberts Rd to Perth Modern St.',
+                id: 'b3',
+                source: 'SUBIACO COUNCIL',
+                headline: 'Roberts Rd Family Opposes Renaming to Perth Modern St',
+                detail: 'City officials note Roberts Rd has stood since 1916 and ask for a rethink.',
                 options: [
                     {
-                        quote: '"Roberts was okay, fine guy, VERY fine—but PERTH MODERN ST sounds way bigger!"',
-                        tag: 'BOLD SPIN',
-                        hype: 15,
-                        fury: 15,
-                        pts: 35,
-                        result: 'Half the street signs say Roberts, half say Modern. Total chaos.'
+                        quote: '"PERTH MODERN ST is much stronger! Roberts can have a tiny footnote!"',
+                        hint: 'High Hype + Pts, moderate Fury',
+                        tag: 'RENAME',
+                        hype: 16, fury: 14, pts: 40,
+                        log: 'Doubled down on renaming Roberts Rd to Perth Modern St.'
                     },
                     {
-                        quote: '"Fine! We will rename Loftus Street instead without telling anyone!"',
-                        tag: 'SURPRISE MOVE',
-                        hype: 20,
-                        fury: 18,
-                        pts: 50,
-                        result: 'Massive hype spike! Board members demand to know who authorized that.'
+                        quote: '"Fine! Let’s rename Loftus Street instead—surprise!"',
+                        hint: 'Huge Pts, high Board Fury',
+                        tag: 'PLOT TWIST',
+                        hype: 14, fury: 20, pts: 50,
+                        log: 'Floated renaming Loftus Street without warning.'
                     },
                     {
-                        quote: '"We honor history—by putting a giant gold plaque on it."',
-                        tag: 'DIPLOMATIC',
-                        hype: 6,
-                        fury: -10,
-                        pts: 25,
-                        result: 'Board Fury cools down while the plaque invoice gets sent to someone else.'
+                        quote: '"Great legacy, very great—let’s put up a brass plaque."',
+                        hint: 'Lowers Fury, modest Hype',
+                        tag: 'COMPROMISE',
+                        hype: 6, fury: -10, pts: 25,
+                        log: 'Offered a brass plaque to cool tensions.'
                     }
                 ]
             },
             {
+                id: 'b4',
                 source: 'DEMOLITION & VILLA WATCH',
-                headline: '$5M Missing After Andrews Blow-Up; New Sydney Villa Spotted',
-                detail: 'Journalists hold up photos of a hot tub with a margarita while asking about classrooms.',
+                headline: '$5M Missing After Andrews Blow-Up; Sydney Villa Photos Surface',
+                detail: 'Journalists ask why Dr. Trumpet is in a hot tub with a margarita while classrooms are missing.',
                 options: [
                     {
-                        quote: '"There is NO lack of classrooms! We are holding class inside the hot tub!"',
-                        tag: 'DENIAL',
-                        hype: 17,
-                        fury: 20,
-                        pts: 45,
-                        result: 'Wildly funny press clip! Board Fury climbs, but spin points skyrocket.'
+                        quote: '"There is NO classroom shortage! The hot tub IS a seminar room!"',
+                        hint: 'Huge Pts, high Board Fury',
+                        tag: 'HOT TUB SPIN',
+                        hype: 15, fury: 21, pts: 50,
+                        log: 'Declared a hot tub to be an official seminar room.'
                     },
                     {
-                        quote: '"The air is 100% safe. Auditors are banned because they are bad at vibes."',
-                        tag: 'VIBE CHECK',
-                        hype: 12,
-                        fury: 14,
-                        pts: 35,
-                        result: 'The "vibes" defense baffles half the room and hypes up the other half.'
+                        quote: '"Air quality is 100% terrific. Auditors can’t come in because of bad vibes."',
+                        hint: 'Solid Hype + Pts, moderate Fury',
+                        tag: 'VIBE SHIELD',
+                        hype: 13, fury: 13, pts: 38,
+                        log: 'Blocked auditors on grounds of bad vibes.'
                     },
                     {
-                        quote: '"It was an executive retreat to study coastal architecture!"',
-                        tag: 'SPIN COVER',
-                        hype: 7,
-                        fury: -5,
-                        pts: 25,
-                        result: 'Board Fury ticks down slightly as executives pretend to take notes.'
+                        quote: '"The missing funds went to high-level coastal research."',
+                        hint: 'Calms Fury, small Hype',
+                        tag: 'COVER STORY',
+                        hype: 5, fury: -8, pts: 25,
+                        log: 'Called the Sydney villa coastal research.'
                     }
                 ]
             },
             {
-                source: 'INTER-SCHOOL RIVALRY BULLETIN',
-                headline: 'Bob Hawke Principal Refuses to Sign 2025–2029 Business Plan',
-                detail: 'Rival executives threaten to team up with Shenton College unless terms change.',
+                id: 'b5',
+                source: 'RIVALRY WIRE',
+                headline: 'Bob Hawke Principal Rejects the 2025–2029 Business Plan',
+                detail: 'Rival staff compare notes with Shenton College and laugh at the five demands.',
                 options: [
                     {
-                        quote: '"TOTAL BREACH! Hand over the funding and the best teachers RIGHT NOW!"',
+                        quote: '"TOTAL BREACH! Hand over the funding and best teachers IMMEDIATELY!"',
+                        hint: 'Big Hype + Pts, higher Fury',
                         tag: 'ULTIMATUM',
-                        hype: 19,
-                        fury: 17,
-                        pts: 45,
-                        result: 'Dramatic press statement! Crowd goes wild while the board clutches its pearls.'
+                        hype: 18, fury: 16, pts: 42,
+                        log: 'Issued an all-caps ultimatum over the Business Plan.'
                     },
                     {
-                        quote: '"Bob Hawke is a total disaster. Everyone knows Modernian executives are 10x taller!"',
+                        quote: '"Bob Hawke is so sad. Nobody copies business plans like we do!"',
+                        hint: 'Balanced Hype + Pts, low Fury',
                         tag: 'ROAST',
-                        hype: 15,
-                        fury: 11,
-                        pts: 35,
-                        result: 'Sharp roast lands well on social media with moderate board pushback.'
+                        hype: 12, fury: 7, pts: 35,
+                        log: 'Roasted Bob Hawke’s business plan posture.'
                     },
                     {
-                        quote: '"Let’s negotiate over a 3-minute meeting and a handshake."',
-                        tag: 'CLASSIC 3-MIN',
-                        hype: 8,
-                        fury: -9,
-                        pts: 25,
-                        result: 'A quick 3-minute spin calms the room down.'
+                        quote: '"We’ll settle it in a 3-minute meeting. Stopwatch starts now."',
+                        hint: 'Drops Fury, steady Pts',
+                        tag: '3-MIN DEAL',
+                        hype: 7, fury: -9, pts: 28,
+                        log: 'Proposed a 3-minute negotiation sprint.'
+                    }
+                ]
+            },
+            {
+                id: 'b6',
+                source: 'ACADEMIC POLICY DESK',
+                headline: 'New Rule Banishes Students Below 80% in Math or Science',
+                detail: 'Parents ask how a math test decides who is "gifted enough" to walk past the gate.',
+                options: [
+                    {
+                        quote: '"80% is super fair—the easiest 80% ever! Gifted only!"',
+                        hint: 'High Hype + Pts, moderate Fury',
+                        tag: 'GIFTED LINE',
+                        hype: 15, fury: 13, pts: 38,
+                        log: 'Defended the 80% math/science cutoff as super fair.'
+                    },
+                    {
+                        quote: '"If you miss by 1%, we grade it on a curve of 110%!"',
+                        hint: 'Big Pts, high Board Fury',
+                        tag: 'CURVE MAGIC',
+                        hype: 13, fury: 19, pts: 48,
+                        log: 'Invented a 110% grading curve on the spot.'
+                    },
+                    {
+                        quote: '"Extra tutoring sessions start Tuesday—very helpful tutoring."',
+                        hint: 'Cools Board Fury, small Hype',
+                        tag: 'TUTORING',
+                        hype: 6, fury: -9, pts: 25,
+                        log: 'Announced Tuesday tutoring to lower Board Fury.'
+                    }
+                ]
+            },
+            {
+                id: 'b7',
+                source: 'CARTOGRAPHERS GUILD',
+                headline: 'Google Maps Confused by "Perth Modern St" vs "Roberts Rd"',
+                detail: 'Delivery drivers and mapmakers report two different street names on the same road.',
+                options: [
+                    {
+                        quote: '"Google Maps has bad data! Ask anyone—it’s Perth Modern St!"',
+                        hint: 'Strong Hype, moderate Fury',
+                        tag: 'MAP BLAME',
+                        hype: 15, fury: 12, pts: 36,
+                        log: 'Blamed map apps for not updating to Perth Modern St.'
+                    },
+                    {
+                        quote: '"We’re buying the map company! Actually, let’s just draw our own map."',
+                        hint: 'High Pts, higher Board Fury',
+                        tag: 'NEW MAP',
+                        hype: 12, fury: 17, pts: 44,
+                        log: 'Suggested drawing a custom Perth Modern map.'
+                    },
+                    {
+                        quote: '"Keep both names until the next council coffee break."',
+                        hint: 'Lowers Fury, small Hype',
+                        tag: 'PAUSE',
+                        hype: 5, fury: -8, pts: 25,
+                        log: 'Paused the map dispute until the next coffee break.'
+                    }
+                ]
+            },
+            {
+                id: 'b8',
+                source: 'WELLNESS & T.R.O.L.L.E.Y. DESK',
+                headline: 'Former Wellness Committee Members Ask Why They Now Wear Badges',
+                detail: 'Students ask when the wellness club became a luggage-law enforcement unit.',
+                options: [
+                    {
+                        quote: '"Wellness IS enforcing the wheelie-bag law! Zero rolling stress!"',
+                        hint: 'High Hype + Pts, moderate Fury',
+                        tag: 'WELLNESS SPIN',
+                        hype: 16, fury: 13, pts: 40,
+                        log: 'Defined wheelie-bag enforcement as student wellness.'
+                    },
+                    {
+                        quote: '"Radical board members tried to make the club soft. We made it HUGE!"',
+                        hint: 'Big Pts, high Board Fury',
+                        tag: 'HARDLINE',
+                        hype: 14, fury: 19, pts: 46,
+                        log: 'Blamed board members for making wellness too soft.'
+                    },
+                    {
+                        quote: '"Badges are optional—unless you’re holding a rolling suitcase."',
+                        hint: 'Drops Fury, steady Pts',
+                        tag: 'MIDDLE GROUND',
+                        hype: 7, fury: -8, pts: 28,
+                        log: 'Made badges optional except for suitcase spotters.'
+                    }
+                ]
+            },
+            {
+                id: 'b9',
+                source: 'FUNDRAISING AUDIT',
+                headline: 'GoFundMe Donors Ask Where the Extra $5 Million Went',
+                detail: 'Donors check the receipt after the demolition cost half of what was raised.',
+                options: [
+                    {
+                        quote: '"The other $5M is working overtime in the rankings! Tremendous return!"',
+                        hint: 'High Hype + Pts, high Board Fury',
+                        tag: 'ROI SPIN',
+                        hype: 17, fury: 18, pts: 45,
+                        log: 'Claimed the extra $5M is generating ranking returns.'
+                    },
+                    {
+                        quote: '"Biggest GoFundMe in history—everyone agrees the numbers are huge!"',
+                        hint: 'Solid Hype, moderate Fury',
+                        tag: 'CROWD SIZE',
+                        hype: 13, fury: 12, pts: 35,
+                        log: 'Pivoted to bragging about total GoFundMe size.'
+                    },
+                    {
+                        quote: '"Full spreadsheet coming soon—right after lunch."',
+                        hint: 'Lowers Fury, small Hype',
+                        tag: 'AFTER LUNCH',
+                        hype: 5, fury: -9, pts: 25,
+                        log: 'Promised a spreadsheet right after lunch.'
+                    }
+                ]
+            },
+            {
+                id: 'b10',
+                source: 'SEASON FINALE BRIEFING',
+                headline: 'Final Press Conference Before Annual School Rankings Lock In',
+                detail: 'All eyes are on Dr. Trumpet for the closing statement of the press season.',
+                options: [
+                    {
+                        quote: '"WE ARE #1 FOREVER! Nobody spins a headline like Perth Modern!"',
+                        hint: 'Maximum Hype + Pts, high Fury',
+                        tag: 'FINALE ROAR',
+                        hype: 22, fury: 16, pts: 55,
+                        log: 'Closed the press season with an all-caps victory roar.'
+                    },
+                    {
+                        quote: '"A truly historic run—many people are calling it the best press run ever."',
+                        hint: 'Strong Hype + Pts, moderate Fury',
+                        tag: 'HISTORIC RUN',
+                        hype: 15, fury: 10, pts: 45,
+                        log: 'Declared the press season historic.'
+                    },
+                    {
+                        quote: '"Thank you, press—see you at the next 3-minute council meeting!"',
+                        hint: 'Drops Fury, steady Pts',
+                        tag: 'CURTAIN CALL',
+                        hype: 10, fury: -10, pts: 35,
+                        log: 'Wrapped up with a wave toward the next council meeting.'
                     }
                 ]
             }
         ];
 
-        let hype = 50;
-        let fury = 20;
+        let deck = [];
+        let briefingIndex = 0; // 0..9
+        let hype = 55;
+        let fury = 15;
         let runPts = 0;
-        let streak = 0;
-        let currentCrisis = null;
-        let roundOver = false;
-        let runEnded = false;
+        let answeredCurrent = false;
+        let gameFinished = false;
 
-        function getPerkCost(key) {
-            return Math.round(perkBaseCost[key] * Math.pow(1.4, spinState.perks[key] - 1));
+        function shuffleDeck() {
+            const copy = [...uniqueBriefings];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
         }
 
-        function updatePerkUI() {
-            document.getElementById('bankDisplay').textContent = spinState.bank;
-            document.getElementById('bestScore').textContent = spinState.bestScore;
-            document.getElementById('bestStreak').textContent = spinState.bestStreak;
-            document.getElementById('bestRank').textContent = rankLabels[spinState.bestRankIdx] || '#4';
+        function getPerkCost(key) {
+            return Math.round(perkCosts[key] * Math.pow(1.4, spinMeta.perks[key] - 1));
+        }
+
+        function updatePerkPanel() {
+            document.getElementById('bankDisplay').textContent = spinMeta.bank;
+            document.getElementById('bestScore').textContent = spinMeta.bestScore;
+            document.getElementById('campaignsWon').textContent = spinMeta.campaignsWon;
+            document.getElementById('bestRank').textContent = rankNames[spinMeta.bestRankIdx] || '#4';
 
             ['megafon', 'board', 'math'].forEach(key => {
                 const cap = key.charAt(0).toUpperCase() + key.slice(1);
                 const cost = getPerkCost(key);
-                document.getElementById('lvl' + cap).textContent = 'Lv.' + spinState.perks[key];
+                document.getElementById('lvl' + cap).textContent = 'Lv.' + spinMeta.perks[key];
                 const btn = document.getElementById('buy' + cap);
                 btn.textContent = `Upgrade (${cost} pts)`;
-                btn.disabled = spinState.bank < cost;
+                btn.disabled = spinMeta.bank < cost;
             });
         }
 
         function buyPerk(key) {
             const cost = getPerkCost(key);
-            if (spinState.bank < cost) return;
-            spinState.bank -= cost;
-            spinState.perks[key] += 1;
-            updatePerkUI();
+            if (spinMeta.bank < cost) return;
+            spinMeta.bank -= cost;
+            spinMeta.perks[key] += 1;
+            updatePerkPanel();
         }
 
-        function getRankIndex() {
-            if (runPts >= 260 && hype >= 70) return 0;
-            if (runPts >= 150 && hype >= 50) return 1;
-            if (runPts >= 70) return 2;
+        function computeRankIndex() {
+            if (runPts >= 340 && hype >= 65) return 0;
+            if (runPts >= 220 && hype >= 45) return 1;
+            if (runPts >= 110) return 2;
             return 3;
         }
 
-        function renderMeters() {
+        function renderHUD() {
             hype = Math.max(0, Math.min(100, hype));
             fury = Math.max(0, Math.min(100, fury));
 
@@ -1362,99 +1590,136 @@
             document.getElementById('barFury').style.width = fury + '%';
             document.getElementById('statRunPts').textContent = runPts;
 
-            const rIdx = getRankIndex();
-            document.getElementById('statRank').textContent = rankLabels[rIdx];
+            const rIdx = computeRankIndex();
+            document.getElementById('statRank').textContent = rankNames[rIdx];
 
-            if (runPts > spinState.bestScore) spinState.bestScore = runPts;
-            if (streak > spinState.bestStreak) spinState.bestStreak = streak;
-            if (rIdx < spinState.bestRankIdx) spinState.bestRankIdx = rIdx;
+            if (runPts > spinMeta.bestScore) spinMeta.bestScore = runPts;
+            if (rIdx < spinMeta.bestRankIdx) spinMeta.bestRankIdx = rIdx;
         }
 
-        function pickNextCrisis() {
-            const idx = Math.floor(Math.random() * pressCrises.length);
-            currentCrisis = pressCrises[idx];
-            roundOver = false;
+        function appendFeed(text) {
+            const list = document.getElementById('feedList');
+            const li = document.createElement('li');
+            li.className = 'feed-item';
+            li.innerHTML = text;
+            list.prepend(li);
+        }
 
-            document.getElementById('crisisSource').textContent = currentCrisis.source;
-            document.getElementById('crisisHeadline').textContent = currentCrisis.headline;
-            document.getElementById('crisisDetail').textContent = currentCrisis.detail;
+        function loadBriefing() {
+            const current = deck[briefingIndex];
+            answeredCurrent = false;
 
-            const container = document.getElementById('spinOptions');
-            container.innerHTML = '';
+            document.getElementById('crisisSource').textContent = current.source;
+            document.getElementById('briefingCounter').textContent = `Briefing ${briefingIndex + 1} / ${deck.length}`;
+            document.getElementById('crisisHeadline').textContent = current.headline;
+            document.getElementById('crisisDetail').textContent = current.detail;
 
-            currentCrisis.options.forEach((opt, i) => {
+            const optionsEl = document.getElementById('spinOptions');
+            optionsEl.innerHTML = '';
+
+            current.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
                 btn.className = 'spin-btn';
-                btn.innerHTML = `<span class="spin-quote">${opt.quote}</span><span class="spin-tag">${opt.tag}</span>`;
-                btn.addEventListener('click', () => chooseSpin(i));
-                container.appendChild(btn);
+                btn.innerHTML = `
+                    <span class="spin-main">
+                        <span class="spin-quote">${opt.quote}</span>
+                        <span class="spin-hint">${opt.hint}</span>
+                    </span>
+                    <span class="spin-tag">${opt.tag}</span>
+                `;
+                btn.addEventListener('click', () => selectOption(idx));
+                optionsEl.appendChild(btn);
             });
 
             document.getElementById('nextOrRestartBtn').style.display = 'none';
         }
 
-        function chooseSpin(optIndex) {
-            if (roundOver || runEnded) return;
-            roundOver = true;
+        function selectOption(idx) {
+            if (answeredCurrent || gameFinished) return;
+            answeredCurrent = true;
 
-            const opt = currentCrisis.options[optIndex];
-            const hypeBonus = (spinState.perks.megafon - 1) * 8;
-            const furyShield = (spinState.perks.board - 1) * 6;
-            const mathBonus = (spinState.perks.math - 1) * 15;
+            const current = deck[briefingIndex];
+            const opt = current.options[idx];
 
-            const hypeDelta = opt.hype > 0 ? opt.hype + hypeBonus : opt.hype;
-            const furyDelta = opt.fury > 0 ? Math.max(2, opt.fury - furyShield) : opt.fury;
-            const earned = opt.pts + mathBonus;
+            const hypeBoost = (spinMeta.perks.megafon - 1) * 7;
+            const furyCut = (spinMeta.perks.board - 1) * 6;
+            const ptsBonus = (spinMeta.perks.math - 1) * 15;
 
-            hype += hypeDelta;
-            fury += furyDelta;
-            runPts += earned;
-            streak += 1;
+            const dHype = opt.hype > 0 ? opt.hype + hypeBoost : opt.hype;
+            const dFury = opt.fury > 0 ? Math.max(2, opt.fury - furyCut) : opt.fury;
+            const gained = opt.pts + ptsBonus;
 
-            renderMeters();
+            hype += dHype;
+            fury += dFury;
+            runPts += gained;
+            renderHUD();
 
-            const buttons = document.querySelectorAll('.spin-btn');
-            buttons.forEach(b => (b.disabled = true));
+            document.querySelectorAll('.spin-btn').forEach(b => (b.disabled = true));
+            appendFeed(`<strong>#${briefingIndex + 1}:</strong> ${opt.log} <em>(+${gained} pts)</em>`);
 
             const outcomeBox = document.getElementById('outcomeBox');
-            const nextBtn = document.getElementById('nextOrRestartBtn');
+            const actionBtn = document.getElementById('nextOrRestartBtn');
 
             if (fury >= 100 || hype <= 0) {
-                runEnded = true;
-                spinState.bank += Math.round(runPts * 0.5);
-                updatePerkUI();
-                const reason = fury >= 100
-                    ? 'The Board passed an emergency motion to unplug the megafon!'
-                    : 'Hype hit rock bottom and everyone went back to normal schoolwork.';
-                outcomeBox.innerHTML = `<strong>PRESS RUN OVER:</strong> ${reason} You banked <strong>+${Math.round(runPts * 0.5)} Spin Points</strong>.`;
-                nextBtn.textContent = 'Start New Press Run';
-                nextBtn.style.display = 'inline-block';
+                gameFinished = true;
+                const banked = Math.round(runPts * 0.5);
+                spinMeta.bank += banked;
+                updatePerkPanel();
+
+                const failMsg = fury >= 100
+                    ? 'Board Fury hit 100% and the Board pulled the plug on your press desk!'
+                    : 'Hype dropped to 0% and reporters walked out mid-sentence!';
+
+                outcomeBox.innerHTML = `<strong>RUN ENDED:</strong> ${failMsg} You earned <strong>+${banked} Spin Points</strong> for upgrades.`;
+                actionBtn.textContent = 'Play New 10-Briefing Run';
+                actionBtn.style.display = 'inline-block';
+            } else if (briefingIndex + 1 >= deck.length) {
+                gameFinished = true;
+                spinMeta.campaignsWon += 1;
+                const winBonus = 75;
+                const banked = Math.round(runPts * 0.5) + winBonus;
+                spinMeta.bank += banked;
+                updatePerkPanel();
+
+                outcomeBox.innerHTML = `<strong>CAMPAIGN VICTORY!</strong> You survived all 10 briefings with <strong>${runPts} Run Pts</strong> and a <strong>+${winBonus} Victory Bonus</strong> (<strong>+${banked} banked</strong>)!`;
+                actionBtn.textContent = 'Start Another Shuffled Run';
+                actionBtn.style.display = 'inline-block';
             } else {
-                outcomeBox.innerHTML = `<strong>+${earned} Spin Pts</strong> (Hype ${hypeDelta >= 0 ? '+' : ''}${hypeDelta}%, Board Fury ${furyDelta >= 0 ? '+' : ''}${furyDelta}%) — ${opt.result}`;
-                nextBtn.textContent = 'Next Press Crisis →';
-                nextBtn.style.display = 'inline-block';
+                outcomeBox.innerHTML = `<strong>+${gained} Spin Pts</strong> (Hype ${dHype >= 0 ? '+' : ''}${dHype}%, Board Fury ${dFury >= 0 ? '+' : ''}${dFury}%) — ${opt.log}`;
+                actionBtn.textContent = 'Next Briefing →';
+                actionBtn.style.display = 'inline-block';
             }
         }
 
-        function startFreshRun() {
-            hype = 50;
-            fury = 20;
+        function startCampaign() {
+            deck = shuffleDeck();
+            briefingIndex = 0;
+            hype = 55;
+            fury = 15;
             runPts = 0;
-            streak = 0;
-            runEnded = false;
-            document.getElementById('outcomeBox').textContent = 'New press cycle active. Pick a satirical spin line!';
-            renderMeters();
-            pickNextCrisis();
+            answeredCurrent = false;
+            gameFinished = false;
+
+            document.getElementById('feedList').innerHTML =
+                '<li class="feed-item">Fresh 10-briefing deck shuffled. No repeats this run.</li>';
+            document.getElementById('outcomeBox').textContent =
+                'Pick a response above to see the crowd and board reaction.';
+
+            renderHUD();
+            loadBriefing();
         }
 
         document.getElementById('nextOrRestartBtn').addEventListener('click', () => {
-            if (runEnded) startFreshRun();
-            else pickNextCrisis();
+            if (gameFinished) {
+                startCampaign();
+            } else {
+                briefingIndex += 1;
+                loadBriefing();
+            }
         });
 
-        updatePerkUI();
-        renderMeters();
-        pickNextCrisis();
+        updatePerkPanel();
+        startCampaign();
     </script>
 </body>
 </html>
