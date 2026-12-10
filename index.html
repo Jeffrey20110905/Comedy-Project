@@ -339,7 +339,7 @@
             color: var(--accent-blue);
         }
 
-        /* --- ENDLESS BORDER DEFENSE (99 ATAR HEAL + 2 BRICKS) STYLES --- */
+        /* --- ENDLESS BORDER DEFENSE (SCALING RAMP) STYLES --- */
         .arcade-header {
             display: flex;
             justify-content: space-between;
@@ -785,13 +785,13 @@
             <div class="secondary-grid" id="secondaryStories"></div>
         </main>
 
-        <!-- TAB 2: ENDLESS BORDER DEFENSE (99 ATAR HEAL + 2 BRICKS) -->
+        <!-- TAB 2: ENDLESS BORDER DEFENSE (SCALING RAMP) -->
         <section class="tab-panel" id="panelArcade" aria-label="Endless Border Defense">
             <div class="arcade-header">
                 <div>
-                    <span class="category-tag">Satirical Mini-Game &bull; Endless Border Defense &bull; 99 ATAR Heal &amp; +2 Bricks</span>
+                    <span class="category-tag">Satirical Mini-Game &bull; Endless Border Defense &bull; Progressive Difficulty</span>
                     <h2 class="arcade-title">Trump’s Endless Border Wall Defense</h2>
-                    <p class="arcade-subtitle">Patrol forward with Donald Trump, place wall blocks behind him, and grab 99 ATAR tokens to heal +1 life and gain +2 bricks.</p>
+                    <p class="arcade-subtitle">Starts gentle so you can build your rear wall, then ramps up speed and tough enemies as you progress.</p>
                 </div>
                 <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
             </div>
@@ -832,7 +832,7 @@
                     <div class="trump-overlay" id="trumpOverlay">
                         <h3 class="trump-overlay-title" id="trumpOverlayTitle">Rear-Wall Border Defense!</h3>
                         <p class="trump-overlay-text" id="trumpOverlayText">
-                            Trump patrols forward while wall blocks build behind him toward the border line. Grab <strong>99 ATAR</strong> for <strong>+1 Life &amp; +2 Bricks</strong> against 7 enemies: 📉 74% Math, 🧳 Wheelie Bag, 📋 Fast Memo, 💣 Wrecking Ball, ⚖️ 2-HP Lobbyist, 🌀 Detour &amp; 📣 Rally Megaphone.
+                            Starts easy with slower waves and plenty of <strong>99 ATAR</strong> pickups (<strong>+1 Life &amp; +2 Bricks</strong>), then ramps up fast against 7 enemy types as your score climbs.
                         </p>
                         <button class="trump-start-btn" id="trumpStartBtn">Start Border Defense</button>
                     </div>
@@ -970,7 +970,7 @@
         loadAllArticles();
 
         /* =========================================================
-           ENDLESS BORDER WALL DEFENSE (99 ATAR HEAL + 2 BRICKS)
+           ENDLESS BORDER WALL DEFENSE (EASY START -> STEEP RAMP)
            ========================================================= */
         (function initRearWallBorderDefense() {
             const canvas = document.getElementById('trumpCanvas');
@@ -1024,8 +1024,23 @@
                 floats.push({ txt, x, y, color, alpha: 1 });
             }
 
+            // Difficulty progression: 0 (easy start) -> 1+ (steep ramp as score & time grow)
+            function difficultyProgress() {
+                const timeFactor = Math.pow(elapsedTicks / 3600, 1.35);
+                const scoreFactor = Math.pow(score / 1200, 1.3);
+                return Math.min(3.5, timeFactor + scoreFactor);
+            }
+
             function currentSpeedScale() {
-                return 1 + Math.min(2.2, elapsedTicks / 2400 + score / 1800);
+                const p = difficultyProgress();
+                // Starts gentler at ~0.72x and ramps up steeply toward ~3.4x
+                return 0.72 + Math.pow(p, 1.15) * 0.78;
+            }
+
+            function currentSpawnInterval() {
+                const p = difficultyProgress();
+                // Starts relaxed (~92 ticks) and tightens down to 19 ticks
+                return Math.max(19, Math.round(92 - Math.min(73, Math.pow(p, 1.05) * 24)));
             }
 
             function updateHUD() {
@@ -1111,7 +1126,7 @@
                 let boosted = 0;
                 items.forEach(other => {
                     if (other.kind !== 'atar99' && Math.abs(other.lane - sourceLane) <= 1 && Math.abs(other.x - sourceX) < 280) {
-                        other.speed = Math.min(10.5, other.speed * 1.25);
+                        other.speed = Math.min(12.5, other.speed * 1.25);
                         boosted++;
                     }
                 });
@@ -1122,8 +1137,13 @@
 
             function spawnItem() {
                 const lane = Math.floor(Math.random() * LANES);
-                const baseSpeed = (3.35 + Math.random() * 0.85) * currentSpeedScale();
+                const p = difficultyProgress();
+                const baseSpeed = (3.4 + Math.random() * 0.75) * currentSpeedScale();
                 const roll = Math.random();
+
+                // Early game favors 99 ATAR and lighter enemies; tougher enemies rise with progress
+                const atarChance = Math.max(0.07, 0.17 - p * 0.03);
+                const heavyWeight = Math.min(0.62, 0.16 + p * 0.15);
 
                 let kind = 'math';
                 let label = '📉';
@@ -1132,45 +1152,55 @@
                 let pts = 20;
                 let swerved = false;
 
-                if (roll < 0.14) {
-                    // 99 ATAR Bonus: +1 Life & +2 Bricks
+                if (roll < atarChance) {
                     kind = 'atar99';
                     label = '99';
                     pts = 30;
-                } else if (roll < 0.265) {
-                    kind = 'math';
-                    label = '📉';
-                    pts = 20;
-                } else if (roll < 0.39) {
-                    kind = 'bag';
-                    label = '🧳';
-                    pts = 20;
-                } else if (roll < 0.52) {
-                    kind = 'memo';
-                    label = '📋';
-                    speed = baseSpeed * 1.32;
-                    pts = 25;
-                } else if (roll < 0.65) {
-                    kind = 'bomb';
-                    label = '💣';
-                    speed = baseSpeed * 0.95;
-                    pts = 35;
-                } else if (roll < 0.78) {
-                    kind = 'lobbyist';
-                    label = '⚖️';
-                    speed = baseSpeed * 0.88;
-                    hp = 2;
-                    pts = 40;
-                } else if (roll < 0.90) {
-                    kind = 'detour';
-                    label = '🌀';
-                    speed = baseSpeed * 1.05;
-                    pts = 30;
                 } else {
-                    kind = 'megaphone';
-                    label = '📣';
-                    speed = baseSpeed * 1.0;
-                    pts = 30;
+                    const enemyRoll = (roll - atarChance) / (1 - atarChance);
+                    const lightCutoff = 1 - heavyWeight;
+
+                    if (enemyRoll < lightCutoff) {
+                        const sub = enemyRoll / lightCutoff;
+                        if (sub < 0.42) {
+                            kind = 'math';
+                            label = '📉';
+                            pts = 20;
+                        } else if (sub < 0.80) {
+                            kind = 'bag';
+                            label = '🧳';
+                            pts = 20;
+                        } else {
+                            kind = 'memo';
+                            label = '📋';
+                            speed = baseSpeed * 1.28;
+                            pts = 25;
+                        }
+                    } else {
+                        const hSub = (enemyRoll - lightCutoff) / heavyWeight;
+                        if (hSub < 0.28) {
+                            kind = 'bomb';
+                            label = '💣';
+                            speed = baseSpeed * 0.96;
+                            pts = 35;
+                        } else if (hSub < 0.56) {
+                            kind = 'lobbyist';
+                            label = '⚖️';
+                            speed = baseSpeed * 0.9;
+                            hp = 2;
+                            pts = 40;
+                        } else if (hSub < 0.80) {
+                            kind = 'detour';
+                            label = '🌀';
+                            speed = baseSpeed * 1.06;
+                            pts = 30;
+                        } else {
+                            kind = 'megaphone';
+                            label = '📣';
+                            speed = baseSpeed * 1.02;
+                            pts = 30;
+                        }
+                    }
                 }
 
                 items.push({
@@ -1235,7 +1265,7 @@
                 ctx.fillStyle = '#121212';
                 ctx.font = '700 12px "Inter", sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText(`REAR-WALL BORDER DEFENSE — SPEED ${currentSpeedScale().toFixed(1)}x`, 16, 33);
+                ctx.fillText(`REAR-WALL BORDER DEFENSE — SPEED ${currentSpeedScale().toFixed(2)}x`, 16, 33);
 
                 ctx.fillStyle = 'rgba(26, 75, 132, 0.06)';
                 ctx.fillRect(0, TOP_OFFSET, BORDER_X, canvas.height - TOP_OFFSET);
@@ -1332,7 +1362,7 @@
                     }
                 }
 
-                const interval = Math.max(24, Math.floor(66 / currentSpeedScale()));
+                const interval = currentSpawnInterval();
                 spawnTick++;
                 if (spawnTick >= interval) {
                     spawnTick = 0;
@@ -1354,7 +1384,6 @@
                         }
                     }
 
-                    // Check Trump first (forward patrol line)
                     const dist = Math.hypot(it.x - player.x, it.y - player.y);
                     if (it.lane === player.lane && dist < it.r + player.r - 4 && player.jumpZ < 16) {
                         items.splice(i, 1);
@@ -1378,7 +1407,6 @@
                         continue;
                     }
 
-                    // Check rear walls placed behind Trump
                     let removed = false;
                     for (let wIdx = walls.length - 1; wIdx >= 0; wIdx--) {
                         const w = walls[wIdx];
@@ -1411,7 +1439,6 @@
                     }
                     if (removed) continue;
 
-                    // Enemy or 99 ATAR crossed the border line
                     if (it.x - it.r <= BORDER_X) {
                         items.splice(i, 1);
                         if (it.kind === 'atar99') {
